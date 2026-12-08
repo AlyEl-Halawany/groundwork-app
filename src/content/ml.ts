@@ -3,6 +3,7 @@ import { week1 } from "./ml/week1";
 import { week2 } from "./ml/week2";
 import { week3 } from "./ml/week3";
 import { week4 } from "./ml/week4";
+import { week5 } from "./ml/week5";
 
 const C1 = "https://www.coursera.org/learn/machine-learning";
 const C2 = "https://www.coursera.org/learn/advanced-learning-algorithms";
@@ -102,6 +103,7 @@ export const mlSpecialization: Track = {
             "Adam optimizer",
             "Convolutional layers as a special case",
           ],
+          units: week5,
         },
         {
           id: "c2w3",
