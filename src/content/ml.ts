@@ -1,6 +1,7 @@
 import type { Track } from "./types";
 import { week1 } from "./ml/week1";
 import { week2 } from "./ml/week2";
+import { week3 } from "./ml/week3";
 
 const C1 = "https://www.coursera.org/learn/machine-learning";
 const C2 = "https://www.coursera.org/learn/advanced-learning-algorithms";
@@ -12,7 +13,7 @@ export const mlSpecialization: Track = {
   name: "Machine Learning Specialization",
   provider: "DeepLearning.AI and Stanford Online, taught by Andrew Ng",
   intro:
-    "Three courses, ten weeks. Weeks 1 and 2 of course 1 are written out in full: twelve units of five or six minutes each, sixty-six quiz questions, and six interactive labs. The rest of the spine is here so you can see where it goes.",
+    "Three courses, ten weeks. Course 1 is written out in full: eighteen units of five or six minutes each, a hundred questions, and six interactive labs. Courses 2 and 3 are in the spine so you can see where it goes.",
   sourceUrl: "https://www.deeplearning.ai/courses/machine-learning-specialization/",
   courses: [
     {
@@ -64,6 +65,7 @@ export const mlSpecialization: Track = {
             "Overfitting and regularization",
             "Regularized linear and logistic regression",
           ],
+          units: week3,
         },
       ],
     },
