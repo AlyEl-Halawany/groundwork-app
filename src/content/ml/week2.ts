@@ -391,4 +391,368 @@ export const week2: Unit[] = [
     ],
     source: { label: "Watch the week on Coursera", url: C1 },
   },
+
+  {
+    id: "c1w2u4",
+    title: "Is it converging, and how fast",
+    kicker: "Course 1, Week 2, Unit 4",
+    minutes: 5,
+    summary: "Reading the learning curve, the automatic convergence test, and how to hunt for a learning rate that works.",
+    covers: [
+      "The learning curve: cost against iterations",
+      "Three shapes and what each one means",
+      "The automatic convergence test",
+      "Searching for a learning rate",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Training prints one number per iteration. That number is the only feedback you get, so reading it is the whole skill of this unit.",
+      },
+      {
+        kind: "analogy",
+        text: "It is the temperature gauge on a long drive. A needle that creeps down and settles means the engine is fine. A needle that climbs means something is wrong now, not later. You do not need to understand the engine to act on the gauge.",
+      },
+      {
+        kind: "p",
+        text: "Plot the cost against the iteration number and you have a learning curve. For a correct implementation with a small enough learning rate, it falls on every iteration.",
+      },
+      { kind: "h", text: "Three shapes, three diagnoses" },
+      {
+        kind: "list",
+        items: [
+          "Falls and flattens: converging. The flat part means further iterations buy almost nothing.",
+          "Falls, then rises: the learning rate is too large, so each step overshoots further than the last.",
+          "Falls, spikes, falls again: also too large. Some steps survive the overshoot and some do not.",
+        ],
+      },
+      {
+        kind: "p",
+        text: "A cost that never falls at all is usually a bug rather than a tuning problem. A wrong sign in the update, a derivative missing its 1/m, or the update applied before both gradients are computed all look like this.",
+      },
+      { kind: "h", text: "Deciding when to stop" },
+      {
+        kind: "p",
+        text: "You could watch the plot until it looks flat. The automatic version is a threshold: stop when the cost falls by less than some small number, say 0.001, in a single iteration.",
+      },
+      {
+        kind: "p",
+        text: "The threshold is a judgment call. Too tight and training runs long after the parameters have stopped mattering. Too loose and it stops while the cost is still dropping.",
+      },
+      { kind: "lab", lab: "gradient" },
+      {
+        kind: "p",
+        text: "Run the lab at 0.01 and watch the curve settle. Then run it at 0.4 and watch it leave the plot. That divergence is not a rendering bug: the update rule really does produce larger and larger parameters.",
+      },
+      { kind: "h", text: "Finding a rate that works" },
+      {
+        kind: "p",
+        text: "There is no formula for the right learning rate, so you search. Try a few values spanning powers of ten, each about three times the last: 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.",
+      },
+      {
+        kind: "p",
+        text: "Find the largest one that still makes the cost fall on every iteration, then use a value a little below it. Scaling the features first widens the range of rates that work, which is why the previous unit came before this one.",
+      },
+      { kind: "lab", lab: "lr" },
+      {
+        kind: "example",
+        title: "Same data, three rates",
+        steps: [
+          "Rate 0.01: the cost falls smoothly and is still falling after 200 iterations. Too slow to be useful here.",
+          "Rate 0.3: the cost drops fast and flattens within about 30 iterations. This is the one to keep.",
+          "Rate 0.4: the cost falls for a few steps, then grows without limit. Discard it and move down a factor of three.",
+        ],
+        result: "Choosing a rate is comparison, not calculation. The lab exists so the comparison takes seconds.",
+      },
+      {
+        kind: "caveat",
+        title: "A flat curve is not proof of a good model",
+        text: "Convergence only says the optimizer finished. It says nothing about whether the model predicts well on data it has not seen, and nothing about whether the features were the right ones. A converged model can still be badly wrong. The tools for that question arrive in course 2, week 3, along with held-out data. Keep the two ideas apart: this curve is about optimization, that one is about generalization.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "The cost falls on every iteration and has flattened out. What does that tell you?",
+        options: [
+          { id: "a", text: "The model has converged and further iterations will change little.", correct: true, why: "A flat cost means the gradient is near zero, so the steps barely move the parameters." },
+          { id: "b", text: "The model will predict new data well.", correct: false, why: "Convergence is about the optimizer, not about generalization." },
+          { id: "c", text: "The learning rate was too small.", correct: false, why: "A rate that is too small shows as a curve still falling slowly, not a flat one." },
+          { id: "d", text: "The features are scaled.", correct: false, why: "Scaling affects how fast it converges, not whether the curve is flat." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "The cost falls for ten iterations, then climbs steadily. What is the most likely cause?",
+        options: [
+          { id: "a", text: "The learning rate is too large.", correct: true, why: "Each overshoot lands on a steeper slope, so the next step is bigger. This is divergence." },
+          { id: "b", text: "The learning rate is too small.", correct: false, why: "Small rates give slow, monotone progress." },
+          { id: "c", text: "The model has converged.", correct: false, why: "Convergence is a flat curve, not a rising one." },
+          { id: "d", text: "The cost function is not convex.", correct: false, why: "Linear regression with squared error is convex. A rising curve points at the step size." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "What is the automatic convergence test?",
+        options: [
+          { id: "a", text: "Stop when the cost falls by less than a small threshold in one iteration.", correct: true, why: "A threshold such as 0.001 replaces watching the plot by eye." },
+          { id: "b", text: "Stop when the parameters stop being negative.", correct: false, why: "Parameters can be negative and that is not a stopping rule." },
+          { id: "c", text: "Stop after exactly 1,000 iterations.", correct: false, why: "A fixed count is a fallback, not a test of convergence." },
+          { id: "d", text: "Stop when the training accuracy reaches 100 percent.", correct: false, why: "That would encourage overfitting and is not the rule here." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "You try learning rates 0.001, 0.003 and 0.01. All converge, and each is faster than the last. What next?",
+        options: [
+          { id: "a", text: "Try 0.03 and 0.1, and keep the largest that still converges cleanly.", correct: true, why: "Roughly triple each time until it breaks, then step back below the break." },
+          { id: "b", text: "Keep 0.001 for safety.", correct: false, why: "It works but wastes iterations when larger rates are stable." },
+          { id: "c", text: "Try 100.", correct: false, why: "Jumping far past the working range tells you nothing about where the edge is." },
+          { id: "d", text: "Change the cost function.", correct: false, why: "The cost is not the problem; you have not finished searching the rate." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "The cost never decreases, from the first iteration, at any learning rate. What should you suspect?",
+        options: [
+          { id: "a", text: "A bug in the gradient or the update step.", correct: true, why: "A correct gradient with a small enough rate always decreases the cost. No decrease at all suggests a wrong sign, a missing factor, or a stale value." },
+          { id: "b", text: "The dataset is too small.", correct: false, why: "Small data still produces a decreasing curve." },
+          { id: "c", text: "The features are unscaled.", correct: false, why: "Unscaled features slow convergence down; they do not stop it at every rate." },
+          { id: "d", text: "The bias should be removed.", correct: false, why: "Removing the bias constrains the model, but a correct implementation would still decrease the cost." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C1 },
+  },
+
+  {
+    id: "c1w2u5",
+    title: "Feature engineering",
+    kicker: "Course 1, Week 2, Unit 5",
+    minutes: 5,
+    summary: "The most reliable way to improve a model is to hand it a better input, not a bigger one.",
+    covers: [
+      "Building new features from old ones",
+      "Why a product of two features carries what neither does",
+      "Domain knowledge as a feature source",
+      "Features you cannot compute at prediction time",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Before reaching for a more complicated model, try giving the same model a better column. That is usually the largest gain available for the least work.",
+      },
+      {
+        kind: "analogy",
+        text: "A cook given only the weight of a cake cannot tell you its shape. Hand over the pan's length and width and the answer becomes obvious from the two numbers together. The information was always there; it was not in a form the recipe could use.",
+      },
+      {
+        kind: "p",
+        text: "Feature engineering means computing new inputs from the ones you have. You are not adding data, you are adding a view of it that makes the pattern easier to fit.",
+      },
+      { kind: "h", text: "The standard example" },
+      {
+        kind: "example",
+        title: "Two measurements become one",
+        steps: [
+          "A plot of land is described by frontage 20 meters and depth 10 meters. Price depends on area, but the model only sees the two lengths.",
+          "Create area = frontage times depth = 200 square meters.",
+          "Now the model can put a single weight on area, in dollars per square meter, instead of splitting the effect across two weights that each depend on the other.",
+          "The fit improves without changing the model family at all.",
+        ],
+        result: "Same linear regression, same optimizer, better inputs. That is the whole technique.",
+      },
+      {
+        kind: "p",
+        text: "The same idea covers ratios and differences: price per square foot, days since the last purchase, distance between two points. Anything you would compute by hand to make the problem easier is a candidate feature.",
+      },
+      { kind: "h", text: "Where the ideas come from" },
+      {
+        kind: "p",
+        text: "Domain knowledge is the main source. A doctor knows that a ratio of two blood measurements matters more than either alone. An engineer knows that a difference between two timestamps is the interesting quantity.",
+      },
+      {
+        kind: "p",
+        text: "This is also where the work is least glamorous and most valuable. A careful conversation with someone who knows the field beats another week of tuning.",
+      },
+      {
+        kind: "caveat",
+        title: "A feature must exist at prediction time",
+        text: "The rule that catches most disasters: every feature has to be computable at the moment you make a prediction, using only information available then. A value recorded after the outcome is leakage, and it produces a model that looks excellent in testing and fails in use. Cancellation date as a feature for predicting cancellations is the classic form. Leakage is hard to see in a spreadsheet and easy to see if you ask, for every column, when exactly this value becomes known.",
+      },
+      {
+        kind: "p",
+        text: "Once features can be built by hand, the obvious next question is whether they can be built mechanically. Polynomial features do exactly that, which is the last unit of this week.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "A model has frontage and depth. What does adding area = frontage times depth do?",
+        options: [
+          { id: "a", text: "It gives the model a quantity price depends on directly, so one weight can capture the effect.", correct: true, why: "Area is the physically relevant quantity. One well-chosen column beats two the model has to combine itself." },
+          { id: "b", text: "It adds information that was not in the data.", correct: false, why: "Area is computed from existing columns. No new data was collected." },
+          { id: "c", text: "It makes the model nonlinear.", correct: false, why: "Area is a fixed number per example, so the model stays a weighted sum of features." },
+          { id: "d", text: "It replaces the need for a bias.", correct: false, why: "The bias still shifts the whole prediction." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "Which of these is feature engineering rather than feature scaling?",
+        options: [
+          { id: "a", text: "Dividing a size by its standard deviation.", correct: false, why: "That is scaling: the shape of the distribution is unchanged." },
+          { id: "b", text: "Computing price per square foot from price and area.", correct: true, why: "A new quantity built from existing ones is a new feature." },
+          { id: "c", text: "Subtracting the mean from a feature.", correct: false, why: "Also scaling." },
+          { id: "d", text: "Clamping a feature to its 1st and 99th percentile.", correct: false, why: "That is a transformation for outliers, not a new feature." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "You add a feature recording the date a customer cancelled, to predict cancellations. What is wrong?",
+        options: [
+          { id: "a", text: "Nothing, if it improves the score.", correct: false, why: "It improves the score because it contains the answer. In use, the value does not exist yet." },
+          { id: "b", text: "It is leakage: the value is only known after the outcome you are predicting.", correct: true, why: "At prediction time the column would be empty, so the model cannot be used." },
+          { id: "c", text: "Dates cannot be features.", correct: false, why: "Dates are usable once converted to something numeric, such as days since signup." },
+          { id: "d", text: "It will make gradient descent diverge.", correct: false, why: "Leakage does not affect optimization, only the honesty of the result." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "What is the most reliable way to find good engineered features?",
+        options: [
+          { id: "a", text: "Try every product of every pair of columns.", correct: false, why: "That multiplies the column count, invites overfitting, and ignores what the quantities mean." },
+          { id: "b", text: "Ask someone who knows the domain what quantity they would compute by hand.", correct: true, why: "Domain knowledge finds the ratio or difference that actually drives the outcome." },
+          { id: "c", text: "Use whichever features have the largest weights.", correct: false, why: "Weights depend on the features you already have, so this cannot propose new ones." },
+          { id: "d", text: "Add more rows of data instead.", correct: false, why: "More rows help, but they do not supply a quantity the columns cannot express." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C1 },
+  },
+
+  {
+    id: "c1w2u6",
+    title: "Polynomial regression",
+    kicker: "Course 1, Week 2, Unit 6",
+    minutes: 5,
+    summary: "Curves built from a straight-line model, and the scaling and overfitting problems that come with them.",
+    covers: [
+      "Powers of a feature as extra features",
+      "Why this is still linear regression",
+      "Why scaling becomes mandatory",
+      "Choosing the degree, and what goes wrong at each end",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "A straight line cannot bend. But a straight line through the right extra columns can trace a curve, which is how this model handles relationships that are not linear.",
+      },
+      {
+        kind: "analogy",
+        text: "Mixing paint. One straight stroke cannot make a curve, but three colors blended can. The model is still adding weighted pieces; the pieces are powers of the same input instead of the input itself.",
+      },
+      {
+        kind: "p",
+        text: "Take one feature x and hand the model x, x squared and x cubed as three separate columns. It fits one weight to each, exactly as it fitted one weight per feature before.",
+      },
+      {
+        kind: "formula",
+        text: "f(x) = w1 x + w2 x^2 + w3 x^3 + b",
+        caption: "Three features, three weights, one bias. The model itself did not change.",
+      },
+      {
+        kind: "figure",
+        fig: "poly",
+        caption:
+          "One feature, three models. A line underfits a curved pattern, a quadratic follows it, and a high-degree curve chases every point including the noise.",
+      },
+      {
+        kind: "p",
+        text: "This is the point the name hides: linear regression is linear in the parameters, not in the input. Each weight still enters as a plain multiplier.",
+      },
+      { kind: "h", text: "The scaling problem" },
+      {
+        kind: "example",
+        title: "Why powers force scaling",
+        steps: [
+          "Size ranges from 0.5 to 3 thousand square feet. Squared, that is 0.25 to 9. Cubed, 0.125 to 27.",
+          "The ranges differ by a factor of about 100 across the three columns, so their gradients differ by the same factor.",
+          "Unscaled, gradient descent zigzags and needs a tiny learning rate that suits the largest column.",
+          "After scaling each column, all three behave alike and descent converges quickly.",
+        ],
+        result: "Adding powers makes feature scaling mandatory rather than optional.",
+      },
+      { kind: "h", text: "Choosing the degree" },
+      {
+        kind: "list",
+        items: [
+          "Too low: the curve cannot follow the data, so it misses on both training and new data.",
+          "About right: it follows the trend and ignores the noise.",
+          "Too high: it passes through every training point and swings wildly between them.",
+        ],
+      },
+      {
+        kind: "caveat",
+        title: "A perfect training fit is a warning",
+        text: "A high-degree polynomial can drive the training cost to near zero and still be a bad model, because it has learned the noise. That is overfitting, and the honest way to see it is a held-out set the model never trained on. Course 1 week 3 introduces regularization, which keeps the extra powers but shrinks their weights, and course 2 week 3 turns this into a systematic method. Until then, treat the choice of degree as something you check on data you did not fit.",
+      },
+      {
+        kind: "p",
+        text: "With feature engineering and polynomial features in hand, the linear model covers far more than straight lines. What it still cannot do is choose its own features, and that is where the rest of the specialization goes.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "Why is f(x) = w1 x + w2 x^2 + b still called linear regression?",
+        options: [
+          { id: "a", text: "Because the prediction is linear in the weights, even though it is curved in x.", correct: true, why: "Each weight is a plain multiplier, so the model is a weighted sum of features. The features happen to be powers." },
+          { id: "b", text: "Because the curve is nearly straight for small x.", correct: false, why: "That is a property of the data, not the reason for the name." },
+          { id: "c", text: "Because it uses a straight line somewhere inside.", correct: false, why: "There is no hidden line; the model sums three weighted columns." },
+          { id: "d", text: "Because it is fitted with a linear solver.", correct: false, why: "The name is about the form of the model, not the solver." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "You add x squared and x cubed as features and gradient descent becomes erratic. What should you do first?",
+        options: [
+          { id: "a", text: "Scale the features.", correct: true, why: "The three columns have wildly different ranges, so their gradients do too. Scaling fixes the conditioning." },
+          { id: "b", text: "Remove the bias.", correct: false, why: "The bias is not the cause of the instability." },
+          { id: "c", text: "Increase the learning rate.", correct: false, why: "That makes overshoot worse." },
+          { id: "d", text: "Add a fourth power.", correct: false, why: "That widens the range further." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "A degree-8 polynomial reaches a training cost of almost zero. What is the likely problem?",
+        options: [
+          { id: "a", text: "Overfitting: it is fitting the noise.", correct: true, why: "A near-zero training cost with many powers usually means the curve bends to pass through every point." },
+          { id: "b", text: "Underfitting.", correct: false, why: "Underfitting shows as a high training cost." },
+          { id: "c", text: "The learning rate is too small.", correct: false, why: "That would leave the cost high, not near zero." },
+          { id: "d", text: "The data is too large.", correct: false, why: "More data makes overfitting less likely, not more." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "How do you tell whether a degree-2 or a degree-4 curve is the better model?",
+        options: [
+          { id: "a", text: "Pick whichever has the lower training cost.", correct: false, why: "The higher degree almost always wins on training data, by fitting noise." },
+          { id: "b", text: "Compare them on data the models were not trained on.", correct: true, why: "Held-out performance is the only evidence about which one generalizes." },
+          { id: "c", text: "Pick the higher degree, since it is more flexible.", correct: false, why: "Flexibility is exactly what overfits." },
+          { id: "d", text: "Compare their learning rates.", correct: false, why: "The learning rate is a training setting, not a measure of model quality." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "What does polynomial regression add that feature engineering does not?",
+        options: [
+          { id: "a", text: "Nothing conceptually: it is feature engineering with a systematic rule.", correct: true, why: "Powers of the input are new columns built from existing data, which is exactly what engineering is." },
+          { id: "b", text: "A different cost function.", correct: false, why: "The cost is still the average squared miss." },
+          { id: "c", text: "The ability to use categorical features.", correct: false, why: "That needs encoding, which course 2 covers." },
+          { id: "d", text: "A guarantee against overfitting.", correct: false, why: "It makes overfitting easier, not harder." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C1 },
+  },
 ];
