@@ -110,4 +110,123 @@ export const week5: Unit[] = [
     ],
     source: { label: "Watch the week on Coursera", url: C2 },
   },
+
+  {
+    id: "c2w2u2",
+    title: "Softmax and many classes",
+    kicker: "Course 2, Week 2, Unit 2",
+    minutes: 6,
+    summary: "Ten classes, ten outputs, one probability distribution. Softmax is the sigmoid's generalization, and cross entropy is its cost.",
+    covers: [
+      "Softmax as a normalized exponential",
+      "Why the outputs sum to one",
+      "Cross entropy for multiclass",
+      "Reading the prediction with argmax",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "For more than two classes, the output layer produces one number per class and then turns them into a distribution. That normalization is softmax.",
+      },
+      {
+        kind: "analogy",
+        text: "A panel of judges each scoring a contestant out of ten, then the scores being converted into shares of the total. Individual scores are arbitrary; the shares are what let you say how likely each contestant is to win.",
+      },
+      {
+        kind: "formula",
+        text: "a_j = e to the z_j, divided by the sum over k of e to the z_k",
+        caption: "Every output is positive, and the whole vector sums to exactly 1.",
+      },
+      {
+        kind: "p",
+        text: "Each raw score is exponentiated, which makes it positive and exaggerates differences, then divided by the total so the numbers become shares.",
+      },
+      {
+        kind: "p",
+        text: "With two classes, softmax reduces to the sigmoid. That is not a coincidence: both are ways of turning scores into probabilities, and the sigmoid is the two-class case.",
+      },
+      { kind: "h", text: "The cost that goes with it" },
+      {
+        kind: "p",
+        text: "Multiclass problems use categorical cross entropy. For a single example it is the negative log of the probability the model assigned to the correct class.",
+      },
+      {
+        kind: "p",
+        text: "So a model that gives the right class 0.9 pays a little, and a model that gives it 0.01 pays a lot. The same logic as the logistic loss, extended to more than two answers.",
+      },
+      {
+        kind: "example",
+        title: "Three classes, worked",
+        steps: [
+          "Raw scores z = (2, 1, 0). Exponentiate: (7.39, 2.72, 1.00). The total is 11.11.",
+          "Divide: (0.67, 0.24, 0.09). They sum to 1, so the model favors class 1 clearly.",
+          "If the true class is 1, the loss is -log(0.67) = 0.40.",
+          "If the true class is 3, the loss is -log(0.09) = 2.41. Being confidently wrong costs much more.",
+        ],
+        result: "Cross entropy reads the probability the model gave to the truth, and charges the negative log of it.",
+      },
+      {
+        kind: "p",
+        text: "At prediction time you take the class with the highest probability. The probability itself is still worth keeping, since it tells you how sure the model is.",
+      },
+      {
+        kind: "caveat",
+        title: "Labels need the right encoding",
+        text: "Keras distinguishes sparse categorical cross entropy, where labels are integers, from categorical cross entropy, where labels are one-hot vectors. Using the wrong one trains a model that appears to run and learns nothing useful, because every label is compared against the wrong target shape. This is one of the most common silent mistakes in a first multiclass project, and it is worth checking the label shape before the first epoch.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "What property does softmax guarantee about its outputs?",
+        options: [
+          { id: "a", text: "They are all positive and sum to 1.", correct: true, why: "Exponentiation makes them positive and the division makes them a distribution." },
+          { id: "b", text: "They are all integers.", correct: false, why: "They are continuous values between 0 and 1." },
+          { id: "c", text: "Exactly one is 1 and the rest are 0.", correct: false, why: "That would be a hard label, not a probability." },
+          { id: "d", text: "They are all equal.", correct: false, why: "Equal outputs would mean the model cannot distinguish the classes." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "With scores (2, 1, 0), which class does the model predict?",
+        options: [
+          { id: "a", text: "The first, with probability about 0.67.", correct: true, why: "Exponentiating and normalizing gives (0.67, 0.24, 0.09)." },
+          { id: "b", text: "The last, since 0 is the lowest score.", correct: false, why: "The lowest score gets the lowest probability." },
+          { id: "c", text: "All three equally.", correct: false, why: "The scores differ, so the probabilities do too." },
+          { id: "d", text: "It cannot be determined without the labels.", correct: false, why: "The prediction comes from the scores alone; the labels only enter the loss." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "The true class is 3 and the model gave it probability 0.09. What is the loss?",
+        options: [
+          { id: "a", text: "About 2.41", correct: true, why: "The negative log of 0.09 is about 2.41, a large charge for a confident miss." },
+          { id: "b", text: "About 0.09", correct: false, why: "That is the probability, not the loss." },
+          { id: "c", text: "About 0.40", correct: false, why: "That is the loss if the correct class had probability 0.67." },
+          { id: "d", text: "Zero, since probabilities are always valid.", correct: false, why: "A valid probability can still be wrong, and the loss measures how wrong." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "Why does softmax reduce to the sigmoid when there are two classes?",
+        options: [
+          { id: "a", text: "Because the two scores compete for a total of 1, which is exactly the sigmoid's shape.", correct: true, why: "With two classes, normalizing two exponentials gives the logistic function." },
+          { id: "b", text: "Because the sigmoid is faster.", correct: false, why: "The equivalence is mathematical, not a speed choice." },
+          { id: "c", text: "Because two classes always use cross entropy.", correct: false, why: "The loss choice is separate from the equivalence." },
+          { id: "d", text: "It does not; the two are unrelated.", correct: false, why: "The sigmoid is the two-class case of softmax." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "A multiclass model trains but predicts the same class every time, and the loss barely moves. What is worth checking first?",
+        options: [
+          { id: "a", text: "The label encoding: integers or one-hot, matched to the loss.", correct: true, why: "A mismatch between label shape and loss is a classic silent failure that leaves the model unable to learn." },
+          { id: "b", text: "The number of epochs.", correct: false, why: "More epochs will not fix a wrong target shape." },
+          { id: "c", text: "The batch size.", correct: false, why: "Batching affects dynamics, not the meaning of the labels." },
+          { id: "d", text: "The number of hidden layers.", correct: false, why: "Capacity is not the issue if the targets are malformed." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
 ];
