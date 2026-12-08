@@ -525,4 +525,255 @@ export const week4: Unit[] = [
     ],
     source: { label: "Watch the week on Coursera", url: C2 },
   },
+
+  {
+    id: "c2w1u5",
+    title: "A network in code",
+    kicker: "Course 2, Week 1, Unit 5",
+    minutes: 5,
+    summary: "What a dense layer actually computes, and how few lines a working forward pass takes.",
+    covers: [
+      "What a Dense layer holds",
+      "Building a small network",
+      "Calling layers directly versus a full model",
+      "Reading shapes off the code",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "A dense layer is a weight matrix, a bias vector and an activation. Once you can see those three things in the code, the library stops being magic.",
+      },
+      {
+        kind: "analogy",
+        text: "A library function that ships a flat-pack wardrobe. The box is convenient, but if you never look inside you cannot tell why a shelf is missing. Knowing that a dense layer is three arrays means a broken model looks like a wiring problem rather than a mystery.",
+      },
+      {
+        kind: "p",
+        text: "In Keras, Dense(units=3, activation='relu') holds a weight matrix of shape (inputs, 3) and a bias vector of length 3. Its forward pass is exactly activation(X @ W + b).",
+      },
+      {
+        kind: "code",
+        title: "Three layers, forward pass only",
+        text: `import numpy as np
+from tensorflow.keras import Sequential
+from tensorflow.keras.layers import Dense
+
+model = Sequential([
+    Dense(3, activation='relu'),
+    Dense(1, activation='sigmoid'),
+])
+
+x = np.array([[1.0, 2.0]])
+a1 = model.layers[0](x)
+a2 = model.layers[1](a1)
+print(a1.shape, a2.shape)`,
+      },
+      {
+        kind: "p",
+        text: "The first layer has not been given an input size, so it builds its weights on the first call, using the shape of x. That is why a shape error appears at the first forward pass rather than when the layer is created.",
+      },
+      { kind: "h", text: "Two ways to run it" },
+      {
+        kind: "steps",
+        items: [
+          { label: "Layer by layer", text: "Call each layer in turn, as above. Useful for inspecting what happens in the middle and for checking shapes." },
+          { label: "The whole model", text: "model.predict(X) runs the entire forward pass for every row of X and returns the output array." },
+        ],
+      },
+      {
+        kind: "example",
+        title: "Reading shapes off the call",
+        steps: [
+          "x has shape (1, 2): one example, two features.",
+          "The first Dense has 3 units, so its weights are (2, 3) and its bias is (3,).",
+          "a1 = relu(x @ W1 + b1) has shape (1, 3).",
+          "The second Dense has 1 unit with a sigmoid, so a2 has shape (1, 1): one probability for one example.",
+        ],
+        result: "Every number in that trace is checkable by hand. Do it once on a tiny example and the library becomes predictable.",
+      },
+      {
+        kind: "caveat",
+        title: "This unit does not train anything",
+        text: "The code above runs a forward pass with untrained weights, so its output is meaningless. Training needs a loss, an optimizer and a call to fit, which is next week's material. Reading the output of an untrained network as a prediction is a common early mistake, and it looks plausible because a sigmoid always returns a number between 0 and 1.",
+      },
+      {
+        kind: "p",
+        text: "The useful habit from this unit: print shapes at every layer boundary. It costs one line and it catches the errors that otherwise show up as a model that trains quietly and predicts nothing useful.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "What does a dense layer hold?",
+        options: [
+          { id: "a", text: "A weight matrix, a bias vector and an activation function.", correct: true, why: "Those three are the entire layer, and its forward pass is activation(X @ W + b)." },
+          { id: "b", text: "The training data.", correct: false, why: "The data is passed in at call time." },
+          { id: "c", text: "The loss function.", correct: false, why: "The loss is chosen separately when the model is compiled." },
+          { id: "d", text: "The learning rate.", correct: false, why: "That belongs to the optimizer." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "A first Dense layer has 3 units and receives input of shape (1, 2). What shape are its weights?",
+        options: [
+          { id: "a", text: "(2, 3)", correct: true, why: "Two inputs by three units, so the product gives one row of three activations." },
+          { id: "b", text: "(3, 2)", correct: false, why: "That would be the transpose and would not multiply against a (1, 2) input." },
+          { id: "c", text: "(1, 3)", correct: false, why: "That is the output shape, not the weight shape." },
+          { id: "d", text: "(3, 3)", correct: false, why: "The input count has to appear." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "Why does a shape error often appear at the first forward pass rather than when the layer is created?",
+        options: [
+          { id: "a", text: "Because the layer builds its weights from the input shape it first sees.", correct: true, why: "Until data arrives, the layer does not know how many inputs it has." },
+          { id: "b", text: "Because Keras validates lazily for speed.", correct: false, why: "The real reason is that the input size is genuinely unknown until the call." },
+          { id: "c", text: "Because the activation function is undefined before training.", correct: false, why: "The activation is fixed at construction." },
+          { id: "d", text: "Because the bias is random.", correct: false, why: "Random initialization is unrelated to shape errors." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "You run a forward pass on a network with untrained weights. What is the output?",
+        options: [
+          { id: "a", text: "A number with no meaning yet, because the weights are random.", correct: true, why: "Training is what makes the weights useful. A sigmoid still returns a plausible-looking number." },
+          { id: "b", text: "The correct prediction.", correct: false, why: "Nothing has been learned." },
+          { id: "c", text: "An error, since the model is not trained.", correct: false, why: "The forward pass runs fine; it is just uninformative." },
+          { id: "d", text: "The training loss.", correct: false, why: "The loss requires labels and a loss function." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "What is the difference between calling layers in turn and calling model.predict(X)?",
+        options: [
+          { id: "a", text: "predict runs the whole pass over all rows of X; calling layers lets you inspect intermediates.", correct: true, why: "Same arithmetic, different granularity and different return shape." },
+          { id: "b", text: "predict trains the model.", correct: false, why: "Training is fit, not predict." },
+          { id: "c", text: "Calling layers applies a different activation.", correct: false, why: "Each layer applies its own activation either way." },
+          { id: "d", text: "predict only works for regression.", correct: false, why: "It works for any output layer." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
+
+  {
+    id: "c2w1u6",
+    title: "Choosing the activation",
+    kicker: "Course 2, Week 1, Unit 6",
+    minutes: 5,
+    summary: "ReLU in the middle, and an output layer that matches the answer you need. A short unit with a long reach.",
+    covers: [
+      "ReLU as the default for hidden layers",
+      "Output activations for regression and classification",
+      "Why the output choice is not a preference",
+      "Where the defaults come from",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Two decisions cover almost every case: ReLU in the hidden layers, and an output layer chosen to match the kind of answer you need.",
+      },
+      {
+        kind: "analogy",
+        text: "Choosing a plug for a socket. There is a right shape for the job and a few wrong ones that simply will not fit, and no amount of care with the wiring fixes a plug of the wrong shape.",
+      },
+      { kind: "h", text: "Hidden layers" },
+      {
+        kind: "p",
+        text: "ReLU is the default because it is cheap and it does not flatten the way the sigmoid does. For any positive input its slope is exactly 1, so gradients survive through many layers.",
+      },
+      {
+        kind: "p",
+        text: "The sigmoid is still the right choice when you genuinely need a value between 0 and 1 in the middle of a network, but that is rare. Flattening activations are the usual reason a deep network stops learning.",
+      },
+      { kind: "h", text: "The output layer" },
+      {
+        kind: "table",
+        head: ["Problem", "Output activation", "Why"],
+        rows: [
+          ["Regression, any real value", "Linear", "no bounds to respect"],
+          ["Binary classification", "Sigmoid", "one probability between 0 and 1"],
+          ["Multiclass, one of k", "Softmax", "k probabilities that sum to 1"],
+          ["Multi-label, several can be true", "Sigmoid per label", "each label is its own yes or no"],
+        ],
+      },
+      {
+        kind: "p",
+        text: "The output choice is not a matter of taste. A regression with a sigmoid output cannot predict a price above 1, and a multiclass problem with independent sigmoids can report two classes at 0.9 at the same time.",
+      },
+      {
+        kind: "example",
+        title: "Matching the output to the task",
+        steps: [
+          "Predicting tomorrow's demand in units: linear output, since the answer is any nonnegative number and a sigmoid would cap it at 1.",
+          "Deciding whether a transaction is fraudulent: one sigmoid, then a threshold chosen for the cost of each kind of mistake.",
+          "Sorting a photo into one of ten categories: ten outputs through softmax, so the numbers sum to 1 and can be read as a distribution.",
+          "Tagging a document with any of five topics: five independent sigmoids, because two topics can both apply.",
+        ],
+        result: "Four tasks, four output layers. Getting this wrong produces a model that trains and still cannot express the right answer.",
+      },
+      {
+        kind: "caveat",
+        title: "Defaults are starting points, not rules",
+        text: "ReLU is the default, not a law. Leaky ReLU, GELU and others exist because plain ReLU can stop responding for units whose inputs stay negative, and because some architectures benefit from smooth activations. What does not change is the constraint on the output layer: it has to be able to represent the answer the task requires. Also, the activation and the loss function must match, which is why cross entropy pairs with sigmoid or softmax and squared error pairs with a linear output.",
+      },
+      {
+        kind: "p",
+        text: "That closes the first week of course 2. A neuron is a weighted sum with a bend, a layer is a matrix of them, and a network is layers feeding layers. Next week is how those weights get learned.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "Which activation belongs in the hidden layers by default?",
+        options: [
+          { id: "a", text: "ReLU.", correct: true, why: "Cheap, and its slope of 1 for positive inputs keeps gradients alive through depth." },
+          { id: "b", text: "Sigmoid.", correct: false, why: "It flattens at both ends and slows deep training." },
+          { id: "c", text: "Linear.", correct: false, why: "Linear hidden layers collapse the network to one linear map." },
+          { id: "d", text: "Softmax.", correct: false, why: "That is an output layer for multiclass problems." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "You are predicting a house price. What output activation?",
+        options: [
+          { id: "a", text: "Linear.", correct: true, why: "The answer is an unbounded number, and any squashing function would clip it." },
+          { id: "b", text: "Sigmoid.", correct: false, why: "That caps the prediction between 0 and 1, which no price fits." },
+          { id: "c", text: "Softmax.", correct: false, why: "That produces a distribution over classes, not a price." },
+          { id: "d", text: "ReLU.", correct: false, why: "It would forbid negative predictions and is intended for hidden layers." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "Why is softmax used for a ten-class problem rather than ten sigmoids?",
+        options: [
+          { id: "a", text: "Because softmax forces the ten outputs to sum to 1, which matches exactly one class being true.", correct: true, why: "Independent sigmoids can all be high at once, which is wrong for mutually exclusive classes." },
+          { id: "b", text: "Because softmax trains faster.", correct: false, why: "Speed is not the reason." },
+          { id: "c", text: "Because sigmoid cannot output ten numbers.", correct: false, why: "It can, one per unit; they would just be independent." },
+          { id: "d", text: "Because softmax uses ReLU internally.", correct: false, why: "It uses exponentials and a normalization." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "A document can carry several topic tags at once. What output layer fits?",
+        options: [
+          { id: "a", text: "One sigmoid per tag.", correct: true, why: "Each tag is its own yes-or-no question, so independent probabilities are right." },
+          { id: "b", text: "Softmax over the tags.", correct: false, why: "Softmax forces the probabilities to sum to 1, so only one tag could be chosen." },
+          { id: "c", text: "A single linear output.", correct: false, why: "That produces one number, not a set of tags." },
+          { id: "d", text: "A single sigmoid.", correct: false, why: "One probability cannot describe several independent tags." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "Why must the activation and the loss function match?",
+        options: [
+          { id: "a", text: "Because each loss assumes a particular kind of output, such as a probability or an unbounded number.", correct: true, why: "Cross entropy needs probabilities; squared error expects a real value. Mismatching them breaks the gradients." },
+          { id: "b", text: "Because the library will not compile otherwise.", correct: false, why: "It often runs, which is what makes the mismatch dangerous." },
+          { id: "c", text: "Because the activation sets the learning rate.", correct: false, why: "The learning rate is an optimizer setting." },
+          { id: "d", text: "Because losses are chosen after training.", correct: false, why: "The loss is chosen before training, when the model is compiled." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
 ];
