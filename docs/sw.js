@@ -1,4 +1,4 @@
-const CACHE = "groundwork-v1";
+const CACHE = "groundwork-40658e7893";
 const SHELL = [
   "./",
   "./index.html",
