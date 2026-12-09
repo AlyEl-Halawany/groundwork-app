@@ -469,4 +469,233 @@ export const week6: Unit[] = [
     ],
     source: { label: "Watch the week on Coursera", url: C2 },
   },
+
+  {
+    id: "c2w3u5",
+    title: "Baselines and learning curves",
+    kicker: "Course 2, Week 3, Unit 5",
+    minutes: 6,
+    summary: "An error rate means nothing without a reference, and a curve against dataset size says whether more data is worth collecting.",
+    covers: [
+      "Why a baseline comes first",
+      "Human level performance as a reference",
+      "Learning curves for high bias and high variance",
+      "Deciding whether more data would help",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Ten percent error is excellent or terrible, depending on what is achievable. A baseline turns an error rate into a judgment.",
+      },
+      {
+        kind: "analogy",
+        text: "A runner's time means nothing without a course record. On one course a time is a triumph and on another it is a stroll. The baseline is the record.",
+      },
+      {
+        kind: "p",
+        text: "The baseline is the error you would accept as evidence that the task is essentially solved. It is often human level performance on the same task.",
+      },
+      {
+        kind: "p",
+        text: "If people reach 10 percent error on the same data, then a model at 11 percent has very little bias left and the remaining problem is variance. The same model at 20 percent has a bias problem.",
+      },
+      { kind: "h", text: "The learning curve" },
+      {
+        kind: "p",
+        text: "A learning curve plots training error and validation error against the number of training examples used.",
+      },
+      {
+        kind: "p",
+        text: "With very few examples, training error is low because the model can fit almost anything, and validation error is high. As examples are added, training error rises a little and validation error falls.",
+      },
+      {
+        kind: "list",
+        items: [
+          "High bias: the two curves meet quickly at a high error. More data will not help, because they have already converged.",
+          "High variance: a wide gap that is still closing. More data will help, and the curve shows how much.",
+        ],
+      },
+      {
+        kind: "example",
+        title: "Two curves, two decisions",
+        steps: [
+          "Curve one: training 0.30, validation 0.31, and both flat from 5,000 examples onward. Adding data is wasted effort; the model needs more capacity.",
+          "Curve two: training 0.05, validation 0.22, with the gap still narrowing at 5,000 examples. Collecting more data is the right investment.",
+          "In both cases the answer came from the shape of the curve, not from a single number.",
+        ],
+        result: "That is the practical value of the plot: it answers the question of whether to spend money on data or on model capacity, before you spend it.",
+      },
+      {
+        kind: "caveat",
+        title: "Curves are estimates, and they can lie",
+        text: "A learning curve is built from a limited sample, so its right-hand end is noisy, and extrapolating the trend past the data you have is a guess. It also assumes the new data resembles the old. If the extra examples come from a different period or a different population, the curve will not extend as drawn. Treat the shape as guidance for where to invest effort, not as a prediction with a decimal point.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "Why does an error rate need a baseline?",
+        options: [
+          { id: "a", text: "Because whether an error is high depends on what is achievable on that task.", correct: true, why: "Ten percent can be near the ceiling or far from it, depending on the problem." },
+          { id: "b", text: "Because error rates are always relative to the training set.", correct: false, why: "Held-out error is absolute; it is the judgment of high or low that is relative." },
+          { id: "c", text: "Because baselines improve the model.", correct: false, why: "A baseline is a reference point, not a training technique." },
+          { id: "d", text: "Because the cost function needs a constant.", correct: false, why: "The cost does not use the baseline." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "Human error on a task is 10 percent and your model reaches 11 percent. What follows?",
+        options: [
+          { id: "a", text: "There is little bias left; further gains would come from reducing variance.", correct: true, why: "The model is close to the achievable floor, so capacity is no longer the bottleneck." },
+          { id: "b", text: "The model is badly biased.", correct: false, why: "Bias would show as a large gap above the baseline." },
+          { id: "c", text: "The model has memorized the data.", correct: false, why: "Memorizing would show as a large gap between training and validation error." },
+          { id: "d", text: "The baseline is wrong.", correct: false, why: "Nothing here suggests that." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "Training and validation curves meet quickly at a high error. What does that mean?",
+        options: [
+          { id: "a", text: "High bias, and more data will not help.", correct: true, why: "The curves have converged, so additional examples move neither." },
+          { id: "b", text: "High variance, so collect more data.", correct: false, why: "Variance shows as a persistent gap." },
+          { id: "c", text: "The model is working well.", correct: false, why: "The shared level is high." },
+          { id: "d", text: "The learning rate is too large.", correct: false, why: "The curves would not converge; they would diverge." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "Training error 0.05, validation error 0.22, and the gap is still narrowing as data grows. What is the right investment?",
+        options: [
+          { id: "a", text: "More training data.", correct: true, why: "A gap that is still closing is the signature of variance that more data can reduce." },
+          { id: "b", text: "A larger network.", correct: false, why: "That would widen the gap." },
+          { id: "c", text: "More epochs.", correct: false, why: "That fits the training set more closely." },
+          { id: "d", text: "Fewer features.", correct: false, why: "That may help, but the curve is pointing at data as the highest-value move." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "What is a real limitation of extrapolating a learning curve?",
+        options: [
+          { id: "a", text: "New data may come from a different period or population, so the curve may not extend as drawn.", correct: true, why: "The curve assumes the added examples resemble the existing ones." },
+          { id: "b", text: "Curves cannot be plotted for neural networks.", correct: false, why: "They can, for any model." },
+          { id: "c", text: "They require the test set.", correct: false, why: "They are built from training and validation data." },
+          { id: "d", text: "They only work for regression.", correct: false, why: "They apply to classification too." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
+
+  {
+    id: "c2w3u6",
+    title: "Error analysis, transfer learning and fairness",
+    kicker: "Course 2, Week 3, Unit 6",
+    minutes: 6,
+    summary: "Read the mistakes yourself, borrow a model trained on a bigger problem, and check who the data leaves out.",
+    covers: [
+      "Manual error analysis on a small sample",
+      "Using it to choose the next feature",
+      "Transfer learning in four steps",
+      "Skewed data and fairness",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Aggregate error tells you how often the model is wrong. Reading the mistakes tells you why, and that is what decides the next move.",
+      },
+      {
+        kind: "analogy",
+        text: "A restaurant with a 20 percent complaint rate has a number, not a diagnosis. Reading twenty complaint cards tells you it is the waiting time, not the food. Twenty is enough to see the pattern.",
+      },
+      { kind: "h", text: "Error analysis, in practice" },
+      {
+        kind: "steps",
+        items: [
+          { label: "Sample", text: "Take about a hundred misclassified validation examples. A hundred is enough to see patterns and small enough to read." },
+          { label: "Group", text: "Sort them into categories by what went wrong: blurry images, background noise, a class that looks like another." },
+          { label: "Count", text: "The largest groups are the ones worth attacking, and the counts say how much a fix could buy." },
+          { label: "Act", text: "Often the answer is a new feature or more data of a specific kind, not a bigger model." },
+        ],
+      },
+      {
+        kind: "p",
+        text: "This is also the moment to check for mislabeled data. A handful of wrong labels in the sample can explain a surprising share of the error.",
+      },
+      { kind: "h", text: "Transfer learning" },
+      {
+        kind: "p",
+        text: "When a related task has a large dataset, its trained network is a better starting point than random weights.",
+      },
+      {
+        kind: "p",
+        text: "The recipe: take the pretrained network, keep its layers, replace the output layer with one sized for your classes, and train. Often you freeze the early layers and train only the new output.",
+      },
+      {
+        kind: "p",
+        text: "It works because early layers learn general features, such as edges, that are useful on almost any image task. It needs far less data than training from scratch.",
+      },
+      {
+        kind: "caveat",
+        title: "Accuracy does not settle fairness",
+        text: "A model can be accurate overall and much worse on a subgroup, especially when that subgroup is rare in the training data. Checking overall accuracy is not a fairness check. You have to measure performance per group, look at who is represented in the data, and ask what the model is being used to decide. A hiring or medical model with excellent average accuracy can still cause concentrated harm, and no amount of tuning removes a bias that is present in the labels themselves.",
+      },
+      {
+        kind: "p",
+        text: "That closes the evaluation week. None of it made a model more accurate. All of it decides whether you know what you have.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "What is the point of manually reading about a hundred misclassified examples?",
+        options: [
+          { id: "a", text: "To find the pattern behind the errors and decide what to fix next.", correct: true, why: "The counts per category say which fix would buy the most." },
+          { id: "b", text: "To relabel them and train again.", correct: false, why: "Relabeling everything is expensive and is not the main purpose." },
+          { id: "c", text: "To compute the accuracy precisely.", correct: false, why: "Accuracy is already computed from the full validation set." },
+          { id: "d", text: "To reduce the size of the test set.", correct: false, why: "Nothing about the split changes." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "What is the first step of transfer learning?",
+        options: [
+          { id: "a", text: "Start from a network already trained on a related, larger task.", correct: true, why: "The pretrained weights are the point; early layers carry general features." },
+          { id: "b", text: "Train from random weights on your small dataset.", correct: false, why: "That is the approach transfer learning is meant to replace." },
+          { id: "c", text: "Delete the hidden layers.", correct: false, why: "The hidden layers are what you keep." },
+          { id: "d", text: "Collect a new dataset of the same size.", correct: false, why: "The technique exists precisely because you cannot." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "Why does transfer learning work with a small dataset?",
+        options: [
+          { id: "a", text: "Because early layers learn general features that are useful for many tasks.", correct: true, why: "Edges and textures transfer; only the last layers need your specific labels." },
+          { id: "b", text: "Because it increases the number of parameters.", correct: false, why: "Parameter count is not the mechanism." },
+          { id: "c", text: "Because it removes the need for validation.", correct: false, why: "Evaluation is still required." },
+          { id: "d", text: "Because it trains faster in wall clock time only.", correct: false, why: "Speed is a bonus, not the reason it works." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "A model has 95 percent overall accuracy. Does that settle whether it is fair?",
+        options: [
+          { id: "a", text: "No. Performance has to be measured per group, and the data has to be checked for who is missing.", correct: true, why: "An average can hide a subgroup where the model fails badly." },
+          { id: "b", text: "Yes, above 90 percent is considered fair.", correct: false, why: "There is no such threshold, and the average hides subgroup performance." },
+          { id: "c", text: "Yes, if the test set was held out.", correct: false, why: "Holding out data makes the estimate honest, not the outcome fair." },
+          { id: "d", text: "Only if the model is linear.", correct: false, why: "Model family does not settle the question either." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "A large share of the misclassified examples turn out to be mislabeled. What should you do?",
+        options: [
+          { id: "a", text: "Fix the labels and re-evaluate, since some of the measured error was never real.", correct: true, why: "Label errors put a floor under the error rate and can mislead every diagnosis that follows." },
+          { id: "b", text: "Ignore it, since labels are given.", correct: false, why: "Label quality bounds what the model can learn." },
+          { id: "c", text: "Train longer.", correct: false, why: "No amount of training fixes wrong targets." },
+          { id: "d", text: "Switch to a larger network.", correct: false, why: "Capacity cannot compensate for bad labels." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
 ];
