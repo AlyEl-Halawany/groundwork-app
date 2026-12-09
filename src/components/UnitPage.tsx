@@ -35,7 +35,6 @@ export function UnitPage({
       </nav>
 
       <header className="unit-head">
-        <span className="kicker">{unit.kicker}</span>
         <h1>{unit.title}</h1>
         <p className="unit-meta">
           Unit {index + 1} of 60 · {unit.minutes} min · {unit.quiz.length} questions
@@ -45,7 +44,7 @@ export function UnitPage({
 
       <details className="covers">
         <summary>
-          What this unit covers <span className="covers-count">{unit.covers.length}</span>
+          <span>What this unit covers</span><span className="covers-count">{unit.covers.length} points</span>
         </summary>
         <ul>
           {unit.covers.map((c) => (

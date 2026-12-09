@@ -53,7 +53,6 @@ export function DecisionPage() {
         <span>{d.project}</span>
       </nav>
       <header className="unit-head">
-        <span className="kicker">{d.project}</span>
         <h1>{d.title}</h1>
       </header>
 
