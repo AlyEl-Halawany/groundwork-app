@@ -10,15 +10,15 @@ const week7Base: Unit[] = [
     minutes: 5,
     summary: "No weighted sums, no gradient descent. A decision tree asks one question at a time and follows the answer down.",
     covers: [
-      "The tree model: nodes, branches and leaves",
+      "Nodes, branches and leaves",
       "Why this is a different family from everything so far",
       "How a prediction is made",
-      "What trees are good and bad at",
+      "What trees are good at, and bad at",
     ],
     blocks: [
       {
         kind: "lead",
-        text: "Every model so far computed a weighted sum. A decision tree does something else entirely: it asks a series of yes-or-no questions and follows the answers to a leaf.",
+        text: "Every model so far computed a weighted sum. A decision tree does something else: it asks a series of yes-or-no questions and follows the answers down to a leaf.",
       },
       {
         kind: "analogy",
@@ -36,30 +36,30 @@ const week7Base: Unit[] = [
         kind: "example",
         title: "Classifying an animal in three questions",
         steps: [
-          "Root: does it have feathers? Yes leads left, no leads right.",
+          "Root: does it have feathers? Yes goes left, no goes right.",
           "Left branch: can it fly? Yes gives the leaf eagle, no gives the leaf penguin.",
           "Right branch: does it live in water? Yes gives dolphin, no gives dog.",
           "A penguin answers yes, then no, and lands on the leaf that says penguin. Three questions, no arithmetic.",
         ],
-        result: "The depth of the tree bounds how many questions are asked. A tree of depth three asks at most three.",
+        result: "The depth of the tree bounds how many questions get asked. A tree of depth three asks at most three.",
       },
       { kind: "h", text: "Why this family is different" },
       {
         kind: "p",
-        text: "There are no weights to learn and no cost surface to descend. Training a tree is a search over which feature to test at each node, and it is done greedily, one node at a time.",
+        text: "There are no weights to learn and no cost surface to walk down. Training a tree is a search over which feature to test at each node, done greedily, one node at a time.",
       },
       {
         kind: "p",
-        text: "That difference has consequences. Trees need no feature scaling, because a question only compares a value against a threshold. They can also capture a step change that a linear model would smooth over.",
+        text: "That difference has consequences. Trees need no feature scaling, because a question only compares a value against a threshold. They can also capture a sudden step that a linear model would smooth over.",
       },
       {
         kind: "caveat",
         title: "A single tree is unstable",
-        text: "Small changes in the training data can produce a completely different tree, because the choice at the root changes everything below it. A tree is also a piecewise constant function, so it cannot express a smooth relationship without many splits, and it extrapolates badly: outside the range of the training data it just repeats the nearest leaf. This instability is not a flaw in the implementation, and it is the reason the last unit of this week is about forests rather than single trees.",
+        text: "Small changes in the training data can produce a completely different tree, because the choice at the root changes everything below it. A tree is also a piecewise constant function, so it cannot express a smooth relationship without many splits, and it extrapolates badly: outside the range of the training data it just repeats the nearest leaf. That instability is not a bug in the implementation, and it is why the last unit of this week is about forests rather than single trees.",
       },
       {
         kind: "p",
-        text: "The next question is the interesting one: with dozens of features and hundreds of possible thresholds, how does the algorithm decide which question to ask first?",
+        text: "The interesting question is the next one: with dozens of features and hundreds of possible thresholds, how does the algorithm decide which question to ask first?",
       },
     ],
     quiz: [
@@ -67,19 +67,19 @@ const week7Base: Unit[] = [
         id: "q1",
         prompt: "How does a decision tree make a prediction?",
         options: [
-          { id: "a", text: "By following a sequence of feature tests from the root to a leaf.", correct: true, why: "Each answer chooses a branch, and the leaf holds the answer." },
-          { id: "b", text: "By computing a weighted sum of the features.", correct: false, why: "That is the model family from courses 1 and 2's earlier weeks." },
-          { id: "c", text: "By finding the nearest training example.", correct: false, why: "That is nearest neighbors, a different method." },
-          { id: "d", text: "By minimizing a cost with gradient descent.", correct: false, why: "Trees are trained by choosing splits, not by gradient descent." },
+          { id: "a", text: "By following a series of feature tests from the root to a leaf.", correct: true, why: "Each answer picks a branch, and the leaf holds the answer." },
+          { id: "b", text: "By computing a weighted sum of the features.", correct: false, why: "That is the model family from the earlier courses." },
+          { id: "c", text: "By finding the nearest training example.", correct: false, why: "That is nearest neighbours, a different method." },
+          { id: "d", text: "By minimising a cost with gradient descent.", correct: false, why: "Trees are trained by choosing splits, not by gradient descent." },
         ],
       },
       {
         id: "q2",
         prompt: "What sits in a leaf of a decision tree?",
         options: [
-          { id: "a", text: "The prediction for examples that reach it.", correct: true, why: "Leaves are the endpoints, so they hold the answer: a class, or a number for regression trees." },
+          { id: "a", text: "The prediction for examples that reach it.", correct: true, why: "Leaves are the endpoints, so they hold the answer: a class, or a number for a regression tree." },
           { id: "b", text: "A feature test.", correct: false, why: "Tests belong to internal nodes." },
-          { id: "c", text: "The training data.", correct: false, why: "The data informs the splits but is not stored at the leaves." },
+          { id: "c", text: "The training data.", correct: false, why: "The data shapes the splits but is not stored at the leaves." },
           { id: "d", text: "A weight.", correct: false, why: "Trees have no weights." },
         ],
       },
@@ -87,19 +87,19 @@ const week7Base: Unit[] = [
         id: "q3",
         prompt: "Why does a decision tree not need feature scaling?",
         options: [
-          { id: "a", text: "Because each test compares one feature against a threshold, and the order of values is unchanged by a monotone rescale.", correct: true, why: "Scaling changes the numbers, not which examples fall on which side of a threshold." },
-          { id: "b", text: "Because trees normalize the data internally.", correct: false, why: "No normalization is needed, so none is done." },
+          { id: "a", text: "Because each test compares one feature with a threshold, and rescaling does not change which side of it a value falls on.", correct: true, why: "Scaling changes the numbers, not the ordering." },
+          { id: "b", text: "Because trees normalise the data internally.", correct: false, why: "No normalisation is needed, so none is done." },
           { id: "c", text: "Because trees only use categorical features.", correct: false, why: "They handle continuous features with thresholds." },
-          { id: "d", text: "Because trees do not use all the features.", correct: false, why: "Feature use is unrelated to scaling." },
+          { id: "d", text: "Because trees do not use all the features.", correct: false, why: "Feature use has nothing to do with scaling." },
         ],
       },
       {
         id: "q4",
         prompt: "What is a real weakness of a single decision tree?",
         options: [
-          { id: "a", text: "It is unstable: a small change in the data can produce a very different tree.", correct: true, why: "The greedy choice at the root determines everything below it." },
+          { id: "a", text: "It is unstable: a small change in the data can give a very different tree.", correct: true, why: "The greedy choice at the root decides everything below it." },
           { id: "b", text: "It cannot handle more than two features.", correct: false, why: "It can test any number of features." },
-          { id: "c", text: "It requires the labels to be numeric.", correct: false, why: "Classification trees handle categorical labels." },
+          { id: "c", text: "It needs the labels to be numeric.", correct: false, why: "Classification trees handle categorical labels." },
           { id: "d", text: "It cannot be evaluated on held-out data.", correct: false, why: "It is evaluated like any other model." },
         ],
       },
@@ -109,8 +109,8 @@ const week7Base: Unit[] = [
         options: [
           { id: "a", text: "Splits are chosen greedily, one node at a time, with no gradient descent.", correct: true, why: "The search is over which question to ask, not over continuous weights." },
           { id: "b", text: "Trees are trained by backpropagation.", correct: false, why: "There are no weights to differentiate." },
-          { id: "c", text: "Trees require more epochs.", correct: false, why: "Epochs are a gradient descent concept." },
-          { id: "d", text: "Trees use a cost function and an optimizer.", correct: false, why: "They use a purity criterion, chosen greedily." },
+          { id: "c", text: "Trees need more epochs.", correct: false, why: "Epochs are a gradient descent idea." },
+          { id: "d", text: "Trees use a cost function and an optimizer.", correct: false, why: "They use a purity score, chosen greedily." },
         ],
       },
     ],
@@ -126,8 +126,8 @@ const week7Base: Unit[] = [
     covers: [
       "Purity as the goal",
       "The greedy search over features and thresholds",
-      "Why the algorithm is greedy, and why that is fine",
-      "Stopping rules and the risk of a huge tree",
+      "Why greedy is acceptable",
+      "Stopping rules, and the risk of a huge tree",
     ],
     blocks: [
       {
@@ -155,22 +155,22 @@ const week7Base: Unit[] = [
       { kind: "h", text: "Why greedy is acceptable" },
       {
         kind: "p",
-        text: "Choosing the best split now is not guaranteed to produce the best tree overall, because a mediocre split might enable a much better one below it.",
+        text: "Picking the best split now does not guarantee the best tree overall, because a mediocre split might allow a much better one below it.",
       },
       {
         kind: "p",
-        text: "Searching every possible tree is computationally impossible, so greedy is the practical choice, and it works well enough that every standard implementation does it.",
+        text: "Searching every possible tree is computationally out of reach, so greedy is the practical choice, and it works well enough that every standard implementation does it.",
       },
       {
         kind: "example",
         title: "Two candidate splits",
         steps: [
           "Parent: 8 examples, 4 positive and 4 negative. Completely mixed.",
-          "Split A on feature 1 puts 3 positive and 1 negative left, and 1 positive and 3 negative right. Both children are still mixed.",
+          "Split A on feature 1 leaves 3 positive and 1 negative on the left, 1 positive and 3 negative on the right. Both children are still mixed.",
           "Split B on feature 2 puts all 4 positives left and all 4 negatives right. Both children are pure.",
           "The algorithm keeps B, because its children are pure and A's are not.",
         ],
-        result: "The scoring formula just makes that comparison precise for cases where no split is perfect.",
+        result: "The scoring formula just makes that comparison precise for the cases where no split is perfect.",
       },
       { kind: "h", text: "When to stop" },
       {
@@ -185,7 +185,7 @@ const week7Base: Unit[] = [
       {
         kind: "caveat",
         title: "An unconstrained tree will overfit",
-        text: "Left alone, a tree keeps splitting until every training example sits in a pure leaf of its own. That tree has memorized the training set, and its accuracy on new data collapses. The two controls are pre-pruning, which stops growth with a depth or minimum-size limit, and post-pruning, which grows the tree and then cuts back branches that do not help on validation data. Both are the same bias-variance tradeoff from last week, expressed as tree size.",
+        text: "Left alone, a tree keeps splitting until every training example sits in a pure leaf of its own. That tree has memorised the training set, and its accuracy on new data collapses. The two controls are pre-pruning, which stops growth with a depth or minimum-size limit, and post-pruning, which grows the tree and then cuts back branches that do not help on validation data. Both are last week's bias-variance tradeoff, expressed as tree size.",
       },
     ],
     quiz: [
@@ -195,7 +195,7 @@ const week7Base: Unit[] = [
         options: [
           { id: "a", text: "Its children are purer than the parent was.", correct: true, why: "The goal at each node is to separate the classes, and purity measures how well it did." },
           { id: "b", text: "It divides the examples exactly in half.", correct: false, why: "A balanced split can still leave both halves mixed." },
-          { id: "c", text: "It uses the feature with the largest values.", correct: false, why: "Feature magnitude is irrelevant to the ordering of examples." },
+          { id: "c", text: "It uses the feature with the largest values.", correct: false, why: "How large a feature's values are does not matter." },
           { id: "d", text: "It comes first in the column order.", correct: false, why: "Column order carries no information." },
         ],
       },
@@ -203,8 +203,8 @@ const week7Base: Unit[] = [
         id: "q2",
         prompt: "Why is the tree grown greedily rather than optimally?",
         options: [
-          { id: "a", text: "Because searching all possible trees is computationally infeasible.", correct: true, why: "Greedy search is the practical alternative, and it works well." },
-          { id: "b", text: "Because greedy search is guaranteed optimal.", correct: false, why: "It is not; a worse split now could enable a better one below." },
+          { id: "a", text: "Because searching all possible trees is computationally out of reach.", correct: true, why: "Greedy search is the practical alternative, and it works well." },
+          { id: "b", text: "Because greedy search is guaranteed optimal.", correct: false, why: "It is not. A worse split now could allow a better one below." },
           { id: "c", text: "Because trees cannot be evaluated.", correct: false, why: "They can be, and greedy growth is still the standard." },
           { id: "d", text: "Because purity is undefined for larger trees.", correct: false, why: "Purity is computed per node at any depth." },
         ],
@@ -213,9 +213,9 @@ const week7Base: Unit[] = [
         id: "q3",
         prompt: "What happens if you let a tree grow with no limits?",
         options: [
-          { id: "a", text: "It fits the training set almost perfectly and overfits.", correct: true, why: "Every example ends up in its own leaf, which is memorization." },
+          { id: "a", text: "It fits the training set almost perfectly and overfits.", correct: true, why: "Every example ends up in its own leaf, which is memorisation." },
           { id: "b", text: "It underfits.", correct: false, why: "Underfitting comes from trees that are too small." },
-          { id: "c", text: "It stops early on its own.", correct: false, why: "Without a stopping rule it keeps splitting." },
+          { id: "c", text: "It stops early on its own.", correct: false, why: "With no stopping rule it keeps splitting." },
           { id: "d", text: "It becomes a linear model.", correct: false, why: "It stays piecewise constant." },
         ],
       },
@@ -223,9 +223,9 @@ const week7Base: Unit[] = [
         id: "q4",
         prompt: "Which of these is a legitimate stopping rule?",
         options: [
-          { id: "a", text: "Stop when the node reaches a maximum depth.", correct: true, why: "Depth limits are the standard pre-pruning control." },
-          { id: "b", text: "Stop when the loss is NaN.", correct: false, why: "That indicates a numerical failure, not a designed stop." },
-          { id: "c", text: "Stop when accuracy on the training set reaches 100 percent.", correct: false, why: "That is precisely the overfitting point." },
+          { id: "a", text: "Stop when a node reaches a maximum depth.", correct: true, why: "A depth limit is the standard pre-pruning control." },
+          { id: "b", text: "Stop when the loss is NaN.", correct: false, why: "That is a numerical failure, not a designed stop." },
+          { id: "c", text: "Stop when training accuracy reaches 100 percent.", correct: false, why: "That is exactly the overfitting point." },
           { id: "d", text: "Stop when the learning rate decays.", correct: false, why: "There is no learning rate in tree training." },
         ],
       },
@@ -233,8 +233,8 @@ const week7Base: Unit[] = [
         id: "q5",
         prompt: "What is the difference between pre-pruning and post-pruning?",
         options: [
-          { id: "a", text: "Pre-pruning stops growth early; post-pruning grows fully then cuts back weak branches.", correct: true, why: "Both control size, from opposite directions." },
-          { id: "b", text: "Pre-pruning is for regression and post-pruning for classification.", correct: false, why: "Both apply to either task." },
+          { id: "a", text: "Pre-pruning stops growth early; post-pruning grows fully and then cuts back weak branches.", correct: true, why: "Both control size, from opposite directions." },
+          { id: "b", text: "Pre-pruning is for regression, post-pruning for classification.", correct: false, why: "Both apply to either task." },
           { id: "c", text: "Post-pruning removes features from the data.", correct: false, why: "It removes branches, not columns." },
           { id: "d", text: "They are the same thing under two names.", correct: false, why: "They act at different stages of training." },
         ],
@@ -252,7 +252,7 @@ const week7Base: Unit[] = [
     covers: [
       "Entropy as a measure of mixture",
       "The formula and its three anchor values",
-      "Information gain as the improvement from a split",
+      "Information gain as the improvement a split makes",
       "A worked comparison of two splits",
     ],
     blocks: [
@@ -280,7 +280,7 @@ const week7Base: Unit[] = [
       },
       {
         kind: "p",
-        text: "Those three anchors are worth memorizing, because they let you sanity-check any value you compute.",
+        text: "Those three anchors are worth remembering, because they let you sanity-check any value you compute.",
       },
       { kind: "h", text: "From entropy to information gain" },
       {
@@ -297,20 +297,20 @@ const week7Base: Unit[] = [
         title: "Two splits, scored",
         steps: [
           "Parent: 4 positive, 4 negative, so p = 0.5 and H = 1.",
-          "Split A: left has 3 positive and 1 negative (p = 0.75, H = 0.81); right has 1 positive and 3 negative (p = 0.25, H = 0.81). Weighted average 0.81, so gain = 1 - 0.81 = 0.19.",
-          "Split B: left has 4 positive and 0 negative (H = 0); right has 0 positive and 4 negative (H = 0). Weighted average 0, so gain = 1.",
+          "Split A: left has 3 positive and 1 negative (p = 0.75, H = 0.81). Right has 1 positive and 3 negative (p = 0.25, H = 0.81). Weighted average 0.81, so the gain is 1 - 0.81 = 0.19.",
+          "Split B: left has 4 positive and 0 negative (H = 0). Right has 0 positive and 4 negative (H = 0). Weighted average 0, so the gain is 1.",
           "The algorithm chooses B, and the numbers say why: it removed all of the uncertainty.",
         ],
-        result: "Entropy turns the intuition about pure children into a comparison a computer can make over hundreds of candidate splits.",
+        result: "Entropy turns the intuition about pure children into a comparison a computer can run over hundreds of candidate splits.",
       },
       {
         kind: "caveat",
         title: "Gain always rewards more splits",
-        text: "Information gain is biased toward features with many distinct values, because a feature with a unique value per example can split into pure singletons and score a perfect gain while learning nothing that generalizes. That is why implementations use limits on tree size, and why some variants divide the gain by the split's own entropy to correct for it. Seeing a suspiciously perfect gain on an identifier-like column is a sign to drop that column, not to celebrate.",
+        text: "Information gain favours features with many distinct values, because a feature with a unique value per example can split into pure singletons and score a perfect gain while learning nothing that generalises. That is why implementations limit tree size, and why some variants divide the gain by the split's own entropy to correct for it. A suspiciously perfect gain on an identifier-like column is a sign to drop that column, not to celebrate.",
       },
       {
         kind: "p",
-        text: "One practical note: the base of the logarithm changes the scale but not the ranking, so the choice between log base 2 and the natural log does not change which split wins.",
+        text: "One practical note: the base of the logarithm changes the scale but not the ranking, so log base 2 and the natural log pick the same split.",
       },
     ],
     quiz: [
@@ -318,7 +318,7 @@ const week7Base: Unit[] = [
         id: "q1",
         prompt: "What is the entropy of a node with equal numbers of both classes?",
         options: [
-          { id: "a", text: "1, the maximum for two classes.", correct: true, why: "At p = 0.5 the formula gives exactly 1, which is the most mixed a two-class node can be." },
+          { id: "a", text: "1, the maximum for two classes.", correct: true, why: "At p = 0.5 the formula gives exactly 1, the most mixed a two-class node can be." },
           { id: "b", text: "0", correct: false, why: "Zero means pure." },
           { id: "c", text: "0.5", correct: false, why: "Half is the fraction of positives, not the entropy." },
           { id: "d", text: "It depends on the number of examples.", correct: false, why: "Entropy depends on the fraction, not the count." },
@@ -330,36 +330,36 @@ const week7Base: Unit[] = [
         options: [
           { id: "a", text: "0", correct: true, why: "There is no uncertainty about the next draw, so the entropy is zero." },
           { id: "b", text: "1", correct: false, why: "One is the maximum mixture, the opposite of this." },
-          { id: "c", text: "Undefined", correct: false, why: "The formula handles p = 0 and p = 1 with the convention that 0 log 0 is 0." },
+          { id: "c", text: "Undefined", correct: false, why: "The formula handles p = 0 and p = 1 by treating 0 log 0 as 0." },
           { id: "d", text: "Equal to the number of examples.", correct: false, why: "Entropy is not a count." },
         ],
       },
       {
         id: "q3",
-        prompt: "A split takes a parent with entropy 1 and produces two children with entropies 0.81 and 0.81, equally sized. What is the gain?",
+        prompt: "A split takes a parent with entropy 1 and produces two equally sized children with entropy 0.81 each. What is the gain?",
         options: [
           { id: "a", text: "About 0.19", correct: true, why: "The weighted average is 0.81, and 1 minus 0.81 is 0.19." },
           { id: "b", text: "About 0.81", correct: false, why: "That is the child entropy, not the improvement." },
-          { id: "c", text: "About 1.62", correct: false, why: "That adds the children rather than averaging them." },
+          { id: "c", text: "About 1.62", correct: false, why: "That adds the children instead of averaging them." },
           { id: "d", text: "Zero", correct: false, why: "The children are purer than the parent, so something was gained." },
         ],
       },
       {
         id: "q4",
-        prompt: "Why can information gain be misleading with a feature that has a unique value for every example?",
+        prompt: "Why can information gain mislead on a feature with a unique value for every example?",
         options: [
-          { id: "a", text: "Because it can split into pure singletons and score a perfect gain while generalizing to nothing.", correct: true, why: "This is the bias of the measure toward many-valued features, and it is why identifiers must be dropped." },
+          { id: "a", text: "Because it can split into pure singletons, score a perfect gain, and generalise to nothing.", correct: true, why: "That is the measure's bias toward many-valued features, and it is why identifiers must be dropped." },
           { id: "b", text: "Because such a feature cannot be split.", correct: false, why: "It can, trivially, one value per child." },
-          { id: "c", text: "Because entropy is undefined for unique values.", correct: false, why: "It is defined; the result is just useless." },
-          { id: "d", text: "Because the formula requires binary features.", correct: false, why: "It handles any number of branches." },
+          { id: "c", text: "Because entropy is undefined for unique values.", correct: false, why: "It is defined. The result is just useless." },
+          { id: "d", text: "Because the formula needs binary features.", correct: false, why: "It handles any number of branches." },
         ],
       },
       {
         id: "q5",
-        prompt: "Does using natural log instead of log base 2 change which split is chosen?",
+        prompt: "Does using the natural log instead of log base 2 change which split is chosen?",
         options: [
           { id: "a", text: "No. It rescales every entropy by the same constant, so the ranking is unchanged.", correct: true, why: "A constant factor cannot reorder values." },
-          { id: "b", text: "Yes, and base 2 is required.", correct: false, why: "The base is a convention for reporting, not a requirement." },
+          { id: "b", text: "Yes, and base 2 is required.", correct: false, why: "The base is a reporting convention, not a requirement." },
           { id: "c", text: "Yes, because entropy becomes negative.", correct: false, why: "The scale changes, not the sign." },
           { id: "d", text: "Only for regression trees.", correct: false, why: "The argument holds for any split scoring." },
         ],
@@ -372,13 +372,13 @@ const week7Base: Unit[] = [
 const week7bExtra: Unit[] = [
   {
     id: "c2w4u4",
-    title: "Features a tree cannot take as-is",
+    title: "Features a tree cannot take as they are",
     kicker: "Course 2, Week 4, Unit 4",
     minutes: 6,
-    summary: "Category labels and continuous numbers both need a small translation before a tree can ask a question about them.",
+    summary: "Category names and continuous numbers both need a small translation before a tree can ask a question about them.",
     covers: [
-      "Why a category label cannot be fed in as a number",
-      "One-hot encoding, and how many columns it costs",
+      "Why a category label cannot go in as a number",
+      "One-hot encoding, and the columns it costs",
       "Splitting a continuous feature on thresholds",
       "Which thresholds are worth trying",
     ],
@@ -389,16 +389,16 @@ const week7bExtra: Unit[] = [
       },
       {
         kind: "analogy",
-        text: "Sorting shirts into drawers. If you label the drawers 1, 2 and 3, you have accidentally claimed that drawer 3 is more than drawer 1, and that 2 is halfway between them. One-hot encoding gives each drawer its own labeled button instead of a number.",
+        text: "Sorting shirts into drawers. Label the drawers 1, 2 and 3 and you have accidentally claimed that drawer 3 is more than drawer 1, and that 2 sits halfway between them. One-hot encoding gives each drawer its own labelled button instead of a number.",
       },
       { kind: "h", text: "The category problem" },
       {
         kind: "p",
-        text: "Encode ear shape as 1 for pointy, 2 for floppy and 3 for oval, and you have told the model that floppy is twice pointy, and that pointy and oval are on opposite ends of a scale. Neither statement is true.",
+        text: "Encode ear shape as 1 for pointy, 2 for floppy and 3 for oval, and you have told the model that floppy is twice pointy, and that pointy and oval are at opposite ends of a scale. Neither is true.",
       },
       {
         kind: "p",
-        text: "One-hot encoding replaces the single column with one column per category. Pointy becomes 1,0,0. Floppy becomes 0,1,0. Oval becomes 0,0,1. Now no order is implied, and a tree can test any single column.",
+        text: "One-hot encoding replaces the single column with one column per category. Pointy becomes 1,0,0. Floppy becomes 0,1,0. Oval becomes 0,0,1. No order is implied, and a tree can test any one column.",
       },
       {
         kind: "example",
@@ -406,8 +406,8 @@ const week7bExtra: Unit[] = [
         steps: [
           "Original column: pointy, floppy, oval, floppy.",
           "After one-hot: three columns, one per category, each holding 1 for a match and 0 otherwise.",
-          "Row 2 reads 0, 1, 0 and row 4 reads 0, 1, 0 as well, which is correct: they are the same category.",
-          "A tree can now split on 'is floppy' as a single clean question.",
+          "Row 2 reads 0, 1, 0 and row 4 reads 0, 1, 0 as well, which is right: they are the same category.",
+          "A tree can now split on 'is floppy' as one clean question.",
         ],
         result: "The cost is one column per category, which grows fast on a column with hundreds of distinct values.",
       },
@@ -423,11 +423,11 @@ const week7bExtra: Unit[] = [
       },
       {
         kind: "p",
-        text: "Any threshold between two adjacent sorted values produces the same split, so the only candidates worth trying are the midpoints between consecutive distinct values. That reduces an infinite search to at most n minus one candidates per feature.",
+        text: "Any threshold between two adjacent sorted values produces the same split, so the only candidates worth trying are the midpoints between consecutive distinct values. That turns an infinite search into at most n minus one candidates per feature.",
       },
       {
         kind: "p",
-        text: "Note the difference from a linear model. A logistic regression sees a continuous feature through one coefficient, so its effect is monotone and smooth. A tree sees it as a staircase: below 4.2 one thing, above it another. Several thresholds in sequence can approximate a curve, but the pieces are always flat.",
+        text: "Note the difference from a linear model. Logistic regression sees a continuous feature through one coefficient, so its effect is smooth and in one direction. A tree sees it as a staircase: below 4.2 one thing, above it another. A run of thresholds can approximate a curve, but the pieces are always flat.",
       },
     ],
     quiz: [
@@ -437,8 +437,8 @@ const week7bExtra: Unit[] = [
         options: [
           { id: "a", text: "Because it implies an order and spacing between categories that does not exist.", correct: true, why: "The numbers carry arithmetic meaning the categories do not have." },
           { id: "b", text: "Because trees can only handle binary features.", correct: false, why: "They handle continuous features with thresholds." },
-          { id: "c", text: "Because the values would need scaling first.", correct: false, why: "Trees do not need scaling, and scaling would not fix the false ordering." },
-          { id: "d", text: "Because integers cause numerical errors.", correct: false, why: "Nothing goes wrong numerically; the meaning is wrong." },
+          { id: "c", text: "Because the values would need scaling first.", correct: false, why: "Trees need no scaling, and scaling would not fix the false ordering." },
+          { id: "d", text: "Because integers cause numerical errors.", correct: false, why: "Nothing goes wrong numerically. The meaning is wrong." },
         ],
       },
       {
@@ -447,7 +447,7 @@ const week7bExtra: Unit[] = [
         options: [
           { id: "a", text: "6", correct: true, why: "One column per category, each holding 1 for a match." },
           { id: "b", text: "1", correct: false, why: "That is the original column." },
-          { id: "c", text: "3, since 3 bits encode 6 values.", correct: false, why: "Binary codes reintroduce false arithmetic; one-hot is one column per category." },
+          { id: "c", text: "3, since 3 bits encode 6 values.", correct: false, why: "Binary codes bring back false arithmetic. One-hot is one column per category." },
           { id: "d", text: "5, dropping one as a reference.", correct: false, why: "Dropping a reference is a linear-model convention, not needed for trees." },
         ],
       },
@@ -456,16 +456,16 @@ const week7bExtra: Unit[] = [
         prompt: "For a continuous feature, which thresholds are worth testing?",
         options: [
           { id: "a", text: "The midpoints between consecutive sorted distinct values.", correct: true, why: "Any other threshold gives the same split as one of these." },
-          { id: "b", text: "Every integer in the range.", correct: false, why: "Most of them produce splits identical to a neighbor's." },
+          { id: "b", text: "Every integer in the range.", correct: false, why: "Most of them produce a split identical to a neighbour's." },
           { id: "c", text: "Only the mean of the feature.", correct: false, why: "The mean is one arbitrary candidate." },
-          { id: "d", text: "Only the minimum and maximum.", correct: false, why: "Those produce useless all-on-one-side splits." },
+          { id: "d", text: "Only the minimum and the maximum.", correct: false, why: "Those give useless splits with everything on one side." },
         ],
       },
       {
         id: "q4",
         prompt: "How does a tree represent a smooth relationship between a feature and the target?",
         options: [
-          { id: "a", text: "As a staircase of flat segments, one per threshold range.", correct: true, why: "Every split is piecewise constant, so a curve is approximated by steps." },
+          { id: "a", text: "As a staircase of flat segments, one per threshold range.", correct: true, why: "Every split is piecewise constant, so a curve gets approximated by steps." },
           { id: "b", text: "As a straight line.", correct: false, why: "That is a linear model." },
           { id: "c", text: "As a single threshold.", correct: false, why: "One threshold gives two flat levels, not a curve." },
           { id: "d", text: "It cannot, so trees refuse continuous features.", correct: false, why: "They handle them, just as steps." },
@@ -475,9 +475,9 @@ const week7bExtra: Unit[] = [
         id: "q5",
         prompt: "What is a sensible response to a categorical column with 500 distinct values?",
         options: [
-          { id: "a", text: "Group rare categories into an other bucket, or use a careful target-based encoding.", correct: true, why: "Both control the column explosion that one-hot would cause." },
-          { id: "b", text: "One-hot it anyway and accept 500 columns.", correct: false, why: "It works but is slow and dilutes every split's chance." },
-          { id: "c", text: "Encode it as integers 1 to 500.", correct: false, why: "That asserts a false ordering across categories." },
+          { id: "a", text: "Group rare categories into an other bucket, or use a careful target-based encoding.", correct: true, why: "Both control the column explosion one-hot would cause." },
+          { id: "b", text: "One-hot it anyway and accept 500 columns.", correct: false, why: "It works, but it is slow and dilutes every split's chance." },
+          { id: "c", text: "Encode it as the integers 1 to 500.", correct: false, why: "That asserts a false ordering across categories." },
           { id: "d", text: "Drop the target column.", correct: false, why: "The target is what you are predicting." },
         ],
       },
@@ -492,15 +492,15 @@ const week7bExtra: Unit[] = [
     minutes: 5,
     summary: "Swap entropy for variance, swap the majority class for the average, and the same algorithm predicts a continuous value.",
     covers: [
-      "Regression trees and how they differ from classification trees",
-      "Variance reduction as the split criterion",
-      "The leaf prediction being an average",
-      "Where regression trees work and where they fail",
+      "Regression trees, and how they differ from classification trees",
+      "Variance reduction as the split score",
+      "Why the leaf prediction is an average",
+      "Where regression trees work, and where they fail",
     ],
     blocks: [
       {
         kind: "lead",
-        text: "Nothing about the structure changes. A regression tree asks the same questions; only the scoring and the leaf value are different.",
+        text: "Nothing about the structure changes. A regression tree asks the same questions. Only the scoring and the leaf value are different.",
       },
       {
         kind: "analogy",
@@ -516,7 +516,7 @@ const week7bExtra: Unit[] = [
       },
       {
         kind: "p",
-        text: "Variance measures how spread out the target values in a group are. A split is good when the two children have much less spread than the parent did.",
+        text: "Variance measures how spread out the target values in a group are. A split is good when the two children have much less spread than the parent had.",
       },
       {
         kind: "example",
@@ -525,14 +525,14 @@ const week7bExtra: Unit[] = [
           "Parent holds four targets: 100, 200, 300 and 400. Mean 250, variance 12500.",
           "Split A puts 100 and 200 left (variance 2500) and 300 and 400 right (variance 2500). Weighted average 2500, so the reduction is 10000.",
           "Split B puts 100 and 400 left (variance 22500) and 200 and 300 right (variance 2500). Weighted average 12500, so the reduction is zero.",
-          "The tree keeps A. Its leaves predict 150 and 350, which is close to the true values; B's leaves would both predict 250.",
+          "The tree keeps A. Its leaves predict 150 and 350, close to the true values. B's leaves would both predict 250.",
         ],
-        result: "The arithmetic is the same shape as information gain: measure the parent, measure the weighted children, subtract.",
+        result: "The arithmetic has the same shape as information gain: measure the parent, measure the weighted children, subtract.",
       },
       {
         kind: "caveat",
         title: "Regression trees cannot extrapolate",
-        text: "A leaf predicts the average of the training targets inside it, so no prediction can fall outside the range of the training labels. Feed a tree a house twice as expensive as anything it saw and it returns the most expensive leaf's average. This is not a bug that more data fixes; it is what the model is. For a target with real trend, a linear model or a hybrid that fits a line inside each leaf is the right tool.",
+        text: "A leaf predicts the average of the training targets inside it, so no prediction can fall outside the range of the training labels. Feed a tree a house twice as expensive as anything it saw and it returns the most expensive leaf's average. That is not a bug more data fixes. It is what the model is. For a target with a real trend, a linear model, or a hybrid that fits a line inside each leaf, is the right tool.",
       },
       {
         kind: "p",
@@ -542,7 +542,7 @@ const week7bExtra: Unit[] = [
     quiz: [
       {
         id: "q1",
-        prompt: "What replaces entropy as the split criterion in a regression tree?",
+        prompt: "What replaces entropy as the split score in a regression tree?",
         options: [
           { id: "a", text: "Reduction in the variance of the target.", correct: true, why: "With a continuous target, spread replaces mixture as the thing to reduce." },
           { id: "b", text: "Accuracy.", correct: false, why: "Accuracy is a classification measure." },
@@ -554,9 +554,9 @@ const week7bExtra: Unit[] = [
         id: "q2",
         prompt: "What does a leaf of a regression tree predict?",
         options: [
-          { id: "a", text: "The mean of the training targets that reached it.", correct: true, why: "The mean minimizes squared error within that leaf." },
+          { id: "a", text: "The mean of the training targets that reached it.", correct: true, why: "The mean minimises squared error within that leaf." },
           { id: "b", text: "The most common class.", correct: false, why: "There are no classes in a regression tree." },
-          { id: "c", text: "The largest target in the leaf.", correct: false, why: "That would be biased upward and is not what minimizes squared error." },
+          { id: "c", text: "The largest target in the leaf.", correct: false, why: "That would be biased upward and does not minimise squared error." },
           { id: "d", text: "A weighted sum of the features.", correct: false, why: "Trees have no weights." },
         ],
       },
@@ -575,7 +575,7 @@ const week7bExtra: Unit[] = [
         prompt: "A split gives children with weighted average variance 2500, and the parent's variance was 12500. What is the reduction?",
         options: [
           { id: "a", text: "10000", correct: true, why: "Subtract the children's weighted average from the parent's variance." },
-          { id: "b", text: "2500", correct: false, why: "That is the children's remaining spread." },
+          { id: "b", text: "2500", correct: false, why: "That is the spread left in the children." },
           { id: "c", text: "15000", correct: false, why: "That adds instead of subtracting." },
           { id: "d", text: "5000", correct: false, why: "That is not the difference between the two numbers." },
         ],
@@ -584,10 +584,10 @@ const week7bExtra: Unit[] = [
         id: "q5",
         prompt: "When is a linear model a better choice than a regression tree?",
         options: [
-          { id: "a", text: "When the target trends with the feature and predictions outside the training range matter.", correct: true, why: "A line extrapolates; a tree's flat leaves do not." },
+          { id: "a", text: "When the target trends with the feature and predictions outside the training range matter.", correct: true, why: "A line extrapolates. A tree's flat leaves do not." },
           { id: "b", text: "When the features are categorical.", correct: false, why: "Trees handle categorical features well." },
           { id: "c", text: "When the data has step-like effects.", correct: false, why: "That is a case where trees fit more naturally." },
-          { id: "d", text: "Never; trees dominate linear models.", correct: false, why: "Each has regimes where it wins." },
+          { id: "d", text: "Never. Trees dominate linear models.", correct: false, why: "Each has regimes where it wins." },
         ],
       },
     ],
@@ -599,9 +599,9 @@ const week7bExtra: Unit[] = [
     title: "Many trees beat one",
     kicker: "Course 2, Week 4, Unit 6",
     minutes: 6,
-    summary: "A single tree is unstable. Build a hundred of them on slightly different data and average, and the instability cancels out.",
+    summary: "A single tree is unstable. Build a hundred of them on slightly different data, average them, and the instability cancels out.",
     covers: [
-      "Why a single tree is high variance",
+      "Why a single tree has high variance",
       "Bagging: sampling with replacement",
       "Random feature selection at each split",
       "How a random forest predicts, and what it costs",
@@ -613,7 +613,7 @@ const week7bExtra: Unit[] = [
       },
       {
         kind: "analogy",
-        text: "Asking a hundred people to guess the number of beans in a jar. Each guess is off in its own direction, and the average of the guesses is usually closer than any single one. The catch: the guesses must be somewhat independent, or averaging a hundred copies of the same guess changes nothing.",
+        text: "Asking a hundred people to guess the number of beans in a jar. Each guess is off in its own direction, and the average is usually closer than any single one. The catch: the guesses must be somewhat independent, or averaging a hundred copies of the same guess changes nothing.",
       },
       { kind: "h", text: "Bagging" },
       {
@@ -626,7 +626,7 @@ const week7bExtra: Unit[] = [
       },
       {
         kind: "p",
-        text: "Bagging alone is not enough, because if one feature is a very strong predictor, nearly every tree picks it at the root, and the trees stay correlated. The fix is one extra rule.",
+        text: "Bagging alone is not enough. If one feature is a very strong predictor, nearly every tree picks it at the root, and the trees stay similar. The fix is one extra rule.",
       },
       { kind: "h", text: "Random feature selection" },
       {
@@ -635,7 +635,7 @@ const week7bExtra: Unit[] = [
       },
       {
         kind: "p",
-        text: "A strong feature now gets skipped in some trees, which forces variety. That decorrelation is what makes the averaging pay off. Together, the two tricks give the random forest.",
+        text: "A strong feature now gets skipped in some trees, which forces variety. That decorrelation is what makes the averaging pay off. The two tricks together give the random forest.",
       },
       {
         kind: "steps",
@@ -648,11 +648,11 @@ const week7bExtra: Unit[] = [
       {
         kind: "caveat",
         title: "What the ensemble gives up",
-        text: "A single tree can be read and explained: you can print the questions and follow them. A forest of a hundred trees cannot be read that way, so a decision that matters to a person needs a separate explanation method, or a deliberately small tree as a companion model. A forest also does not fix extrapolation, and it costs B times the training time and prediction time of one tree. The gain is accuracy and stability, not interpretability or speed.",
+        text: "A single tree can be read and explained: print the questions and follow them. A hundred trees cannot be read that way, so a decision that matters to a person needs a separate explanation method, or a deliberately small tree as a companion model. A forest does not fix extrapolation either, and it costs B times the training and prediction time of one tree. The gain is accuracy and stability, not interpretability or speed.",
       },
       {
         kind: "p",
-        text: "This closes the supervised half of the specialization. Everything ahead is about data with no labels at all.",
+        text: "That closes the supervised half of the specialization. Everything ahead is about data with no labels at all.",
       },
     ],
     quiz: [
@@ -670,18 +670,18 @@ const week7bExtra: Unit[] = [
         id: "q2",
         prompt: "What does sampling with replacement mean here?",
         options: [
-          { id: "a", text: "Each tree gets a random sample of the same size as the training set, drawn with repeats allowed.", correct: true, why: "Some rows appear several times in a sample, others not at all." },
-          { id: "b", text: "Each tree gets a disjoint slice of the data.", correct: false, why: "That is a different scheme and reduces the data per tree." },
+          { id: "a", text: "Each tree gets a random sample the same size as the training set, drawn with repeats allowed.", correct: true, why: "Some rows appear several times in a sample, others not at all." },
+          { id: "b", text: "Each tree gets a separate slice of the data.", correct: false, why: "That is a different scheme, and it reduces the data per tree." },
           { id: "c", text: "Each tree gets the same data.", correct: false, why: "Then the trees would be identical." },
           { id: "d", text: "Rows are duplicated to balance the classes.", correct: false, why: "That is resampling for imbalance, a separate technique." },
         ],
       },
       {
         id: "q3",
-        prompt: "Why is a random subset of features considered at each split?",
+        prompt: "Why consider a random subset of features at each split?",
         options: [
-          { id: "a", text: "To stop one strong feature from dominating every tree and keep the trees decorrelated.", correct: true, why: "Correlated trees average to almost the same prediction, so the variance gain is lost." },
-          { id: "b", text: "To speed up training only.", correct: false, why: "It does speed things up, but the accuracy gain comes from decorrelation." },
+          { id: "a", text: "To stop one strong feature from dominating every tree, which keeps the trees different from each other.", correct: true, why: "Similar trees average to nearly the same prediction, so the variance gain is lost." },
+          { id: "b", text: "Only to speed up training.", correct: false, why: "It does speed things up, but the accuracy gain comes from the variety." },
           { id: "c", text: "To avoid overfitting the test set.", correct: false, why: "The test set is never used in training." },
           { id: "d", text: "Because trees can only use a few features.", correct: false, why: "A single tree can use all of them." },
         ],
@@ -690,17 +690,17 @@ const week7bExtra: Unit[] = [
         id: "q4",
         prompt: "How does a random forest make a classification prediction?",
         options: [
-          { id: "a", text: "Majority vote across the trees.", correct: true, why: "Each tree votes and the most common class wins; for regression the outputs are averaged." },
+          { id: "a", text: "Majority vote across the trees.", correct: true, why: "Each tree votes and the most common class wins. For regression the outputs are averaged." },
           { id: "b", text: "It uses the largest tree.", correct: false, why: "Tree size is not a criterion." },
           { id: "c", text: "It uses the first tree built.", correct: false, why: "One tree would defeat the purpose." },
-          { id: "d", text: "It refits a single tree on all the data.", correct: false, why: "That discards the ensemble." },
+          { id: "d", text: "It refits a single tree on all the data.", correct: false, why: "That throws the ensemble away." },
         ],
       },
       {
         id: "q5",
         prompt: "What does a random forest give up compared with a single tree?",
         options: [
-          { id: "a", text: "Direct interpretability, plus it is slower to train and predict.", correct: true, why: "A hundred trees cannot be read as a set of questions, and each prediction costs all of them." },
+          { id: "a", text: "Direct interpretability, and it is slower to train and predict.", correct: true, why: "A hundred trees cannot be read as a set of questions, and each prediction costs all of them." },
           { id: "b", text: "Accuracy.", correct: false, why: "Accuracy usually improves." },
           { id: "c", text: "The ability to handle continuous features.", correct: false, why: "The base trees still handle them." },
           { id: "d", text: "The ability to predict probabilities.", correct: false, why: "Vote fractions give a usable probability estimate." },
