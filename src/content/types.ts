@@ -14,7 +14,8 @@ export type FigName =
   | "sigmoid"
   | "under-over"
   | "ratings-matrix"
-  | "kmeans-steps";
+  | "kmeans-steps"
+  | "rl-loop";
 
 export type Block =
   | { kind: "lead"; text: string }
