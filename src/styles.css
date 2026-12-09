@@ -479,17 +479,19 @@ p { margin: 0 0 1rem; }
 
 .weeks { display: flex; flex-direction: column; }
 
-.week { border-bottom: 1px solid var(--rule); padding: 0.4rem 0 0.9rem; }
+.week { border-bottom: 1px solid var(--rule); padding: 0; }
+.week[open] { padding-bottom: 0.9rem; }
 .week-head {
   display: flex;
   align-items: baseline;
   gap: 0.7rem;
   list-style: none;
   cursor: pointer;
-  padding: 0.6rem 0 0.5rem;
-  border-bottom: 1px solid var(--rule-soft);
-  margin-bottom: 0.35rem;
+  padding: 0.85rem 0;
+  border-bottom: 0;
+  margin-bottom: 0;
 }
+.week[open] > .week-head { padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule-soft); margin-bottom: 0.35rem; }
 .week-head::-webkit-details-marker { display: none; }
 .week-head::after { content: "+"; margin-left: 0.55rem; color: var(--muted); font-family: var(--sans); }
 .week[open] > .week-head::after { content: "–"; }
