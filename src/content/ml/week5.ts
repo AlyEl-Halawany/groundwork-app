@@ -229,4 +229,238 @@ export const week5: Unit[] = [
     ],
     source: { label: "Watch the week on Coursera", url: C2 },
   },
+
+  {
+    id: "c2w2u3",
+    title: "The activation functions, compared",
+    kicker: "Course 2, Week 2, Unit 3",
+    minutes: 6,
+    summary: "Four shapes, four jobs. What each one does to a gradient, and the one failure ReLU can produce.",
+    covers: [
+      "Linear, sigmoid, ReLU and leaky ReLU",
+      "What each does to the gradient",
+      "The dying ReLU problem",
+      "Choosing by layer",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "The activation is the only nonlinear part of a network, so it decides both what the network can represent and how easily it trains.",
+      },
+      {
+        kind: "analogy",
+        text: "A valve on a pipe. A linear valve passes everything unchanged. A sigmoid valve closes gradually at both extremes, so nothing gets through once it is nearly shut. ReLU is a valve that is fully open above a threshold and fully closed below it, which is crude and cheap and works remarkably well.",
+      },
+      { kind: "h", text: "Four shapes" },
+      {
+        kind: "table",
+        head: ["Activation", "Shape", "Derivative", "Where it goes"],
+        rows: [
+          ["Linear", "g(z) = z", "always 1", "regression output"],
+          ["Sigmoid", "between 0 and 1", "peaks at 0.25, near 0 at the ends", "binary output"],
+          ["ReLU", "max(0, z)", "1 above zero, 0 below", "hidden layers"],
+          ["Leaky ReLU", "small slope below zero", "1 above, small constant below", "hidden layers when ReLU units die"],
+        ],
+      },
+      {
+        kind: "p",
+        text: "The derivative column is the one that matters for training. A layer's gradient is scaled by its activation's slope, and those slopes multiply through the depth.",
+      },
+      {
+        kind: "p",
+        text: "A sigmoid's slope never exceeds 0.25. Ten layers of that multiplies to a number smaller than one in a million, so the early layers barely move. That is the vanishing gradient problem.",
+      },
+      {
+        kind: "figure",
+        fig: "sigmoid",
+        caption:
+          "The sigmoid's flattening at both ends is what starves deep networks of gradient. Its maximum slope is 0.25, at the middle, and it falls away from there.",
+      },
+      { kind: "h", text: "Why ReLU wins anyway" },
+      {
+        kind: "p",
+        text: "For any positive input, ReLU's slope is exactly 1, so a gradient passing through it is not shrunk at all. Training is simply faster, and depth stops being a penalty.",
+      },
+      {
+        kind: "p",
+        text: "It is also cheap: a comparison against zero, rather than an exponential.",
+      },
+      {
+        kind: "caveat",
+        title: "A ReLU unit can die",
+        text: "If a unit's weighted sum is negative for every example in the training set, its output is always zero, its gradient is always zero, and no update can ever change that. The unit is dead for the rest of training. Leaky ReLU exists for exactly this reason: a small slope below zero keeps a gradient flowing, so a badly initialized unit can recover. This is why watching the fraction of zero activations is a useful diagnostic, and why a model can look like it has plenty of capacity while a third of its units contribute nothing.",
+      },
+      {
+        kind: "p",
+        text: "One rule survives all of this: the activation in the output layer is chosen by the task, not by preference. Everything in this unit is about the hidden layers.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "What is the maximum slope of the sigmoid?",
+        options: [
+          { id: "a", text: "0.25, at its middle.", correct: true, why: "The derivative peaks at a quarter and falls toward zero at both ends." },
+          { id: "b", text: "1, everywhere.", correct: false, why: "That is ReLU above zero." },
+          { id: "c", text: "Unbounded.", correct: false, why: "The sigmoid is smooth and bounded." },
+          { id: "d", text: "Zero, everywhere.", correct: false, why: "Then nothing would train at all." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "Why does a stack of sigmoid layers train slowly?",
+        options: [
+          { id: "a", text: "Each layer multiplies the gradient by at most 0.25, so the product through many layers becomes tiny.", correct: true, why: "This is the vanishing gradient problem, and it hits the earliest layers hardest." },
+          { id: "b", text: "Because sigmoid outputs are negative.", correct: false, why: "They are between 0 and 1." },
+          { id: "c", text: "Because sigmoid cannot be differentiated.", correct: false, why: "It has a clean derivative." },
+          { id: "d", text: "Because it uses more memory.", correct: false, why: "Memory is not the limiting factor." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "What is a dead ReLU unit?",
+        options: [
+          { id: "a", text: "A unit whose input stays negative for all examples, so its output and gradient are always zero.", correct: true, why: "With no gradient, no update can revive it." },
+          { id: "b", text: "A unit with a very large weight.", correct: false, why: "Large weights are a different problem." },
+          { id: "c", text: "A unit that has been removed from the network.", correct: false, why: "It is still there, contributing nothing." },
+          { id: "d", text: "A unit whose bias is zero.", correct: false, why: "A zero bias is common and not the cause." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "What does leaky ReLU change?",
+        options: [
+          { id: "a", text: "It keeps a small slope below zero, so gradients can still flow there.", correct: true, why: "That small slope is what lets a badly placed unit recover." },
+          { id: "b", text: "It caps the output at 1.", correct: false, why: "That is the sigmoid." },
+          { id: "c", text: "It removes the bias.", correct: false, why: "The bias is unchanged." },
+          { id: "d", text: "It makes the function quadratic.", correct: false, why: "It stays piecewise linear." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "Which activation belongs in the output layer of a binary classifier?",
+        options: [
+          { id: "a", text: "Sigmoid.", correct: true, why: "It produces one probability between 0 and 1, which is exactly what the task needs." },
+          { id: "b", text: "ReLU.", correct: false, why: "Its output is unbounded above, so it cannot be read as a probability." },
+          { id: "c", text: "Leaky ReLU.", correct: false, why: "Same problem: the output has no upper bound." },
+          { id: "d", text: "Linear.", correct: false, why: "The output would not be constrained to the probability range." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
+
+  {
+    id: "c2w2u4",
+    title: "The Adam optimizer",
+    kicker: "Course 2, Week 2, Unit 4",
+    minutes: 5,
+    summary: "One learning rate for every parameter is a compromise. Adam gives each parameter its own, and it is the default for a reason.",
+    covers: [
+      "Why a single learning rate is a compromise",
+      "Momentum, in one sentence",
+      "What Adam adapts",
+      "What Adam does not fix",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Gradient descent uses one step size for every parameter. Adam adjusts the step per parameter, using the recent history of that parameter's gradients.",
+      },
+      {
+        kind: "analogy",
+        text: "Walking downhill with one stride length works on a uniform slope. On ground where some directions are steep and others nearly flat, you want long strides across the flat parts and short ones down the cliffs. Adam measures the local terrain per direction and sets each stride accordingly.",
+      },
+      {
+        kind: "p",
+        text: "Course 1 spent a unit on this problem and solved it by scaling the features. Adam solves it inside the optimizer instead, which matters because feature scaling cannot fix every case.",
+      },
+      { kind: "h", text: "Two running averages" },
+      {
+        kind: "steps",
+        items: [
+          { label: "First moment", text: "A running average of the gradient itself. If recent gradients point the same way, the step grows in that direction, which is momentum." },
+          { label: "Second moment", text: "A running average of the squared gradient. A parameter whose gradient has been large gets its step divided down." },
+          { label: "The update", text: "Step size becomes roughly alpha times the first average divided by the square root of the second. Noisy, large-gradient parameters move less; quiet ones move more." },
+        ],
+      },
+      {
+        kind: "p",
+        text: "The practical effect: Adam usually trains acceptably with almost no tuning, which is why it is the default in most frameworks for most problems.",
+      },
+      {
+        kind: "example",
+        title: "Two parameters, two step sizes",
+        steps: [
+          "Parameter A has had gradients around 10 for many steps. Its second moment is large, so its effective step is divided by a large number and shrinks.",
+          "Parameter B has had gradients around 0.01. Its second moment is tiny, so its effective step is divided by a small number and grows.",
+          "Under plain gradient descent with alpha = 0.01, A would jump far and B would barely move.",
+          "Under Adam, both make visible progress in the same iteration.",
+        ],
+        result: "The optimizer is doing the scaling that feature scaling would have done, but per parameter and automatically.",
+      },
+      {
+        kind: "caveat",
+        title: "Adam is a good default, not a free lunch",
+        text: "The learning rate still matters: the default is usually 0.001, and a badly chosen value still fails. Adam can also generalize slightly worse than a well tuned momentum method on some problems, and it costs more memory because it stores two extra numbers per parameter. It also does not fix bad data, a wrong loss, or a model that is too small. Treat it as a strong starting point that removes one tuning burden, not as a substitute for understanding the training loop.",
+      },
+      {
+        kind: "p",
+        text: "The safest habit: start with Adam at its default, get the model learning at all, then tune deliberately rather than changing five settings at once.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "What does Adam adapt?",
+        options: [
+          { id: "a", text: "The effective step size for each parameter, from that parameter's recent gradients.", correct: true, why: "Two running averages, of the gradient and of its square, set a per-parameter step." },
+          { id: "b", text: "The number of layers.", correct: false, why: "Architecture is fixed before training." },
+          { id: "c", text: "The activation functions.", correct: false, why: "Activations are part of the model, not the optimizer." },
+          { id: "d", text: "The training labels.", correct: false, why: "Labels are data and are never modified by the optimizer." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "A parameter's gradients have been large for many steps. What does Adam do to its step?",
+        options: [
+          { id: "a", text: "Divides it down, because the second moment is large.", correct: true, why: "The squared-gradient average in the denominator shrinks the effective step." },
+          { id: "b", text: "Increases it without limit.", correct: false, why: "That would be unstable." },
+          { id: "c", text: "Leaves it exactly at alpha.", correct: false, why: "Plain gradient descent does that; Adam does not." },
+          { id: "d", text: "Sets it to zero.", correct: false, why: "The parameter keeps learning, just more slowly." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "What is the first moment in Adam a running average of?",
+        options: [
+          { id: "a", text: "The gradient itself.", correct: true, why: "Averaging the gradient gives momentum: consistent directions accumulate." },
+          { id: "b", text: "The squared gradient.", correct: false, why: "That is the second moment." },
+          { id: "c", text: "The weights.", correct: false, why: "The weights are what is being updated." },
+          { id: "d", text: "The loss.", correct: false, why: "The loss is a single number per batch, not per parameter." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "You switch to Adam. Does the learning rate stop mattering?",
+        options: [
+          { id: "a", text: "No. Adam has a default such as 0.001, and a badly chosen value still trains badly.", correct: true, why: "Adam removes some tuning burden, not all of it." },
+          { id: "b", text: "Yes, Adam chooses it entirely.", correct: false, why: "It adapts relative steps but still scales them by the rate you give it." },
+          { id: "c", text: "Yes, but only for small networks.", correct: false, why: "Size does not change the argument." },
+          { id: "d", text: "Only if the data is unscaled.", correct: false, why: "Scaling changes how much the rate matters, not whether it does." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "What is a real cost of using Adam?",
+        options: [
+          { id: "a", text: "It stores two extra values per parameter, so it needs more memory.", correct: true, why: "Both running averages are kept for every parameter." },
+          { id: "b", text: "It cannot train convolutional layers.", correct: false, why: "It applies to any parameter set." },
+          { id: "c", text: "It requires one-hot labels.", correct: false, why: "Label encoding is independent of the optimizer." },
+          { id: "d", text: "It removes the need for a cost function.", correct: false, why: "A cost is still required." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
 ];
