@@ -226,4 +226,247 @@ export const week6: Unit[] = [
     ],
     source: { label: "Watch the week on Coursera", url: C2 },
   },
+
+  {
+    id: "c2w3u3",
+    title: "Bias and variance, read off two numbers",
+    kicker: "Course 2, Week 3, Unit 3",
+    minutes: 6,
+    summary: "Training error and validation error together tell you which of two opposite problems you have, and which fixes can work.",
+    covers: [
+      "High bias and high variance",
+      "Reading the pair of numbers",
+      "Which remedies apply to which",
+      "Why the wrong fix makes things worse",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Two numbers are enough to diagnose most models: the error on the training set, and the error on the validation set. What matters is their size and their gap.",
+      },
+      {
+        kind: "analogy",
+        text: "A student who scores badly on practice papers and badly on the real one has not learned the material. A student who aces the practice papers and fails the real one has learned the practice papers. Same low exam score, opposite causes.",
+      },
+      { kind: "h", text: "The four cases" },
+      {
+        kind: "table",
+        head: ["Training error", "Validation error", "Diagnosis"],
+        rows: [
+          ["high", "high, close to training", "high bias, underfitting"],
+          ["low", "much higher", "high variance, overfitting"],
+          ["high", "much higher still", "both, usually fix bias first"],
+          ["low", "low", "working, keep going"],
+        ],
+      },
+      {
+        kind: "p",
+        text: "High bias means the model is too simple to follow the pattern. It misses on the data it was trained on, so no amount of extra data will help.",
+      },
+      {
+        kind: "p",
+        text: "High variance means the model is flexible enough to fit the noise. It does well on training data and poorly on anything else, and the gap between the two is the evidence.",
+      },
+      {
+        kind: "figure",
+        fig: "under-over",
+        caption:
+          "The same three models as before, now with a name for each failure. The left is high bias, the right is high variance, and only the middle one is a model you would ship.",
+      },
+      { kind: "h", text: "Matching the fix to the diagnosis" },
+      {
+        kind: "list",
+        items: [
+          "High bias: a larger network, more layers, more informative features. The model needs more capacity.",
+          "High variance: more training data, stronger regularization, fewer features, a smaller network.",
+          "Both: fix the bias first. A model that cannot fit the training data will not be rescued by regularizing it.",
+        ],
+      },
+      {
+        kind: "example",
+        title: "One model, three experiments",
+        steps: [
+          "Training error 0.30, validation error 0.32. Both high and close: high bias. Adding data will not help, because the model already cannot fit what it has.",
+          "Training error 0.02, validation error 0.28. A large gap: high variance. More data or more regularization is the right direction.",
+          "Add data to the first model and both numbers stay near 0.30, which confirms the diagnosis after the fact.",
+        ],
+        result: "The pair of numbers predicts which experiments are worth running, which is what saves the weeks that would otherwise be spent on the wrong fix.",
+      },
+      {
+        kind: "caveat",
+        title: "This diagnosis assumes a reasonable baseline",
+        text: "Calling an error high only means something relative to what is achievable. If human performance on the task is 0.25 error, then 0.30 training error is close to the ceiling and the model is not badly biased at all. Establishing a baseline, from a person or from a simple model, has to come before any of these judgments, which is why it is the next unit.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "Training error 0.31, validation error 0.33. What is the diagnosis?",
+        options: [
+          { id: "a", text: "High bias: the model is too simple for the pattern.", correct: true, why: "Both errors are high and close together, which means it cannot even fit the training data." },
+          { id: "b", text: "High variance.", correct: false, why: "Variance shows as a large gap, not a small one." },
+          { id: "c", text: "The split is wrong.", correct: false, why: "A bad split usually shows as a suspiciously good score, not two high ones." },
+          { id: "d", text: "The learning rate is too small.", correct: false, why: "That would leave the training error high for a different reason, and is worth checking, but the pattern here is a capacity problem." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "Training error 0.02, validation error 0.27. What is the diagnosis?",
+        options: [
+          { id: "a", text: "High variance: the model fits the training set and not new data.", correct: true, why: "The gap is the signature of overfitting." },
+          { id: "b", text: "High bias.", correct: false, why: "Bias would keep the training error high." },
+          { id: "c", text: "The model has too few parameters.", correct: false, why: "Too few parameters causes the opposite pattern." },
+          { id: "d", text: "The labels are wrong.", correct: false, why: "The training fit is excellent, so the labels are usable." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "A model has high bias. Which change is appropriate?",
+        options: [
+          { id: "a", text: "Make the network larger, or add better features.", correct: true, why: "Bias calls for more capacity or better inputs." },
+          { id: "b", text: "Collect more data.", correct: false, why: "More data does not help a model that cannot fit what it already has." },
+          { id: "c", text: "Increase lambda.", correct: false, why: "That reduces flexibility further." },
+          { id: "d", text: "Remove features.", correct: false, why: "That also reduces capacity." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "A model has high variance. Which change is appropriate?",
+        options: [
+          { id: "a", text: "More training data, or stronger regularization.", correct: true, why: "Both reduce the ability to fit noise." },
+          { id: "b", text: "A larger network.", correct: false, why: "That increases the variance." },
+          { id: "c", text: "More polynomial features.", correct: false, why: "That also increases flexibility." },
+          { id: "d", text: "Train for more epochs.", correct: false, why: "That fits the training set more closely." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "Both errors are high and there is a large gap. What is the sensible order of work?",
+        options: [
+          { id: "a", text: "Fix the bias first with more capacity, then attack the variance.", correct: true, why: "A model that cannot fit the training data will not be improved by regularizing it." },
+          { id: "b", text: "Regularize immediately, since variance is present.", correct: false, why: "Regularizing a model that already underfits makes it worse." },
+          { id: "c", text: "Collect data only.", correct: false, why: "Data addresses the variance side and leaves the bias." },
+          { id: "d", text: "Change the metric.", correct: false, why: "That changes the report, not the model." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
+
+  {
+    id: "c2w3u4",
+    title: "Regularization, and the tradeoff it moves",
+    kicker: "Course 2, Week 3, Unit 4",
+    minutes: 5,
+    summary: "The penalty from course 1, now as one dial between two failures, plus the neural network version of the same idea.",
+    covers: [
+      "How lambda moves bias and variance",
+      "Regularization in a network",
+      "Why a large regularized network is often the best default",
+      "Reading the validation curve over lambda",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Regularization is the dial between the two failures. Turn it up and the model gets simpler; turn it down and it gets more flexible.",
+      },
+      {
+        kind: "analogy",
+        text: "A handbrake on a hill. Too little and the car rolls (variance). Too much and it will not move at all (bias). The setting you want is the one where it descends under control.",
+      },
+      {
+        kind: "p",
+        text: "In a network the penalty is the same as in course 1: add lambda over 2m times the sum of squared weights to the cost. Large weights cost more, so the fit has to justify them.",
+      },
+      {
+        kind: "p",
+        text: "Lambda zero gives the most flexible model and the highest variance. Lambda very large drives the weights toward zero and produces high bias.",
+      },
+      {
+        kind: "p",
+        text: "The value in between is found on the validation set, by training several models and comparing validation error.",
+      },
+      {
+        kind: "figure",
+        fig: "scaling",
+        caption:
+          "The same picture as feature scaling, and for the same reason: the shape of the cost surface decides how hard the optimizer has to work. Regularization changes the surface deliberately.",
+      },
+      { kind: "h", text: "The network version" },
+      {
+        kind: "p",
+        text: "There are three levers for variance in a neural network: more data, stronger regularization, and a smaller network. Of the three, the first two are usually better than the third.",
+      },
+      {
+        kind: "p",
+        text: "A large network with strong regularization often beats a small network outright, because the large one can represent the pattern and the regularization stops it memorizing noise. Shrinking the network removes both.",
+      },
+      {
+        kind: "p",
+        text: "Two other techniques appear in practice and behave like regularization: dropout, which randomly disables units during training, and early stopping, which halts when validation error stops improving.",
+      },
+      {
+        kind: "caveat",
+        title: "Regularization strength is not transferable",
+        text: "A lambda that works for one dataset, feature set and architecture tells you nothing about another. It has to be searched each time, on validation data, because it depends on the scale of the weights and the amount of data. Copying a value from a tutorial is the most common way to end up with a model that underfits and looks inexplicably stuck.",
+      },
+      {
+        kind: "p",
+        text: "One practical note: with a validation curve over lambda, look for the shape, not a single point. If validation error is flat across a wide range, the exact value does not matter much and you can stop searching.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "What happens to bias and variance as lambda increases?",
+        options: [
+          { id: "a", text: "Bias rises and variance falls.", correct: true, why: "Stronger regularization simplifies the model, which fits the training data less closely but varies less with it." },
+          { id: "b", text: "Both rise.", correct: false, why: "Variance falls as the model becomes more constrained." },
+          { id: "c", text: "Both fall.", correct: false, why: "The fit gets worse on training data, so bias rises." },
+          { id: "d", text: "Neither changes.", correct: false, why: "Lambda is the dial that moves both." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "How is lambda chosen?",
+        options: [
+          { id: "a", text: "By training with several values and comparing validation error.", correct: true, why: "Training error always prefers the smallest lambda, so validation is the only honest judge." },
+          { id: "b", text: "By taking the value that minimizes training error.", correct: false, why: "That points at lambda zero." },
+          { id: "c", text: "By a formula from the dataset size.", correct: false, why: "There is no such closed form in general use." },
+          { id: "d", text: "By using whatever the tutorial used.", correct: false, why: "It depends on the data, features and architecture." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "Why can a large network with strong regularization beat a small network?",
+        options: [
+          { id: "a", text: "Because it can represent the pattern while the penalty stops it memorizing noise.", correct: true, why: "Capacity plus constraint is a better combination than less capacity." },
+          { id: "b", text: "Because large networks always generalize better.", correct: false, why: "Without regularization they usually overfit." },
+          { id: "c", text: "Because regularization removes parameters.", correct: false, why: "It shrinks weights; the parameters remain." },
+          { id: "d", text: "Because smaller networks cannot be trained.", correct: false, why: "They train fine; they just have less capacity." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "What does early stopping do?",
+        options: [
+          { id: "a", text: "Stops training when validation error stops improving.", correct: true, why: "It uses held-out data to decide when more training stops helping." },
+          { id: "b", text: "Stops when the training loss reaches zero.", correct: false, why: "That is exactly the point at which overfitting has usually happened." },
+          { id: "c", text: "Stops after a fixed number of epochs.", correct: false, why: "A fixed count is not a stopping rule based on evidence." },
+          { id: "d", text: "Stops gradient descent when the gradient is large.", correct: false, why: "A large gradient means training is still making progress." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "Validation error is flat across a wide range of lambda. What does that mean practically?",
+        options: [
+          { id: "a", text: "The exact value matters little, so stop searching and move on.", correct: true, why: "A flat region means the choice is not sensitive, which frees attention for something that matters more." },
+          { id: "b", text: "The model is broken.", correct: false, why: "Insensitivity is common and harmless." },
+          { id: "c", text: "Lambda should be set to zero.", correct: false, why: "Nothing about the flat region points at zero." },
+          { id: "d", text: "The validation set is too small to be useful.", correct: false, why: "A flat curve is information, not noise." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
 ];
