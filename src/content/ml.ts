@@ -6,6 +6,7 @@ import { week4 } from "./ml/week4";
 import { week5 } from "./ml/week5";
 import { week6 } from "./ml/week6";
 import { week7 } from "./ml/week7";
+import { week8 } from "./ml/week8";
 
 const C1 = "https://www.coursera.org/learn/machine-learning";
 const C2 = "https://www.coursera.org/learn/advanced-learning-algorithms";
@@ -160,6 +161,7 @@ const track: Track = {
             "Density estimation and threshold choice",
             "When to use anomaly detection instead of supervised classification",
           ],
+          units: week8,
         },
         {
           id: "c3w2",
