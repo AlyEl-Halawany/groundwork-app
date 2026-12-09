@@ -1,5 +1,35 @@
 import type { Question, Unit } from "../content/types";
 
+const MARKS = ["A", "B", "C", "D", "E", "F"];
+
+function seedFrom(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h || 1;
+}
+
+function shuffled<T>(items: T[], seed: number): T[] {
+  const out = items.slice();
+  let state = seed;
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    state = (state + 0x9e3779b9) >>> 0;
+    let z = state;
+    z ^= z >>> 16;
+    z = Math.imul(z, 0x21f0aaad) >>> 0;
+    z ^= z >>> 15;
+    z = Math.imul(z, 0x735a2d97) >>> 0;
+    z ^= z >>> 15;
+    const j = Math.floor((z / 4294967296) * (i + 1));
+    const tmp = out[i];
+    out[i] = out[j];
+    out[j] = tmp;
+  }
+  return out;
+}
+
 export function Quiz({
   unit,
   answers,
@@ -69,6 +99,7 @@ function QuestionCard({
   onAnswer: (optionId: string) => void;
   onReset: () => void;
 }) {
+  const ordered = shuffled(q.options, seedFrom(q.id));
   const correctOption = q.options.find((o) => o.correct);
   const chosenOption = q.options.find((o) => o.id === chosen);
   const isRight = Boolean(chosenOption?.correct);
@@ -80,7 +111,7 @@ function QuestionCard({
         <p>{q.prompt}</p>
       </div>
       <div className="q-options">
-        {q.options.map((o) => {
+        {ordered.map((o, position) => {
           const state = chosen
             ? o.correct
               ? "opt opt-correct"
@@ -96,7 +127,7 @@ function QuestionCard({
               disabled={Boolean(chosen)}
               aria-pressed={o.id === chosen}
             >
-              <span className="opt-mark">{o.id}</span>
+              <span className="opt-mark">{MARKS[position] ?? position + 1}</span>
               <span className="opt-text">{o.text}</span>
             </button>
           );
