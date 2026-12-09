@@ -479,7 +479,7 @@ p { margin: 0 0 1rem; }
 
 .weeks { display: flex; flex-direction: column; }
 
-.week { border-bottom: 1px solid var(--rule); padding: 0; }
+.week { border-bottom: 1px solid var(--rule); padding: 0; margin-bottom: 0; }
 .week[open] { padding-bottom: 0.9rem; }
 .week-head {
   display: flex;
