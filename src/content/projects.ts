@@ -488,7 +488,7 @@ export const projects: Project[] = [
     ],
     status: "written",
     what: [
-      "Two implementations of the same transformer. The first is NumPy only: embeddings, multi-head self-attention, layer normalization, GELU, the softmax cross-entropy loss, Adam with warmup and a cosine schedule, and a backward pass written by hand through every one of them. It exists to be read, and to prove that the person who wrote it knows what each gradient is.",
+      "Two implementations of the same transformer. The first is NumPy only: embeddings, multi-head self-attention, layer normalization, GELU, the softmax cross-entropy loss, Adam with warmup and a cosine schedule, and a backward pass written by hand through every one of them. It exists to be read, and to show that every gradient in it can be derived rather than trusted.",
       "The second is the same architecture in PyTorch, built for runs the hand-written version cannot afford. On one CPU core it trains a 1,088,256 parameter model on TinyStories for 8,003,584 tokens in 1,954 steps and 22.7 minutes, reaching 3.0666 nats per token and a perplexity of 21.47 on held-out text.",
       "Around those two sit the parts that make a result mean something: a gradient check that compares every analytic gradient against central finite differences, evaluation that goes past perplexity to a ten-way cloze task and generation statistics, a seeded ablation study on three axes, and a serving stack with a key/value cache, dynamic batching and int8 quantization.",
     ],
