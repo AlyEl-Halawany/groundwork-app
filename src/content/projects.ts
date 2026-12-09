@@ -1,8 +1,5 @@
 import type { Project } from "./types";
 
-const NOT_WRITTEN =
-  "Not written yet. It will get the same treatment as the three above: what it does, how it was built, the choices and what each one cost, and the questions an interviewer will ask about it.";
-
 export const projects: Project[] = [
   {
     id: "accessdesk",
@@ -335,11 +332,145 @@ export const projects: Project[] = [
     id: "nist-csf",
     name: "NIST CSF 2.0 Risk Evaluator",
     oneLine:
-      "A web application that assesses an organization against NIST CSF 2.0 controls and turns the gaps into a risk-ranked remediation list.",
+      "A web application that scores an organization against NIST CSF 2.0 controls and turns the gaps into a risk-ranked remediation list.",
     repo: "https://github.com/AlyEl-Halawany/NIST-CSF-2.0-Risk-Evaluator",
-    stack: ["JavaScript"],
-    status: "queued",
-    queuedNote: NOT_WRITTEN,
+    stack: [
+      "React 19",
+      "Vite",
+      "React Router",
+      "TailwindCSS 4",
+      "Recharts",
+      "XLSX parsing",
+      "Browser LocalStorage",
+    ],
+    status: "written",
+    what: [
+      "A security team answers a questionnaire about how mature their organization is on each NIST Cybersecurity Framework 2.0 control, on a scale from zero to four. The app turns those answers into three things: a compliance percentage, a list of gaps ranked by risk, and a remediation list that says what to fix first and by when.",
+      "The framework part matters more than the questionnaire part. CSF 2.0 is organized into six functions, GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND and RECOVER, and the app walks the controls under each one. A gap is not just low maturity; it is low maturity multiplied by how much that domain matters to this organization, which comes from a business profile the user fills in at setup.",
+      "The risk side is separate from the compliance side. The user builds an asset inventory, attaches threats to each asset with a likelihood and an impact, and the app multiplies those with asset criticality and a per-control weight to produce a risk score that falls into one of four bands, each with its own response deadline. The dashboard then shows compliance trend over time and a risk matrix heatmap.",
+    ],
+    how: [
+      {
+        label: "The framework is data, not code",
+        text: "The CSF catalog is loaded from an Excel file rather than hardcoded, because that is the form the framework circulates in. The parser reads it into a nested structure of functions, categories and subcategories, and the evaluation UI is generated from whatever that structure contains. Adding a control means editing a spreadsheet, not a component.",
+      },
+      {
+        label: "Maturity answers become a gap score",
+        text: "Each answer is a maturity level from zero to four. The gap for a control is four minus the answer, multiplied by the domain multiplier from the business profile and by the control's weight. A gap in a domain the organization said it depends on counts for more than the same gap elsewhere, and the ranking follows.",
+      },
+      {
+        label: "Risk is a product of four factors",
+        text: "Risk score equals likelihood times impact times asset criticality times control weight, with each factor on a small integer scale. The score then maps to one of four bands with fixed thresholds, and each band carries a deadline: immediate, thirty days, ninety days, or monitor.",
+      },
+      {
+        label: "State lives in the browser",
+        text: "A React context holds the profile, the answers, the asset inventory and the assessment history, and writes the whole thing to LocalStorage on change. There is no server and no account, which is why the app can run as a static site.",
+      },
+      {
+        label: "History is what makes the trend chart possible",
+        text: "Each completed assessment is appended to a history list with a timestamp, so the dashboard can plot compliance over time instead of showing a single number. Export to CSV exists because LocalStorage is the only copy.",
+      },
+      {
+        label: "Optional analysis leaves the browser",
+        text: "The vulnerability analysis feature calls an external webhook rather than running a model locally. It is the one part of the app that sends asset data off the device, and it is off unless the user invokes it.",
+      },
+    ],
+    choices: [
+      {
+        choice: "No backend, LocalStorage as the store",
+        why: "A compliance tool that ships as a static site has no infrastructure to run, no database to secure, and works offline, which is a real advantage for a demo and for an air-gapped laptop.",
+        cost: "The data is tied to one browser. Clearing the cache destroys an assessment, two people cannot work on the same organization, and there is no record of who answered what. For a tool whose subject is governance, that is the biggest gap in the project and the README says so.",
+      },
+      {
+        choice: "Risk as a product of four integer factors with fixed bands",
+        why: "Anyone can recompute a score by hand from the four inputs, which matters when the output is a decision someone has to defend to an auditor.",
+        cost: "The bands are asserted rather than calibrated against outcomes, and a product of four factors compresses hard: most controls land in the middle and a single high factor can push everything to critical. A weighted sum with calibrated weights would behave better, at the cost of the easy hand check.",
+      },
+      {
+        choice: "Self-assessed maturity from zero to four",
+        why: "It is the standard shape of a maturity questionnaire, it is fast to complete, and it produces a number that can be compared between domains.",
+        cost: "Nothing in the app checks the answer against evidence. An assessor who wants a good score can simply claim one, and the app cannot tell the difference between an organization that does the work and one that says it does.",
+      },
+      {
+        choice: "Read the CSF catalog from Excel at runtime",
+        why: "The framework is distributed as a spreadsheet, so this maps to how a practitioner actually works and keeps the control list out of the source code.",
+        cost: "Parsing is the fragile part of the app. A column moved in the spreadsheet breaks the import, and there is no schema check that would say so clearly.",
+      },
+      {
+        choice: "Four fixed risk bands with deadlines",
+        why: "A band is what a security team can act on. A raw score of 17 means nothing to a manager; high risk with a thirty day deadline does.",
+        cost: "The deadlines are a policy claim embedded in the app. A different organization would draw the bands and the deadlines differently, and the app does not expose them as settings.",
+      },
+    ],
+    numbers: [
+      {
+        label: "Controls covered",
+        value: "100+",
+        note: "Across the six CSF 2.0 functions, loaded from the framework spreadsheet.",
+      },
+      {
+        label: "Maturity scale",
+        value: "0 to 4",
+        note: "Per control, self-assessed. The gap is four minus the answer.",
+      },
+      {
+        label: "Risk bands",
+        value: "4",
+        note: "Critical at 20 and above, high from 15 to 19, medium from 8 to 14, low below 8.",
+      },
+      {
+        label: "Risk inputs",
+        value: "4",
+        note: "Likelihood, impact, asset criticality and control weight, multiplied together.",
+      },
+      {
+        label: "Functions",
+        value: "6",
+        note: "GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, RECOVER.",
+      },
+    ],
+    sayItOutLoud:
+      "It is a CSF 2.0 assessment tool that runs entirely in the browser. The framework comes in as a spreadsheet, the user answers a maturity question per control, and the app computes a gap score per control and a risk score per asset threat. The gap score multiplies the maturity shortfall by a domain multiplier from the business profile, so a gap in a domain the organization depends on ranks higher. The risk score is likelihood times impact times asset criticality times control weight, banded into four levels with a response deadline each. The honest limitation is that it is single user with no backend, so the record lives in one browser and there is no audit trail of who assessed what.",
+    questions: [
+      {
+        q: "Why multiply the four risk factors instead of adding them?",
+        answer:
+          "Multiplying means a zero in any factor takes the score to zero, which matches the intuition that a threat with no likelihood is not a risk no matter how critical the asset. It also makes the score explode at the top end, which is why the bands exist: they absorb the scale into four decisions. The cost is that the bands are hand drawn, and a product of four small integers is not calibrated against anything. If I were taking it further I would keep the multiplicative form for its zero behavior but fit the band edges against real incident data or a Delphi panel of assessors, and I would show the four inputs next to the score so a reader can see which one drove it.",
+        testing: "Whether you know what your scoring function assumes and where its authority comes from.",
+      },
+      {
+        q: "Your compliance percentage is total maturity over maximum maturity. Where does that number mislead?",
+        answer:
+          "It treats every control as equally important, so an organization can be 80 percent compliant while missing the controls that matter most for its own threat model. It also hides distribution: the same 80 percent can come from being mediocre everywhere or excellent on most controls and absent on a few. That is why the gap list is ranked rather than sorted by control ID, and why the business profile multiplier exists at all. If I rebuilt it, the headline number would be the weighted compliance score using the same weights as the gap ranking, and the unweighted one would move to a secondary line.",
+        testing: "Whether you can criticize your own headline metric instead of defending it.",
+      },
+      {
+        q: "Two assessors work on the same organization. What happens?",
+        answer:
+          "Nothing good. LocalStorage is per browser and per origin, so each assessor builds a separate assessment and there is no merge, no conflict resolution and no shared record. That is the first thing the README lists as a limitation. The fix is a backend with a database and per-answer attribution, which is a different project: users, sessions, a migration path for existing LocalStorage data, and an audit table. I would not try to fake it in the client with a sync layer, because two clients editing the same assessment without a server is a conflict problem, not a storage problem.",
+        testing: "Whether you know what your architecture choice actually cost.",
+      },
+      {
+        q: "The AI analysis sends asset data to an external service. How do you justify that to a security team?",
+        answer:
+          "I would not justify it by default. Asset inventory with threat modeling is some of the most sensitive data a security team holds, and sending it to a webhook the user does not control is exactly the kind of dependency that gets a tool rejected in review. It is optional and off unless invoked, which is the minimum. The defensible version is a local model or a documented, contracted processor with a data processing agreement, and the app should say plainly what leaves the device before it happens. In an air-gapped environment the feature simply does not exist, and the app should degrade to the manual path rather than fail.",
+        testing: "Whether you treat data leaving the device as a decision, not a detail.",
+      },
+      {
+        q: "Where would this break first in a real deployment?",
+        answer:
+          "At the Excel import, then at the storage. The import assumes the framework spreadsheet's shape, so the first time someone loads a slightly different export it fails or silently drops rows. After that, the browser store caps out: LocalStorage is a few megabytes, an assessment history with assets and answers will approach that, and there is no recovery if it fills. I would add a schema check on import with a clear error, and a version field on the stored document so a future format change can migrate instead of wiping someone's work.",
+        testing: "Whether you can name the first failure in order, not just the scariest one.",
+      },
+      {
+        q: "What does this project not prove?",
+        answer:
+          "It does not prove the risk scores correspond to real risk. Nothing in the repository compares the model's ranking to incidents, to auditor findings, or to anything external, so the output is a structured opinion with arithmetic attached. What it does prove is that the framework could be turned into a working assessment flow, that the gap and risk calculations are implemented consistently, and that the whole thing runs with no infrastructure. Being clear about which of those two claims is being made is the difference between an honest portfolio project and an overstated one.",
+        testing: "Whether you distinguish building a system from validating it.",
+      },
+    ],
+    sourceNote:
+      "Facts taken from the repository README, including its risk formulas, risk bands and limitations section, read on 9 December 2026.",
   },
   {
     id: "tinylm",
@@ -347,9 +478,157 @@ export const projects: Project[] = [
     oneLine:
       "A transformer language model written from scratch in NumPy, with a PyTorch training path, evaluation that goes past perplexity, seeded ablations and an inference server.",
     repo: "https://github.com/AlyEl-Halawany/tinylm-numpy",
-    stack: ["Python", "NumPy", "PyTorch", "FastAPI"],
-    status: "queued",
-    queuedNote: NOT_WRITTEN,
+    stack: [
+      "Python",
+      "NumPy",
+      "PyTorch",
+      "FastAPI",
+      "byte-level BPE",
+      "pytest",
+    ],
+    status: "written",
+    what: [
+      "Two implementations of the same transformer. The first is NumPy only: embeddings, multi-head self-attention, layer normalization, GELU, the softmax cross-entropy loss, Adam with warmup and a cosine schedule, and a backward pass written by hand through every one of them. It exists to be read, and to prove that the person who wrote it knows what each gradient is.",
+      "The second is the same architecture in PyTorch, built for runs the hand-written version cannot afford. On one CPU core it trains a 1,088,256 parameter model on TinyStories for 8,003,584 tokens in 1,954 steps and 22.7 minutes, reaching 3.0666 nats per token and a perplexity of 21.47 on held-out text.",
+      "Around those two sit the parts that make a result mean something: a gradient check that compares every analytic gradient against central finite differences, evaluation that goes past perplexity to a ten-way cloze task and generation statistics, a seeded ablation study on three axes, and a serving stack with a key/value cache, dynamic batching and int8 quantization.",
+    ],
+    how: [
+      {
+        label: "Every gradient is checked against finite differences",
+        text: "The gradient check perturbs each parameter entry by plus and minus epsilon, measures the change in loss, and compares the central difference against the analytic gradient. On the reference configuration it covers 4,668 entries, which is every entry of every tensor. The worst relative error on entries carrying real signal is 2.21e-05 and the worst absolute error is 9.6e-10.",
+      },
+      {
+        label: "Two implementations, held to each other",
+        text: "The NumPy model and the PyTorch model are checked for parity, so the reference is not just a toy that happens to train. The tests also cover causality, the tokenizer round trip, cache equivalence and batched decoding equivalence, 56 tests in about 25 seconds, on two Python versions in CI.",
+      },
+      {
+        label: "Pre-normalization, scaling and weight tying",
+        text: "Each sublayer normalizes its input and adds its output back onto the residual stream, so the gradient reaches the first layer through a path of pure additions. Attention scores are divided by the square root of the head width, which restores unit variance and keeps the softmax from saturating. The output projection reuses the token embedding matrix.",
+      },
+      {
+        label: "The mask is exact, not small",
+        text: "Masked positions are set to negative infinity before the softmax, so their attention weights come out exactly zero. A test asserts that changing a later token cannot change an earlier position's logits, which is the property the whole autoregressive claim rests on.",
+      },
+      {
+        label: "Evaluation that is not perplexity",
+        text: "Held-out loss is reported in nats per token and in bits per character, the second of which is the only unit comparable across tokenizers. A ten-way cloze task with frequency-matched distractors scores 0.828 top-1 against 0.10 chance and 0.250 for a unigram baseline, and generation statistics cover repetition and how often a continuation ends.",
+      },
+      {
+        label: "Ablations at a fixed token budget",
+        text: "Three axes, each seeded: depth against width at roughly equal parameter count, the learning rate schedule, and tokenizer vocabulary size. Each configuration trains on 500,000 tokens, and the budget is a token count rather than a step count, which is what makes the rows comparable at all.",
+      },
+      {
+        label: "Serving with a cache and a batch",
+        text: "One prefill per prompt, then one position of attention per new token, with the cache checked for equivalence against a full forward pass. Requests are grouped in a 10 ms window and decoded together with left-padded caches, an explicit attention mask and per-sequence position ids, again checked against decoding one at a time. Dynamic int8 quantization of every linear layer comes with its accuracy cost measured rather than assumed.",
+      },
+    ],
+    choices: [
+      {
+        choice: "Write the backward pass by hand in NumPy, then use PyTorch for real runs",
+        why: "The hand-written version is the artifact that proves understanding, and the PyTorch version is what makes a measured result affordable on one CPU core. Parity tests keep the two from drifting apart.",
+        cost: "Two implementations of one architecture is twice the surface for a silent bug, and the reference is too small to say anything about model quality. The NumPy run on Alice reaches a perplexity of 4.56 at 349,152 parameters, which demonstrates correctness and nothing else.",
+      },
+      {
+        choice: "Pre-normalization instead of post-normalization",
+        why: "Normalizing before each sublayer keeps the residual stream unnormalized, so gradients travel back through additions, and the model trains without a learning rate warmup that post-norm stacks need.",
+        cost: "It changes what the residual stream contains, so anything that reads intermediate activations has to account for an unnormalized scale. It is also the choice everyone makes now, which makes it easy to state without being able to defend it.",
+      },
+      {
+        choice: "Bits per character as the comparable unit",
+        why: "Nats per token depends on the tokenizer, so a comparison across vocabulary sizes would be measuring the tokenizer. Bits per character is stable across all of them.",
+        cost: "It adds a conversion that has to be right, and it still does not say whether the text is any good, which is why the cloze task and the generation statistics exist alongside it.",
+      },
+      {
+        choice: "Frequency-matched distractors in the cloze task",
+        why: "If the distractors are random words, a model can win on frequency alone without using context at all. Matching them to the target's frequency removes that shortcut.",
+        cost: "The task gets harder and the number gets less flattering. The unigram baseline at 0.250 is the evidence that the shortcut was real and is now closed.",
+      },
+      {
+        choice: "A readable serving stack rather than a fast one",
+        why: "A cache, a batching window and a quantized linear layer are the ideas worth showing. Continuous batching and paged attention are engineering on top of them and would bury the part that teaches something.",
+        cost: "It is not production infrastructure: no continuous batching, no paged attention, no authentication. The README says so rather than implying otherwise.",
+      },
+    ],
+    numbers: [
+      {
+        label: "Trained parameters",
+        value: "1,088,256",
+        note: "Four layers, width 128, four heads, context 256.",
+      },
+      {
+        label: "Held-out perplexity",
+        value: "21.47",
+        note: "3.0666 nats per token, which is 1.1919 bits per character.",
+      },
+      {
+        label: "Ten-way cloze",
+        value: "0.828",
+        note: "Top-1 accuracy against 0.10 chance and 0.250 for a unigram baseline.",
+      },
+      {
+        label: "Gradient entries checked",
+        value: "4,668",
+        note: "Every entry of every tensor on the reference configuration, worst relative error 2.21e-05.",
+      },
+      {
+        label: "Training run",
+        value: "22.7 min",
+        note: "8,003,584 tokens in 1,954 steps at 5,877 tokens per second on one CPU core.",
+      },
+      {
+        label: "Tests",
+        value: "56",
+        note: "Gradients, causality, tokenizer, parity, cache and batch equivalence, quantization, HTTP, in about 25 seconds.",
+      },
+    ],
+    sayItOutLoud:
+      "It is a transformer language model stack with two implementations. The NumPy one is a full forward and backward pass written by hand, and every analytic gradient is checked against central finite differences on every parameter entry. The PyTorch one trains a 1.1 million parameter model on TinyStories on a single CPU core and reaches a held-out perplexity of 21.47, which is 1.19 bits per character. Evaluation goes past perplexity to a ten-way cloze task with frequency-matched distractors, where the model scores 0.828 against a 0.250 unigram baseline, and to a seeded ablation study on depth against width, the learning rate schedule and tokenizer size. Serving has a KV cache, dynamic batching and int8 quantization, all checked for equivalence against the simple version. The honest limit is scale: one CPU core, far fewer tokens per parameter than scaling work suggests, and one seed on two of the three ablation axes, so the ablations are directional rather than conclusive.",
+    questions: [
+      {
+        q: "Why write a backward pass by hand when PyTorch exists?",
+        answer:
+          "Because autograd hides exactly the thing worth knowing. Writing it forces the softmax cross-entropy cancellation, the layer normalization correction terms and the attention backward to be derived rather than trusted, and the gradient check is what turns that derivation into evidence. It also changes how I debug the PyTorch path: when a loss curve looks wrong, I can reason about which term is wrong instead of guessing at hyperparameters. The cost is real, two implementations means twice the code to keep correct, which is why parity tests exist.",
+        testing: "Whether you can justify work that does not show up in a benchmark.",
+      },
+      {
+        q: "What does your gradient check not catch?",
+        answer:
+          "Two things, and both are in the README. First, it compares the analytic gradient to the finite difference of the function the code actually computes, so a forward pass that is wrong in the same way as its backward pass passes cleanly. A causal mask applied wrongly in both would sail through, which is why there are separate causality tests that check changing a later token cannot move an earlier logit. Second, entries whose true gradient is near zero cannot be judged by relative error, so those are judged by absolute error instead. A check that reports relative error alone would look alarming on entries that are fine.",
+        testing: "Whether you know the limits of your own verification, not just that you ran one.",
+      },
+      {
+        q: "Why pre-normalization?",
+        answer:
+          "Because of where the gradient has to travel. Normalizing inside the sublayer and adding the result back keeps the residual stream itself unnormalized, so from the loss to the first layer there is a path of pure additions with no normalization in it. Post-normalization puts a normalization on that path and needs warmup to train at all. The practical consequence is that the same learning rate schedule works without a warmup phase, and the risk is that anything reading intermediate activations sees an unnormalized scale.",
+        testing: "Whether you can say what a design choice does to the gradient, not just that it is popular.",
+      },
+      {
+        q: "What does weight tying do to the backward pass?",
+        answer:
+          "It makes one matrix serve two roles, so the gradient arriving at the token embedding has two sources: the lookup at the input and the output projection at the end. Both have to be summed into that one matrix, and if you forget one the model still trains, just worse, which is the kind of bug that hides. It is the same class of problem as the embedding gradient inside a batch, where a token appearing several times needs the sum of its rows, so the code uses np.add.at rather than fancy indexing that would keep only the last row.",
+        testing: "Whether you have debugged a silent gradient bug rather than only a loud one.",
+      },
+      {
+        q: "Why is perplexity not enough to report?",
+        answer:
+          "Because it measures calibration over a distribution, not capability. A model can have a good perplexity and still fail to use context, and perplexity is not comparable across tokenizers, so an ablation on vocabulary size would be measuring the tokenizer rather than the model. That is why the evaluation reports bits per character, a ten-way cloze task with frequency-matched distractors, and generation statistics for repetition. The cloze number against the unigram baseline is the one I would defend, because the baseline is what closes the shortcut of guessing by frequency.",
+        testing: "Whether you know what your metric cannot see.",
+      },
+      {
+        q: "Your ablations use one seed on two of the three axes. What can you actually claim?",
+        answer:
+          "Directional findings, not effects with error bars. With one seed I cannot separate a real difference from run to run variation, so the honest statement is that a configuration looked better at this budget, not that it is better. The budget is also small, 500,000 tokens per configuration, so anything that only pays off later would be invisible. What the study does show is that the harness works: seeded runs, a fixed token budget rather than a step count, and every row traceable to the data that produced it. Making it conclusive needs three seeds per cell, which is three times the compute I had.",
+        testing: "Whether you can state a result's strength without inflating it.",
+      },
+      {
+        q: "What actually breaks when you batch decoding?",
+        answer:
+          "Padding. Sequences in a batch finish at different times, so the caches have to be left-padded, and the attention mask has to exclude the padding or the model attends to it and produces different logits than it would alone. Position ids have to be per sequence rather than per column for the same reason. Each of those is a place where batched output silently diverges from single-sequence output, which is why the test asserts equivalence rather than just checking that the server returns something.",
+        testing: "Whether you have hit the difference between batched and single inference.",
+      },
+    ],
+    sourceNote:
+      "Facts and numbers taken from the repository README, which is generated from the recorded results, read on 9 December 2026.",
   },
   {
     id: "lora-text-to-sql",
@@ -499,8 +778,162 @@ export const projects: Project[] = [
     oneLine:
       "Hybrid retrieval for question answering over SQuAD 2.0, comparing BM25, dense retrieval, fusion and cross-encoder reranking on the same 500 labelled questions.",
     repo: "https://github.com/AlyEl-Halawany/hybrid-rag-eval",
-    stack: ["Python", "BM25", "sentence-transformers", "cross-encoder", "SQuAD 2.0"],
-    status: "queued",
-    queuedNote: NOT_WRITTEN,
+    stack: [
+      "Python",
+      "BM25",
+      "bge-small-en-v1.5",
+      "reciprocal rank fusion",
+      "cross-encoder reranking",
+      "Qwen2.5-1.5B-Instruct",
+      "FastAPI",
+    ],
+    status: "written",
+    what: [
+      "A retrieval augmented question answering system over SQuAD 2.0, built to answer one question honestly: does the retrieval stack work, and how much does each part of it help? Four configurations are measured on the same 500 labelled questions, with the scripts that produced every number in the repository.",
+      "The four are BM25 alone, a dense bi-encoder alone, the two fused by reciprocal rank fusion, and the fused shortlist reranked by a cross encoder. Recall at 1 goes from 0.664 for BM25 to 0.808 for the reranked stack, and recall at 20 goes from 0.928 to 0.966, for a median latency that rises from 3 milliseconds to 1552.",
+      "Generation is the other half, and it is the weaker half. A 1.5B instruct model reads the top three passages and answers with a citation, scoring 0.530 exact match and 0.665 token F1, citing the gold chunk 80 percent of the time. Asked to refuse when the passages do not contain the answer, it refuses only 15 percent of the time, and the repository reports that as a failure rather than burying it.",
+    ],
+    how: [
+      {
+        label: "Ground truth is a chunk, not a judgment",
+        text: "The corpus is every unique SQuAD paragraph, cut into 31,694 chunks. The ground truth for a question is the chunk that contains the gold answer span, and a retriever scores a hit when that chunk is in its top k. Nothing is graded by a model, so the retrieval numbers are exact and cheap to reproduce.",
+      },
+      {
+        label: "Chunks overlap on purpose",
+        text: "Windows are 110 words with a stride of 80, which keeps 30 words of context on each side of a boundary, so an answer that straddles two windows is still fully inside at least one. It costs about 45 percent more vectors than non-overlapping chunking, which is a real index cost paid for recall.",
+      },
+      {
+        label: "BM25 is implemented in the repository",
+        text: "The scoring formula, the tokenizer and the stopword list are all in the source, with k1 at 1.2 and b at 0.75, fixed before any evaluation ran. That matters for the comparison: an imported implementation would make the lexical baseline a black box, and a baseline nobody can inspect is easy to accidentally weaken.",
+      },
+      {
+        label: "Fusion by rank, not by score",
+        text: "Reciprocal rank fusion with k equal to 60 combines the two lists. BM25 scores are unbounded and cosine scores sit in a narrow band, so fusing on scores would need a normalization that is itself a tuned choice. Fusing on ranks avoids inventing one.",
+      },
+      {
+        label: "The reranker sees twenty candidates",
+        text: "A cross encoder reads question and passage together, which is more accurate and far more expensive than either retriever, so it is affordable only over a shortlist. Twenty is also the ceiling on what the reranked configuration can return at recall at 20, which is why that row has to be read with the ceiling in mind.",
+      },
+      {
+        label: "Grounding is measured, not asserted",
+        text: "The generator only ever sees retrieved passages and is asked to name the one it used. An answer counts as supported when its normalized text appears inside the cited chunk, or when at least 80 percent of its content words do. The rule is stated in full in the report so a reader can disagree with it precisely.",
+      },
+      {
+        label: "One sensitivity check, kept off the test split",
+        text: "The only hyperparameter sweep is the fusion constant, reported on a separate 200 question dev split. No configuration was tuned on the test split, which is the claim the whole comparison rests on.",
+      },
+    ],
+    choices: [
+      {
+        choice: "Recall on the gold chunk as the primary metric",
+        why: "It needs no judge model, it is exact, and it isolates the retrieval stack from the generator's reading comprehension, which is where most of the error actually is.",
+        cost: "It says nothing about whether an answer is correct or whether a user would be satisfied. It also flatters the stack, because a chunk that contains the answer is not the same as a passage that supports a good answer.",
+      },
+      {
+        choice: "Keep the dense retriever in the comparison even though it loses",
+        why: "A comparison that only reports the winner is not a comparison. BM25 beating a web-trained bi-encoder here is the most informative single result in the repository, because it says something about this corpus rather than about the retrievers.",
+        cost: "It costs index time and a row of the table that makes the project look less impressive, which is the point.",
+      },
+      {
+        choice: "Overlapping chunks at 45 percent more vectors",
+        why: "A boundary that splits an answer costs recall in a way that is invisible in the aggregate, and overlap removes most of it.",
+        cost: "Nearly half again the embedding time and storage, on a corpus where that is already the largest single cost at about 50 minutes of CPU.",
+      },
+      {
+        choice: "Reciprocal rank fusion over score fusion",
+        why: "It needs no normalization between two score distributions that are not comparable, so there is one less tuned quantity standing between the raw retrievers and the result.",
+        cost: "It throws away score magnitude, so a retriever that is very confident about one document cannot say so. On a corpus with well-calibrated scores, score fusion could do better.",
+      },
+      {
+        choice: "Rerank only the top 20 fused candidates",
+        why: "The cross encoder is the expensive stage by two orders of magnitude, so it has to work on a shortlist to be usable at all.",
+        cost: "It caps recall at 20 by construction, and the latency goes from 23 milliseconds to 1552, which is a different product, not a better one.",
+      },
+      {
+        choice: "Report the abstention failure in the headline",
+        why: "A model that answers unanswerable questions 85 percent of the time is unusable in the setting the system is built for, and that is more important than a retrieval number improving by a point.",
+        cost: "It makes the project's summary about what does not work. That is the correct emphasis and it is not the flattering one.",
+      },
+    ],
+    numbers: [
+      {
+        label: "Recall at 1, BM25",
+        value: "0.664",
+        note: "The lexical baseline beats the dense retriever on this corpus.",
+      },
+      {
+        label: "Recall at 1, hybrid and reranked",
+        value: "0.666 to 0.808",
+        note: "Fusion adds almost nothing at 1, the cross encoder adds 14 points.",
+      },
+      {
+        label: "Recall at 20",
+        value: "0.928 to 0.966",
+        note: "BM25 to reranked, across four configurations.",
+      },
+      {
+        label: "Median latency",
+        value: "3 to 1552 ms",
+        note: "BM25 to reranked. The reranker is about 67 times the cost of fusion.",
+      },
+      {
+        label: "Exact match",
+        value: "0.530",
+        note: "Token F1 0.665, on 100 answerable questions with the top three passages.",
+      },
+      {
+        label: "Refused when the context had no answer",
+        value: "0.150",
+        note: "It answered anyway 85 percent of the time. A calibrated threshold doubles refusal and costs 2.6 points of F1.",
+      },
+    ],
+    sayItOutLoud:
+      "It is a retrieval evaluation over SQuAD 2.0 that compares four retrieval configurations on the same 500 questions: BM25, a dense bi-encoder, the two fused by reciprocal rank fusion, and the fused shortlist reranked by a cross encoder. Recall at 1 goes from 0.664 to 0.808 and recall at 20 from 0.928 to 0.966, with median latency going from 3 milliseconds to about 1.5 seconds, so the reranker is worth 14 points at 1 and costs about 67 times the latency of fusion. The dense retriever alone loses to BM25 here, and that is the useful negative result: SQuAD questions are written from the paragraph that answers them, so they share rare words with it, and a web-trained bi-encoder has no advantage to exploit. Generation is the weak half, at 0.530 exact match, and it refuses only 15 percent of the questions it should refuse, which I report rather than hide.",
+    questions: [
+      {
+        q: "Your dense retriever loses to BM25. Why, and what would change it?",
+        answer:
+          "Because of how SQuAD was built. Annotators were shown a paragraph and wrote a question from it, so the question and the answer share rare words: names, dates, specific nouns. That is exactly the signal BM25 is built on, and a bi-encoder trained on web data has no edge there because the lexical match is already almost the whole signal. Change the corpus to open domain queries written without the passage in front of them, or make the corpus large enough that vocabulary mismatch becomes common, and the dense retriever should pull ahead. Until I run that, the honest claim is about this corpus, not about retrievers in general.",
+        testing: "Whether you read a negative result as information instead of a problem.",
+      },
+      {
+        q: "Why reciprocal rank fusion rather than fusing scores?",
+        answer:
+          "Because the two score distributions are not comparable. BM25 scores are unbounded and depend on the query's term statistics, cosine similarities sit in a narrow band, so any score-level fusion needs a normalization, and that normalization is a tuned quantity I would then have to validate. Rank fusion only needs the ordering, which both retrievers already produce. The cost is that confidence is thrown away: a retriever that is extremely sure about one document cannot express that, and on a corpus where the scores were well calibrated, score fusion would probably beat it.",
+        testing: "Whether you can name what your fusion method throws away.",
+      },
+      {
+        q: "The reranker only sees twenty candidates. How should that change how I read your numbers?",
+        answer:
+          "It caps what the reranked row can achieve at recall at 20, because there are only twenty candidates to return. So its recall at 20 of 0.966 is really a statement about the fusion stage, not the reranker. The reranker's own contribution shows up at recall at 1, which goes from 0.666 to 0.808, because it is reordering, not adding. If I wanted to measure the reranker's ceiling I would rerank 100 candidates and report the latency that costs, which would be roughly five times the 1.5 seconds.",
+        testing: "Whether you can tell which stage a number belongs to.",
+      },
+      {
+        q: "Why is retrieval recall the primary result rather than answer quality?",
+        answer:
+          "Because the generator's errors dominate the answer metrics, and a single 1.5B model quantized to four bits is a bad instrument for judging a retrieval stack. With recall on the gold chunk, nothing is judged by a model, the number is exact, and it isolates the part I actually changed. The generation numbers are still reported, with their own sample of 100 answerable and 40 unanswerable questions, but they are labelled as the weak half, because a reader who takes 0.530 exact match as a verdict on the retrieval would be drawing the wrong conclusion from it.",
+        testing: "Whether you separated the variable you changed from the one you did not.",
+      },
+      {
+        q: "Abstention failed at 15 percent. Why, and what would you try?",
+        answer:
+          "The prompt asks the model to refuse when the passages do not contain the answer, and a 1.5B instruct model mostly does what it was trained to do, which is answer. Instruction following on refusal is a weak spot at that size. The cheapest fix is a calibrated threshold on the reranker score, and I swept it: it doubles refusal to about 20 percent and costs 2.6 points of token F1, which tells me the reranker score barely separates answerable from unanswerable questions here. The more promising direction is a dedicated answerability classifier trained on the labelled unanswerable questions, and the honest conclusion is that this stack should not be trusted to abstain on its own.",
+        testing: "Whether you tried the cheap fix and reported that it did not work.",
+      },
+      {
+        q: "What does your grounding rule actually measure, and where can it be fooled?",
+        answer:
+          "It checks whether the answer's text appears in the cited chunk, or whether at least 80 percent of its content words do. That catches a model that cites one passage and answers from another, and it catches invented text. What it cannot catch is an answer assembled from words that are all in the chunk but in a different relation, or a correct-sounding sentence stitched out of the passage that means something else. It is a lexical check, not entailment. A natural language inference model as a judge would be stronger and would reintroduce exactly the kind of unverifiable metric I was trying to avoid, so I would rather state the rule precisely and let the reader discount it.",
+        testing: "Whether you know the difference between lexical support and entailment.",
+      },
+      {
+        q: "What would you do next, in order?",
+        answer:
+          "First, a second corpus with open domain queries, because the ranking of the four configurations is the one claim I cannot currently generalize. Second, rerank a deeper shortlist so the reranker's ceiling is measured rather than capped. Third, a trained answerability classifier, since the threshold sweep showed the reranker score is not enough. Fourth, a larger generator, because the current one makes the generation metrics mostly a measurement of its reading comprehension. The first one changes what the project claims, which is why it goes first.",
+        testing: "Whether you can order next steps by what they would change.",
+      },
+    ],
+    sourceNote:
+      "Facts and numbers taken from the repository README, including its results tables and its limitations section, read on 9 December 2026.",
   },
 ];
