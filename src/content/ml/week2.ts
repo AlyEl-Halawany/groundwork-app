@@ -8,7 +8,7 @@ export const week2: Unit[] = [
     title: "Many features at once",
     kicker: "Course 1, Week 2, Unit 1",
     minutes: 5,
-    summary: "One input becomes n inputs. The model barely changes, and the notation does most of the work.",
+    summary: "One input becomes n inputs. The model hardly changes, and the notation does most of the work.",
     covers: [
       "Multiple linear regression",
       "The notation for n features and m examples",
@@ -18,20 +18,20 @@ export const week2: Unit[] = [
     blocks: [
       {
         kind: "lead",
-        text: "Week 1 predicted from one number. Real problems come with a dozen, and the model barely changes: one weight per input, plus the bias.",
+        text: "Week 1 predicted from one number. Real problems come with a dozen, and the model hardly changes: one weight per input, plus the bias.",
       },
       {
         kind: "analogy",
-        text: "A house price is not set by size alone. Bedrooms, floors and age each add their own amount per unit, and the estimate is the sum of those contributions plus a base. That is the whole idea: one rate per feature, added up.",
+        text: "A house price is not set by size alone. Bedrooms, floors and age each add their own amount per unit. The estimate is the sum of those contributions, plus a base. That is the whole idea: one rate per feature, added up.",
       },
       {
         kind: "p",
-        text: "With n inputs the model is a weighted sum plus b. Each weight says how much the prediction moves per unit of its feature, holding the others fixed.",
+        text: "With n inputs the model is a weighted sum plus b. Each weight says how far the prediction moves for one unit of its feature, if the others stay the same.",
       },
       {
         kind: "formula",
         text: "f(x) = w1 x1 + w2 x2 + ... + wn xn + b",
-        caption: "Same straight line as week 1, in n dimensions instead of two.",
+        caption: "The same straight line as week 1, in n dimensions instead of two.",
       },
       { kind: "h", text: "The notation, and why it is worth the trouble" },
       {
@@ -48,7 +48,7 @@ export const week2: Unit[] = [
       },
       {
         kind: "p",
-        text: "So x^(2) sub 3 is the third feature of the second training example. The superscript indexes the row, the subscript indexes the column. Once that reads naturally, the rest of the week is arithmetic.",
+        text: "So x^(2) sub 3 is the third feature of the second training example. The superscript counts rows. The subscript counts columns. Once that reads naturally, the rest of the week is arithmetic.",
       },
       { kind: "h", text: "A prediction with three features" },
       {
@@ -58,29 +58,29 @@ export const week2: Unit[] = [
           "Features: size 1.2 thousand square feet, 3 bedrooms, age 10 years.",
           "Weights: 200 per thousand square feet, 15 per bedroom, minus 1 per year of age. Bias 100.",
           "Size: 200 times 1.2 = 240. Bedrooms: 15 times 3 = 45. Age: -1 times 10 = -10.",
-          "Sum with the bias: 240 + 45 - 10 + 100 = 375.",
+          "Add the bias: 240 + 45 - 10 + 100 = 375.",
         ],
-        result: "The prediction is 375 thousand dollars, and each term tells you which feature moved it. That audit trail is why linear models stay popular.",
+        result: "The prediction is 375 thousand dollars, and each term shows which feature moved it. That audit trail is why linear models stay popular.",
       },
       {
         kind: "formula",
         text: "f(x) = w . x + b",
-        caption: "The dot product: multiply matching entries, add the results. Week 2 writes it this way everywhere.",
+        caption: "The dot product: multiply matching entries, then add. The rest of week 2 writes it this way.",
       },
       {
         kind: "figure",
         fig: "dot-product",
         caption:
-          "The dot product pairs each feature with its weight, multiplies, and adds. Reading it as a single operation instead of a loop is what makes the vectorized code in the next unit possible.",
+          "The dot product pairs each feature with its weight, multiplies, and adds. Reading it as one operation instead of a loop is what makes the vectorized code in the next unit possible.",
       },
       {
         kind: "caveat",
         title: "A weight is not an importance score",
-        text: "It is tempting to rank features by the size of their weights. That fails because weights carry units. A weight of 200 for size in thousands of square feet and a weight of 15 per bedroom are not comparable numbers. Change a feature's units, say from dollars to thousands of dollars, and its weight rescales by a thousand while the model is unchanged. To compare features you have to put them on a common scale first, which is exactly what the third unit of this week does.",
+        text: "It is tempting to rank features by the size of their weights. That fails, because weights carry units. A weight of 200 for size in thousands of square feet cannot be compared with 15 per bedroom. Change a feature's units and its weight rescales, while the model stays exactly the same. To compare features you first have to put them on a common scale, which is what the third unit of this week does.",
       },
       {
         kind: "p",
-        text: "Everything from week 1 survives: the cost is still the average squared miss, and gradient descent still walks downhill. Only the number of parameters changed, from two to n plus one.",
+        text: "Everything from week 1 still holds. The cost is still the average squared miss, and gradient descent still walks downhill. Only the number of parameters changed, from two to n plus one.",
       },
     ],
     quiz: [
@@ -108,20 +108,20 @@ export const week2: Unit[] = [
         id: "q3",
         prompt: "What does x^(4) sub 2 mean?",
         options: [
-          { id: "a", text: "The fourth power of the second feature.", correct: false, why: "The superscript is an index into the examples, not an exponent. The parentheses are the giveaway." },
+          { id: "a", text: "The fourth power of the second feature.", correct: false, why: "The superscript is a row number, not a power. The brackets are the clue." },
           { id: "b", text: "Feature 2 of training example 4.", correct: true, why: "Row index above, column index below." },
-          { id: "c", text: "The second example of the fourth feature.", correct: false, why: "That reverses the two indices." },
-          { id: "d", text: "The weight of feature 2 in example 4.", correct: false, why: "Weights are w, and they are shared across examples." },
+          { id: "c", text: "The second example of the fourth feature.", correct: false, why: "That swaps the two indices." },
+          { id: "d", text: "The weight of feature 2 in example 4.", correct: false, why: "Weights are w, and the same weights are shared by every example." },
         ],
       },
       {
         id: "q4",
-        prompt: "Feature size has weight 200 in thousands of square feet. You switch size to plain square feet. What happens to the weight?",
+        prompt: "Size has weight 200 in thousands of square feet. You switch size to plain square feet. What happens to the weight?",
         options: [
           { id: "a", text: "It becomes 200,000.", correct: false, why: "That scales the wrong way. A unit is now a thousand times smaller, so the weight per unit is a thousand times smaller." },
-          { id: "b", text: "It becomes 0.2.", correct: true, why: "200 per thousand square feet is 0.2 per square foot. Predictions are identical." },
+          { id: "b", text: "It becomes 0.2.", correct: true, why: "200 per thousand square feet is 0.2 per square foot. The predictions do not change." },
           { id: "c", text: "It stays 200 and the predictions change.", correct: false, why: "The predictions do not change, so the weight must." },
-          { id: "d", text: "It becomes negative.", correct: false, why: "Only a sign flip in the feature's effect would do that." },
+          { id: "d", text: "It becomes negative.", correct: false, why: "Only a change in the direction of the effect would do that." },
         ],
       },
       {
@@ -129,9 +129,9 @@ export const week2: Unit[] = [
         prompt: "Which statement about weights as importance scores is right?",
         options: [
           { id: "a", text: "The largest weight marks the most important feature.", correct: false, why: "Weights carry units, so their sizes are not comparable across features." },
-          { id: "b", text: "Weights cannot be compared until the features share a scale.", correct: true, why: "After scaling, a weight reflects effect per standard deviation, which is a fair comparison." },
-          { id: "c", text: "The smallest weight is always noise.", correct: false, why: "A small weight on a wide-range feature can dominate the prediction." },
-          { id: "d", text: "Importance cannot be studied at all in a linear model.", correct: false, why: "It can, once you account for scale, and week 3's regularization adds another useful view." },
+          { id: "b", text: "Weights cannot be compared until the features share a scale.", correct: true, why: "After scaling, a weight reflects the effect per standard deviation, which is a fair comparison." },
+          { id: "c", text: "The smallest weight is always noise.", correct: false, why: "A small weight on a wide-range feature can still dominate the prediction." },
+          { id: "d", text: "Importance cannot be studied in a linear model at all.", correct: false, why: "It can, once you allow for scale. Regularization in week 3 gives another useful view." },
         ],
       },
     ],
@@ -143,7 +143,7 @@ export const week2: Unit[] = [
     title: "Vectorization",
     kicker: "Course 1, Week 2, Unit 2",
     minutes: 5,
-    summary: "The same arithmetic, written once instead of m times, runs far faster. Why that matters as data grows.",
+    summary: "The same arithmetic, written once instead of m times, runs far faster. That matters as data grows.",
     covers: [
       "Why a Python loop over examples is slow",
       "Vectorized dot products and matrix-vector products",
@@ -157,7 +157,7 @@ export const week2: Unit[] = [
       },
       {
         kind: "analogy",
-        text: "Unloading a truck box by box by hand works. A forklift takes the whole pallet in one movement. Both move the same boxes; one spends almost no time on the handling. A vectorized operation is the forklift: the hardware processes many numbers per instruction instead of one.",
+        text: "Unloading a truck box by box works. A forklift takes the whole pallet in one movement. Both move the same boxes. One spends almost no time on the handling. A vectorized operation is the forklift: the hardware works on many numbers per instruction instead of one.",
       },
       {
         kind: "p",
@@ -165,7 +165,7 @@ export const week2: Unit[] = [
       },
       {
         kind: "p",
-        text: "So the rule for this course: write the loop once to understand it, then write the vectorized version and never run the loop on real data.",
+        text: "So the rule for this course: write the loop once to understand it, then write the vectorized version, and never run the loop on real data.",
       },
       { kind: "h", text: "Two forms of the same thing" },
       {
@@ -176,18 +176,18 @@ export const week2: Unit[] = [
       {
         kind: "code",
         title: "Loop, then vectorized",
-        text: "import numpy as np\n\n# loop over examples\nf = 0.0\nfor j in range(n):\n    f += w[j] * x[j]\nf += b\n\n# the same thing, one call\nf = np.dot(w, x) + b",
+        text: "import numpy as np\n\n# loop over features\nf = 0.0\nfor j in range(n):\n    f += w[j] * x[j]\nf += b\n\n# the same thing, one call\nf = np.dot(w, x) + b",
       },
       {
         kind: "figure",
         fig: "loop-vs-vector",
         caption:
-          "One box at a time on the left, a whole pallet on the right. The arithmetic is identical; the number of interpreter round trips is not.",
+          "One box at a time on the left, a whole pallet on the right. The arithmetic is the same. The number of trips through the interpreter is not.",
       },
       { kind: "h", text: "Why the gradient gets the same treatment" },
       {
         kind: "p",
-        text: "The gradient is a sum over all m examples for every one of the n features. Written as loops that is a double loop, which is why an unvectorized week 2 implementation feels slow on a few thousand rows.",
+        text: "The gradient is a sum over all m examples for every one of the n features. Written as loops that is a loop inside a loop, which is why an unvectorized week 2 implementation feels slow on a few thousand rows.",
       },
       {
         kind: "formula",
@@ -200,19 +200,19 @@ export const week2: Unit[] = [
         steps: [
           "X is 4 by 3: four rows, three features each. w is a vector of three weights.",
           "X w multiplies each row by w and adds the three products: four predictions in one operation.",
-          "Adding b broadcasts the single number to all four rows.",
+          "Adding b copies the single number to all four rows.",
           "Subtracting y gives four residuals at once. The next product, X-transpose times residuals, gives three gradient entries at once.",
         ],
-        result: "No loop over examples appears anywhere, so the cost per iteration stops growing with m in the interpreter and starts growing only in compiled arithmetic.",
+        result: "No loop over examples appears anywhere. The cost per iteration stops growing with m in the interpreter, and grows only in compiled arithmetic.",
       },
       {
         kind: "caveat",
-        title: "Vectorization changes the speed, not the math",
-        text: "The answer is the same up to floating point rounding, and even that can differ in the last digits because the additions happen in a different order. That is not a bug in either version. What vectorization does not do is reduce the amount of arithmetic: it still multiplies every feature by every example. When m is in the millions, the honest fix is fewer iterations, a subset of the data per step (mini-batch), or a different solver, and course 2 covers those.",
+        title: "Vectorization changes the speed, not the maths",
+        text: "The answer is the same up to floating point rounding. Even that can differ in the last digits, because the additions happen in a different order. That is not a bug in either version. What vectorization does not do is reduce the amount of arithmetic: it still multiplies every feature by every example. When m is in the millions, the honest fixes are fewer iterations, a subset of the data per step, or a different solver. Course 2 covers those.",
       },
       {
         kind: "p",
-        text: "One practical habit: when a vectorized implementation gives a wrong answer, check shapes first. Most bugs are a transposed matrix or a bias that broadcast along the wrong axis.",
+        text: "One habit worth forming: when a vectorized implementation gives a wrong answer, check the shapes first. Most bugs are a transposed matrix, or a bias that spread along the wrong axis.",
       },
     ],
     quiz: [
@@ -241,7 +241,7 @@ export const week2: Unit[] = [
         prompt: "In dJ/dw = (1/m) X-transpose times errors, what is the shape of the result?",
         options: [
           { id: "a", text: "A single number.", correct: false, why: "There is one gradient entry per feature." },
-          { id: "b", text: "n by 1, one entry per weight.", correct: true, why: "X-transpose is n by m, errors is m by 1, so the product is n by 1." },
+          { id: "b", text: "n by 1, one entry per weight.", correct: true, why: "X-transpose is n by m and errors is m by 1, so the product is n by 1." },
           { id: "c", text: "m by 1, one entry per example.", correct: false, why: "The examples are summed over here, not kept." },
           { id: "d", text: "m by n.", correct: false, why: "That is the shape of X itself." },
         ],
@@ -261,7 +261,7 @@ export const week2: Unit[] = [
         prompt: "Vectorization made each iteration faster, but training still takes hours on 10 million rows. What is the right next step?",
         options: [
           { id: "a", text: "Write the loop in Python again.", correct: false, why: "That makes it slower, not faster." },
-          { id: "b", text: "Use a subset of the data per step, or a solver that does not need many passes.", correct: true, why: "The remaining cost is the number of full passes over the data. Mini-batch gradient descent and direct solvers attack that, and both appear later in the course." },
+          { id: "b", text: "Use a subset of the data per step, or a solver that needs fewer passes.", correct: true, why: "What remains is the number of full passes over the data. Mini-batch gradient descent and direct solvers attack that, and both appear later." },
           { id: "c", text: "Increase the learning rate until it converges.", correct: false, why: "Too large a rate diverges, and it does not change the cost per pass." },
           { id: "d", text: "Add more features.", correct: false, why: "That increases the work per pass." },
         ],
@@ -275,7 +275,7 @@ export const week2: Unit[] = [
     title: "Feature scaling",
     kicker: "Course 1, Week 2, Unit 3",
     minutes: 6,
-    summary: "Why gradient descent crawls when one feature is in thousands and another in units, and the two standard fixes.",
+    summary: "Why gradient descent crawls when one feature is in thousands and another in single units, and the two standard fixes.",
     covers: [
       "Why scale changes the shape of the cost surface",
       "Dividing by the range",
@@ -285,26 +285,26 @@ export const week2: Unit[] = [
     blocks: [
       {
         kind: "lead",
-        text: "Gradient descent takes one step size for every parameter. If one feature is measured in thousands and another in single units, that single step size is wrong for both.",
+        text: "Gradient descent uses one step size for every parameter. If one feature is measured in thousands and another in single units, that one step size is wrong for both.",
       },
       {
         kind: "analogy",
-        text: "Two dials control the cost: one turns in millimeters, the other in kilometers. A step that feels right for the second is invisible on the first, and a step that moves the first properly sends the second off the dial. Putting both on the same scale lets one step size suit both.",
+        text: "Two dials control the cost. One turns in millimetres, the other in kilometres. A step that suits the second is invisible on the first, and a step that moves the first properly sends the second off the dial. Putting both on the same scale lets one step size suit both.",
       },
       { kind: "h", text: "Why the scale leaks into the gradient" },
       {
         kind: "p",
-        text: "Look at the derivative from week 1: each residual is multiplied by its input. A feature that ranges in the thousands produces a derivative in the thousands, so its weight moves in huge jumps while a feature ranging from 1 to 5 barely moves.",
+        text: "Look at the derivative from week 1. Each miss is multiplied by its input. A feature that ranges in the thousands produces a derivative in the thousands, so its weight jumps while a feature ranging from 1 to 5 barely moves.",
       },
       {
         kind: "p",
-        text: "The consequence is visible in the shape of the cost. Unscaled, the contour plot is a long thin ellipse, and gradient descent zigzags across the narrow direction. Scaled, the contours become circles and the walk heads almost straight for the bottom.",
+        text: "You can see the result in the shape of the cost. Unscaled, the contour plot is a long thin ellipse, and gradient descent zigzags across the narrow direction. Scaled, the contours become circles and the walk heads almost straight for the bottom.",
       },
       {
         kind: "figure",
         fig: "scaling",
         caption:
-          "Left: features on their original scales, so the cost surface is a narrow ellipse and each step overshoots across it. Right: the same problem after scaling, where the contours are circular and descent takes the direct route.",
+          "Left: features on their original scales, so the cost surface is a narrow ellipse and each step overshoots across it. Right: the same problem after scaling, where the contours are round and descent takes the direct route.",
       },
       { kind: "h", text: "Two standard rescales" },
       {
@@ -317,24 +317,24 @@ export const week2: Unit[] = [
         title: "Two features, before and after",
         steps: [
           "Size ranges from 300 to 2,000 square feet. Bedrooms range from 1 to 5.",
-          "Divide by the maximum: size becomes 0.15 to 1.0, bedrooms becomes 0.2 to 1.0.",
+          "Divide by the maximum. Size becomes 0.15 to 1.0. Bedrooms becomes 0.2 to 1.0.",
           "Both features now live in the same small interval, so their gradients are the same order of magnitude.",
-          "A learning rate that works for one now works for the other, and descent takes far fewer iterations.",
+          "A learning rate that works for one now works for the other, and descent needs far fewer iterations.",
         ],
         result: "Aim for roughly -1 to 1 after scaling. Ranges from -3 to 3 are fine. A feature running from 0 to 2,000 is not.",
       },
       {
         kind: "p",
-        text: "Two rules that catch most mistakes. Fit the mean and standard deviation on the training set, then apply the same numbers to validation and test data, otherwise you leak information. And store the scaling parameters with the model, since a prediction on new data has to be scaled the same way.",
+        text: "Two rules catch most mistakes. Work out the mean and standard deviation on the training set, then apply the same numbers to validation and test data, or you leak information. And store the scaling numbers with the model, because a prediction on new data has to be scaled the same way.",
       },
       {
         kind: "caveat",
         title: "Scaling is not always needed, and it changes what weights mean",
-        text: "Scaling exists to help iterative optimizers. A model solved in closed form does not care, and decision trees in course 2 do not either, because they only compare a feature against a threshold. Neural networks care a great deal. Also note what scaling does to interpretation: after standardizing, a weight is the effect of one standard deviation of that feature, not one unit, so the original units are gone unless you convert back.",
+        text: "Scaling exists to help step by step optimizers. A model solved in one shot does not care, and the decision trees in course 2 do not either, because they only compare a feature with a threshold. Neural networks care a great deal. Notice also what scaling does to interpretation. After standardizing, a weight is the effect of one standard deviation of that feature, not one unit, so the original units are gone unless you convert back.",
       },
       {
         kind: "p",
-        text: "The lab in the next unit shows the difference directly: the same data, the same learning rate, and a cost curve that either falls steadily or wobbles.",
+        text: "The lab two units from now shows the difference directly: the same data, the same learning rate, and a cost curve that either falls steadily or wobbles.",
       },
     ],
     quiz: [
@@ -352,7 +352,7 @@ export const week2: Unit[] = [
         id: "q2",
         prompt: "A feature ranges from 20 to 220. After mean normalization, roughly what range does it have?",
         options: [
-          { id: "a", text: "-1 to 1", correct: true, why: "Subtract the mean of 120 and divide by the range of 200: the ends map to about -0.5 and 0.5, well within -1 to 1." },
+          { id: "a", text: "About -0.5 to 0.5", correct: true, why: "Subtract the mean of 120 and divide by the range of 200. The ends land near -0.5 and 0.5." },
           { id: "b", text: "0 to 1", correct: false, why: "That is dividing by the maximum. Mean normalization centers on zero." },
           { id: "c", text: "20 to 220", correct: false, why: "Nothing changed in that case." },
           { id: "d", text: "0 to 200", correct: false, why: "That is subtracting the minimum only." },
@@ -362,10 +362,10 @@ export const week2: Unit[] = [
         id: "q3",
         prompt: "You standardize the training set. What must you do to the test set?",
         options: [
-          { id: "a", text: "Standardize it with its own mean and standard deviation.", correct: false, why: "That makes the test set a different scale from the model's, and it leaks information about the test data." },
+          { id: "a", text: "Standardize it with its own mean and standard deviation.", correct: false, why: "That puts the test set on a different scale from the model's, and it leaks information about the test data." },
           { id: "b", text: "Apply the training set's mean and standard deviation.", correct: true, why: "The model learned weights for the training scale, so new data must be put on that same scale." },
           { id: "c", text: "Leave it unscaled.", correct: false, why: "The model would then see inputs far outside the range it was fitted on." },
-          { id: "d", text: "Rescale the weights instead.", correct: false, why: "The weights are already fixed; scaling the input is the correct step." },
+          { id: "d", text: "Rescale the weights instead.", correct: false, why: "The weights are already fixed. Scaling the input is the correct step." },
         ],
       },
       {
@@ -383,9 +383,9 @@ export const week2: Unit[] = [
         prompt: "After scaling, a weight on size is 40 and a weight on bedrooms is 6. What can you conclude?",
         options: [
           { id: "a", text: "Size matters about seven times more.", correct: false, why: "Only if both features were standardized. With divide-by-max the units still differ." },
-          { id: "b", text: "Not much yet, unless both features were standardized the same way.", correct: true, why: "Comparability needs a common scale such as standard deviations. Otherwise the weights are still in different units." },
+          { id: "b", text: "Not much yet, unless both features were standardized the same way.", correct: true, why: "Comparison needs a common scale such as standard deviations. Otherwise the weights are still in different units." },
           { id: "c", text: "The model is broken.", correct: false, why: "Different weights are normal and expected." },
-          { id: "d", text: "Size has a larger range in the data.", correct: false, why: "After scaling, ranges are similar by construction." },
+          { id: "d", text: "Size has a larger range in the data.", correct: false, why: "After scaling, the ranges are similar by construction." },
         ],
       },
     ],
@@ -407,7 +407,7 @@ export const week2: Unit[] = [
     blocks: [
       {
         kind: "lead",
-        text: "Training prints one number per iteration. That number is the only feedback you get, so reading it is the whole skill of this unit.",
+        text: "Training prints one number per step. That number is the only feedback you get, so reading it is the whole skill of this unit.",
       },
       {
         kind: "analogy",
@@ -415,67 +415,67 @@ export const week2: Unit[] = [
       },
       {
         kind: "p",
-        text: "Plot the cost against the iteration number and you have a learning curve. For a correct implementation with a small enough learning rate, it falls on every iteration.",
+        text: "Plot the cost against the step number and you have a learning curve. For a correct implementation with a small enough learning rate, it falls on every step.",
       },
       { kind: "h", text: "Three shapes, three diagnoses" },
       {
         kind: "list",
         items: [
-          "Falls and flattens: converging. The flat part means further iterations buy almost nothing.",
+          "Falls and flattens: converging. The flat part means more steps buy almost nothing.",
           "Falls, then rises: the learning rate is too large, so each step overshoots further than the last.",
           "Falls, spikes, falls again: also too large. Some steps survive the overshoot and some do not.",
         ],
       },
       {
         kind: "p",
-        text: "A cost that never falls at all is usually a bug rather than a tuning problem. A wrong sign in the update, a derivative missing its 1/m, or the update applied before both gradients are computed all look like this.",
+        text: "A cost that never falls at all is usually a bug rather than a tuning problem. A wrong sign in the update, a derivative missing its 1/m, or an update applied before both gradients are computed all look like this.",
       },
       { kind: "h", text: "Deciding when to stop" },
       {
         kind: "p",
-        text: "You could watch the plot until it looks flat. The automatic version is a threshold: stop when the cost falls by less than some small number, say 0.001, in a single iteration.",
+        text: "You could watch the plot until it looks flat. The automatic version is a threshold: stop when the cost falls by less than some small number, say 0.001, in one step.",
       },
       {
         kind: "p",
-        text: "The threshold is a judgment call. Too tight and training runs long after the parameters have stopped mattering. Too loose and it stops while the cost is still dropping.",
+        text: "The threshold is a judgement call. Too tight and training runs long after the parameters have stopped mattering. Too loose and it stops while the cost is still dropping.",
       },
       { kind: "lab", lab: "gradient" },
       {
         kind: "p",
-        text: "Run the lab at 0.01 and watch the curve settle. Then run it at 0.4 and watch it leave the plot. That divergence is not a rendering bug: the update rule really does produce larger and larger parameters.",
+        text: "Run the lab at 0.01 and watch the curve settle. Then run it at 0.4 and watch it leave the plot. That is not a drawing error: the update rule really does produce larger and larger parameters.",
       },
       { kind: "h", text: "Finding a rate that works" },
       {
         kind: "p",
-        text: "There is no formula for the right learning rate, so you search. Try a few values spanning powers of ten, each about three times the last: 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.",
+        text: "There is no formula for the right learning rate, so you search. Try a few values across powers of ten, each about three times the last: 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.",
       },
       {
         kind: "p",
-        text: "Find the largest one that still makes the cost fall on every iteration, then use a value a little below it. Scaling the features first widens the range of rates that work, which is why the previous unit came before this one.",
+        text: "Keep the largest rate that still makes the cost fall on every step, then use a value a little below it. Scaling the features first widens the range of rates that work, which is why the previous unit came before this one.",
       },
       { kind: "lab", lab: "lr" },
       {
         kind: "example",
         title: "Same data, three rates",
         steps: [
-          "Rate 0.01: the cost falls smoothly and is still falling after 200 iterations. Too slow to be useful here.",
-          "Rate 0.3: the cost drops fast and flattens within about 30 iterations. This is the one to keep.",
-          "Rate 0.4: the cost falls for a few steps, then grows without limit. Discard it and move down a factor of three.",
+          "Rate 0.01: the cost falls smoothly and is still falling after 200 steps. Too slow to be useful here.",
+          "Rate 0.3: the cost drops fast and flattens within about 30 steps. This is the one to keep.",
+          "Rate 0.4: the cost falls for a few steps, then grows without limit. Discard it and move down by a factor of three.",
         ],
         result: "Choosing a rate is comparison, not calculation. The lab exists so the comparison takes seconds.",
       },
       {
         kind: "caveat",
         title: "A flat curve is not proof of a good model",
-        text: "Convergence only says the optimizer finished. It says nothing about whether the model predicts well on data it has not seen, and nothing about whether the features were the right ones. A converged model can still be badly wrong. The tools for that question arrive in course 2, week 3, along with held-out data. Keep the two ideas apart: this curve is about optimization, that one is about generalization.",
+        text: "Convergence only says the optimizer finished. It says nothing about whether the model predicts well on data it has not seen, and nothing about whether the features were the right ones. A converged model can still be badly wrong. The tools for that question arrive in course 2, week 3, with held-out data. Keep the two ideas apart: this curve is about optimization, that one is about generalization.",
       },
     ],
     quiz: [
       {
         id: "q1",
-        prompt: "The cost falls on every iteration and has flattened out. What does that tell you?",
+        prompt: "The cost falls on every step and has flattened out. What does that tell you?",
         options: [
-          { id: "a", text: "The model has converged and further iterations will change little.", correct: true, why: "A flat cost means the gradient is near zero, so the steps barely move the parameters." },
+          { id: "a", text: "The model has converged and further steps will change little.", correct: true, why: "A flat cost means the gradient is near zero, so the steps barely move the parameters." },
           { id: "b", text: "The model will predict new data well.", correct: false, why: "Convergence is about the optimizer, not about generalization." },
           { id: "c", text: "The learning rate was too small.", correct: false, why: "A rate that is too small shows as a curve still falling slowly, not a flat one." },
           { id: "d", text: "The features are scaled.", correct: false, why: "Scaling affects how fast it converges, not whether the curve is flat." },
@@ -483,10 +483,10 @@ export const week2: Unit[] = [
       },
       {
         id: "q2",
-        prompt: "The cost falls for ten iterations, then climbs steadily. What is the most likely cause?",
+        prompt: "The cost falls for ten steps, then climbs steadily. What is the most likely cause?",
         options: [
           { id: "a", text: "The learning rate is too large.", correct: true, why: "Each overshoot lands on a steeper slope, so the next step is bigger. This is divergence." },
-          { id: "b", text: "The learning rate is too small.", correct: false, why: "Small rates give slow, monotone progress." },
+          { id: "b", text: "The learning rate is too small.", correct: false, why: "Small rates give slow, steady progress." },
           { id: "c", text: "The model has converged.", correct: false, why: "Convergence is a flat curve, not a rising one." },
           { id: "d", text: "The cost function is not convex.", correct: false, why: "Linear regression with squared error is convex. A rising curve points at the step size." },
         ],
@@ -495,29 +495,29 @@ export const week2: Unit[] = [
         id: "q3",
         prompt: "What is the automatic convergence test?",
         options: [
-          { id: "a", text: "Stop when the cost falls by less than a small threshold in one iteration.", correct: true, why: "A threshold such as 0.001 replaces watching the plot by eye." },
-          { id: "b", text: "Stop when the parameters stop being negative.", correct: false, why: "Parameters can be negative and that is not a stopping rule." },
-          { id: "c", text: "Stop after exactly 1,000 iterations.", correct: false, why: "A fixed count is a fallback, not a test of convergence." },
+          { id: "a", text: "Stop when the cost falls by less than a small threshold in one step.", correct: true, why: "A threshold such as 0.001 replaces watching the plot by eye." },
+          { id: "b", text: "Stop when the parameters stop being negative.", correct: false, why: "Parameters can be negative, and that is not a stopping rule." },
+          { id: "c", text: "Stop after exactly 1,000 steps.", correct: false, why: "A fixed count is a fallback, not a test of convergence." },
           { id: "d", text: "Stop when the training accuracy reaches 100 percent.", correct: false, why: "That would encourage overfitting and is not the rule here." },
         ],
       },
       {
         id: "q4",
-        prompt: "You try learning rates 0.001, 0.003 and 0.01. All converge, and each is faster than the last. What next?",
+        prompt: "You try rates 0.001, 0.003 and 0.01. All converge, and each is faster than the last. What next?",
         options: [
           { id: "a", text: "Try 0.03 and 0.1, and keep the largest that still converges cleanly.", correct: true, why: "Roughly triple each time until it breaks, then step back below the break." },
-          { id: "b", text: "Keep 0.001 for safety.", correct: false, why: "It works but wastes iterations when larger rates are stable." },
+          { id: "b", text: "Keep 0.001 for safety.", correct: false, why: "It works, but it wastes steps when larger rates are stable." },
           { id: "c", text: "Try 100.", correct: false, why: "Jumping far past the working range tells you nothing about where the edge is." },
-          { id: "d", text: "Change the cost function.", correct: false, why: "The cost is not the problem; you have not finished searching the rate." },
+          { id: "d", text: "Change the cost function.", correct: false, why: "The cost is not the problem. You have not finished searching the rate." },
         ],
       },
       {
         id: "q5",
-        prompt: "The cost never decreases, from the first iteration, at any learning rate. What should you suspect?",
+        prompt: "The cost never decreases, from the first step, at any learning rate. What should you suspect?",
         options: [
           { id: "a", text: "A bug in the gradient or the update step.", correct: true, why: "A correct gradient with a small enough rate always decreases the cost. No decrease at all suggests a wrong sign, a missing factor, or a stale value." },
           { id: "b", text: "The dataset is too small.", correct: false, why: "Small data still produces a decreasing curve." },
-          { id: "c", text: "The features are unscaled.", correct: false, why: "Unscaled features slow convergence down; they do not stop it at every rate." },
+          { id: "c", text: "The features are unscaled.", correct: false, why: "Unscaled features slow convergence down. They do not stop it at every rate." },
           { id: "d", text: "The bias should be removed.", correct: false, why: "Removing the bias constrains the model, but a correct implementation would still decrease the cost." },
         ],
       },
@@ -534,42 +534,42 @@ export const week2: Unit[] = [
     covers: [
       "Building new features from old ones",
       "Why a product of two features carries what neither does",
-      "Domain knowledge as a feature source",
+      "Domain knowledge as a source of features",
       "Features you cannot compute at prediction time",
     ],
     blocks: [
       {
         kind: "lead",
-        text: "Before reaching for a more complicated model, try giving the same model a better column. That is usually the largest gain available for the least work.",
+        text: "Before reaching for a more complicated model, try giving the same model a better column. That is usually the largest gain for the least work.",
       },
       {
         kind: "analogy",
-        text: "A cook given only the weight of a cake cannot tell you its shape. Hand over the pan's length and width and the answer becomes obvious from the two numbers together. The information was always there; it was not in a form the recipe could use.",
+        text: "A cook told only the weight of a cake cannot tell you its shape. Hand over the pan's length and width and the answer is obvious from the two numbers together. The information was always there. It was not in a form the recipe could use.",
       },
       {
         kind: "p",
-        text: "Feature engineering means computing new inputs from the ones you have. You are not adding data, you are adding a view of it that makes the pattern easier to fit.",
+        text: "Feature engineering means computing new inputs from the ones you have. You are not adding data. You are adding a view of it that makes the pattern easier to fit.",
       },
       { kind: "h", text: "The standard example" },
       {
         kind: "example",
         title: "Two measurements become one",
         steps: [
-          "A plot of land is described by frontage 20 meters and depth 10 meters. Price depends on area, but the model only sees the two lengths.",
-          "Create area = frontage times depth = 200 square meters.",
-          "Now the model can put a single weight on area, in dollars per square meter, instead of splitting the effect across two weights that each depend on the other.",
-          "The fit improves without changing the model family at all.",
+          "A plot of land is described by frontage 20 metres and depth 10 metres. Price depends on area, but the model only sees the two lengths.",
+          "Create area = frontage times depth = 200 square metres.",
+          "Now the model can put a single weight on area, in dollars per square metre, instead of splitting the effect across two weights that each depend on the other.",
+          "The fit improves without changing the model at all.",
         ],
         result: "Same linear regression, same optimizer, better inputs. That is the whole technique.",
       },
       {
         kind: "p",
-        text: "The same idea covers ratios and differences: price per square foot, days since the last purchase, distance between two points. Anything you would compute by hand to make the problem easier is a candidate feature.",
+        text: "The same idea covers ratios and differences: price per square foot, days since the last purchase, distance between two points. Anything you would work out by hand to make the problem easier is a candidate feature.",
       },
       { kind: "h", text: "Where the ideas come from" },
       {
         kind: "p",
-        text: "Domain knowledge is the main source. A doctor knows that a ratio of two blood measurements matters more than either alone. An engineer knows that a difference between two timestamps is the interesting quantity.",
+        text: "Domain knowledge is the main source. A doctor knows that a ratio of two blood measurements matters more than either alone. An engineer knows that the gap between two timestamps is the interesting quantity.",
       },
       {
         kind: "p",
@@ -577,12 +577,12 @@ export const week2: Unit[] = [
       },
       {
         kind: "caveat",
-        title: "A feature must exist at prediction time",
-        text: "The rule that catches most disasters: every feature has to be computable at the moment you make a prediction, using only information available then. A value recorded after the outcome is leakage, and it produces a model that looks excellent in testing and fails in use. Cancellation date as a feature for predicting cancellations is the classic form. Leakage is hard to see in a spreadsheet and easy to see if you ask, for every column, when exactly this value becomes known.",
+        title: "A feature has to exist at prediction time",
+        text: "The rule that catches most disasters: every feature must be computable at the moment you make a prediction, using only information you have then. A value recorded after the outcome is leakage. It produces a model that looks excellent in testing and fails in use. Cancellation date as a feature for predicting cancellations is the classic form. Leakage is hard to see in a spreadsheet and easy to see if you ask, for every column, when exactly this value becomes known.",
       },
       {
         kind: "p",
-        text: "Once features can be built by hand, the obvious next question is whether they can be built mechanically. Polynomial features do exactly that, which is the last unit of this week.",
+        text: "Once features can be built by hand, the obvious next question is whether they can be built by rule. Polynomial features do exactly that, and they are the last unit of this week.",
       },
     ],
     quiz: [
@@ -621,7 +621,7 @@ export const week2: Unit[] = [
         prompt: "What is the most reliable way to find good engineered features?",
         options: [
           { id: "a", text: "Try every product of every pair of columns.", correct: false, why: "That multiplies the column count, invites overfitting, and ignores what the quantities mean." },
-          { id: "b", text: "Ask someone who knows the domain what quantity they would compute by hand.", correct: true, why: "Domain knowledge finds the ratio or difference that actually drives the outcome." },
+          { id: "b", text: "Ask someone who knows the domain what quantity they would work out by hand.", correct: true, why: "Domain knowledge finds the ratio or difference that actually drives the outcome." },
           { id: "c", text: "Use whichever features have the largest weights.", correct: false, why: "Weights depend on the features you already have, so this cannot propose new ones." },
           { id: "d", text: "Add more rows of data instead.", correct: false, why: "More rows help, but they do not supply a quantity the columns cannot express." },
         ],
@@ -645,11 +645,11 @@ export const week2: Unit[] = [
     blocks: [
       {
         kind: "lead",
-        text: "A straight line cannot bend. But a straight line through the right extra columns can trace a curve, which is how this model handles relationships that are not linear.",
+        text: "A straight line cannot bend. But a straight line through the right extra columns can trace a curve, and that is how this model handles relationships that are not linear.",
       },
       {
         kind: "analogy",
-        text: "Mixing paint. One straight stroke cannot make a curve, but three colors blended can. The model is still adding weighted pieces; the pieces are powers of the same input instead of the input itself.",
+        text: "Mixing paint. One straight stroke cannot make a curve, but three colours blended can. The model still adds weighted pieces. The pieces are powers of the same input instead of the input itself.",
       },
       {
         kind: "p",
@@ -664,11 +664,11 @@ export const week2: Unit[] = [
         kind: "figure",
         fig: "poly",
         caption:
-          "One feature, three models. A line underfits a curved pattern, a quadratic follows it, and a high-degree curve chases every point including the noise.",
+          "One feature, three models. A line misses a curved pattern, a quadratic follows it, and a high-degree curve chases every point including the noise.",
       },
       {
         kind: "p",
-        text: "This is the point the name hides: linear regression is linear in the parameters, not in the input. Each weight still enters as a plain multiplier.",
+        text: "This is the point the name hides. Linear regression is linear in the parameters, not in the input. Each weight still enters as a plain multiplier.",
       },
       { kind: "h", text: "The scaling problem" },
       {
@@ -694,11 +694,11 @@ export const week2: Unit[] = [
       {
         kind: "caveat",
         title: "A perfect training fit is a warning",
-        text: "A high-degree polynomial can drive the training cost to near zero and still be a bad model, because it has learned the noise. That is overfitting, and the honest way to see it is a held-out set the model never trained on. Course 1 week 3 introduces regularization, which keeps the extra powers but shrinks their weights, and course 2 week 3 turns this into a systematic method. Until then, treat the choice of degree as something you check on data you did not fit.",
+        text: "A high-degree polynomial can drive the training cost to near zero and still be a bad model, because it has learned the noise. That is overfitting. The honest way to see it is a held-out set the model never trained on. Course 1 week 3 introduces regularization, which keeps the extra powers but shrinks their weights, and course 2 week 3 turns this into a method. Until then, treat the choice of degree as something you check on data you did not fit.",
       },
       {
         kind: "p",
-        text: "With feature engineering and polynomial features in hand, the linear model covers far more than straight lines. What it still cannot do is choose its own features, and that is where the rest of the specialization goes.",
+        text: "With engineered and polynomial features, the linear model covers far more than straight lines. What it still cannot do is choose its own features, and that is where the rest of the specialization goes.",
       },
     ],
     quiz: [
@@ -708,7 +708,7 @@ export const week2: Unit[] = [
         options: [
           { id: "a", text: "Because the prediction is linear in the weights, even though it is curved in x.", correct: true, why: "Each weight is a plain multiplier, so the model is a weighted sum of features. The features happen to be powers." },
           { id: "b", text: "Because the curve is nearly straight for small x.", correct: false, why: "That is a property of the data, not the reason for the name." },
-          { id: "c", text: "Because it uses a straight line somewhere inside.", correct: false, why: "There is no hidden line; the model sums three weighted columns." },
+          { id: "c", text: "Because it uses a straight line somewhere inside.", correct: false, why: "There is no hidden line. The model adds three weighted columns." },
           { id: "d", text: "Because it is fitted with a linear solver.", correct: false, why: "The name is about the form of the model, not the solver." },
         ],
       },
@@ -716,7 +716,7 @@ export const week2: Unit[] = [
         id: "q2",
         prompt: "You add x squared and x cubed as features and gradient descent becomes erratic. What should you do first?",
         options: [
-          { id: "a", text: "Scale the features.", correct: true, why: "The three columns have wildly different ranges, so their gradients do too. Scaling fixes the conditioning." },
+          { id: "a", text: "Scale the features.", correct: true, why: "The three columns have wildly different ranges, so their gradients do too. Scaling fixes that." },
           { id: "b", text: "Remove the bias.", correct: false, why: "The bias is not the cause of the instability." },
           { id: "c", text: "Increase the learning rate.", correct: false, why: "That makes overshoot worse." },
           { id: "d", text: "Add a fourth power.", correct: false, why: "That widens the range further." },
@@ -746,7 +746,7 @@ export const week2: Unit[] = [
         id: "q5",
         prompt: "What does polynomial regression add that feature engineering does not?",
         options: [
-          { id: "a", text: "Nothing conceptually: it is feature engineering with a systematic rule.", correct: true, why: "Powers of the input are new columns built from existing data, which is exactly what engineering is." },
+          { id: "a", text: "Nothing conceptually: it is feature engineering with a fixed rule.", correct: true, why: "Powers of the input are new columns built from existing data, which is exactly what engineering is." },
           { id: "b", text: "A different cost function.", correct: false, why: "The cost is still the average squared miss." },
           { id: "c", text: "The ability to use categorical features.", correct: false, why: "That needs encoding, which course 2 covers." },
           { id: "d", text: "A guarantee against overfitting.", correct: false, why: "It makes overfitting easier, not harder." },
