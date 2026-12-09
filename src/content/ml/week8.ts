@@ -135,6 +135,11 @@ const week8Base: Unit[] = [
         ],
       },
       {
+        kind: "figure",
+        fig: "kmeans-steps",
+        caption: "Random centroids, then every point joins its nearest one, then each centroid moves to the middle of its points. The third panel is where the second round of assignment begins.",
+      },
+      {
         kind: "example",
         title: "Two clusters in one dimension",
         steps: [

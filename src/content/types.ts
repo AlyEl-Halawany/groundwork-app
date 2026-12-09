@@ -12,7 +12,9 @@ export type FigName =
   | "scaling"
   | "poly"
   | "sigmoid"
-  | "under-over";
+  | "under-over"
+  | "ratings-matrix"
+  | "kmeans-steps";
 
 export type Block =
   | { kind: "lead"; text: string }
