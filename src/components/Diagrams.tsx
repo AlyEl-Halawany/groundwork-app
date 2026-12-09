@@ -351,6 +351,121 @@ function CostCurve() {
   );
 }
 
+function RatingsMatrix() {
+  const rows = [
+    { u: "U1", v: ["5", "4", "?", "1"] },
+    { u: "U2", v: ["?", "3", "4", "?"] },
+    { u: "U3", v: ["2", "?", "?", "5"] },
+    { u: "U4", v: ["?", "?", "3", "4"] },
+  ];
+  const cols = ["I1", "I2", "I3", "I4"];
+  const x0 = 56;
+  const y0 = 34;
+  const cw = 52;
+  const ch = 28;
+  return (
+    <Svg label="A ratings grid with users as rows and items as columns, most cells empty" h={176}>
+      {cols.map((c, j) => (
+        <T key={c} x={x0 + j * cw + cw / 2} y={y0 - 8} anchor="middle" size={8}>
+          {c}
+        </T>
+      ))}
+      {rows.map((r, i) => (
+        <g key={r.u}>
+          <T x={x0 - 12} y={y0 + i * ch + ch / 2 + 3} anchor="end" size={8}>
+            {r.u}
+          </T>
+          {r.v.map((v, j) => {
+            const empty = v === "?";
+            return (
+              <g key={j}>
+                <rect
+                  x={x0 + j * cw}
+                  y={y0 + i * ch}
+                  width={cw}
+                  height={ch}
+                  fill="none"
+                  stroke={LINE}
+                />
+                <T
+                  x={x0 + j * cw + cw / 2}
+                  y={y0 + i * ch + ch / 2 + 3}
+                  anchor="middle"
+                  size={9}
+                  fill={empty ? LINE : INK}
+                >
+                  {v}
+                </T>
+              </g>
+            );
+          })}
+        </g>
+      ))}
+      <T x={x0} y={y0 + 4 * ch + 20} size={8}>
+        numbers are ratings, ? is a title nobody rated
+      </T>
+    </Svg>
+  );
+}
+
+function KMeansSteps() {
+  const pts = [
+    [10, 16],
+    [20, 26],
+    [66, 18],
+    [76, 28],
+  ];
+  const panels = [
+    { x: 26, label: "1. place", centers: [[14, 32], [40, 10]], lines: false },
+    { x: 134, label: "2. assign", centers: [[14, 32], [40, 10]], lines: true },
+    { x: 242, label: "3. move", centers: [[15, 21], [71, 23]], lines: true },
+  ];
+  const y0 = 46;
+  return (
+    <Svg label="Three panels showing k-means: random centers, assignment to nearest, then centers moving to the middle of their points" h={168}>
+      {panels.map((p, k) => (
+        <g key={k}>
+          <rect x={p.x} y={y0} width={92} height={62} fill="none" stroke={LINE} />
+          {pts.map((pt, i) => {
+            const cx = p.x + pt[0];
+            const cy = y0 + pt[1];
+            const nearest =
+              Math.hypot(pt[0] - p.centers[0][0], pt[1] - p.centers[0][1]) <
+              Math.hypot(pt[0] - p.centers[1][0], pt[1] - p.centers[1][1])
+                ? p.centers[0]
+                : p.centers[1];
+            return (
+              <g key={i}>
+                {p.lines && (
+                  <line
+                    x1={cx}
+                    y1={cy}
+                    x2={p.x + nearest[0]}
+                    y2={y0 + nearest[1]}
+                    stroke={LINE}
+                    strokeDasharray="2 2"
+                  />
+                )}
+                <circle cx={cx} cy={cy} r={2.6} fill={INK} />
+              </g>
+            );
+          })}
+          {p.centers.map((c, i) => (
+            <g key={i}>
+              <line x1={p.x + c[0] - 4} y1={y0 + c[1]} x2={p.x + c[0] + 4} y2={y0 + c[1]} stroke={ACC} strokeWidth={1.5} />
+              <line x1={p.x + c[0]} y1={y0 + c[1] - 4} x2={p.x + c[0]} y2={y0 + c[1] + 4} stroke={ACC} strokeWidth={1.5} />
+            </g>
+          ))}
+          <T x={p.x + 46} y={y0 + 78} anchor="middle" size={8}>
+            {p.label}
+          </T>
+        </g>
+      ))}
+      <T x={26} y={y0 + 92} size={8}>amber crosses are centroids, dots are examples</T>
+    </Svg>
+  );
+}
+
 export function Figure({ name, caption }: { name: FigName; caption: string }) {
   const map: Record<FigName, React.ReactNode> = {
     "rule-vs-fit": <RuleVsFit />,
@@ -365,6 +480,8 @@ export function Figure({ name, caption }: { name: FigName; caption: string }) {
     poly: <Poly />,
     sigmoid: <Sigmoid />,
     "under-over": <UnderOver />,
+    "ratings-matrix": <RatingsMatrix />,
+    "kmeans-steps": <KMeansSteps />,
   };
   return (
     <figure className="figure">

@@ -7,6 +7,7 @@ import { week5 } from "./ml/week5";
 import { week6 } from "./ml/week6";
 import { week7 } from "./ml/week7";
 import { week8 } from "./ml/week8";
+import { week9 } from "./ml/week9";
 
 const C1 = "https://www.coursera.org/learn/machine-learning";
 const C2 = "https://www.coursera.org/learn/advanced-learning-algorithms";
@@ -173,9 +174,10 @@ const track: Track = {
             "Mean normalization",
             "Finding related items",
             "Content-based filtering with user and item features",
-            "TensorFlow implementation",
+            "Cold start and hybrid recommenders",
             "Ethical use of recommender data",
           ],
+          units: week9,
         },
         {
           id: "c3w3",
