@@ -463,4 +463,247 @@ export const week5: Unit[] = [
     ],
     source: { label: "Watch the week on Coursera", url: C2 },
   },
+
+  {
+    id: "c2w2u5",
+    title: "Convolutional layers, as a special case",
+    kicker: "Course 2, Week 2, Unit 5",
+    minutes: 5,
+    summary: "A dense layer on an image wastes almost all its weights. A convolution reuses one small set of them everywhere.",
+    covers: [
+      "Why a dense layer fails on images",
+      "What a convolution computes",
+      "Parameter sharing and translation",
+      "The assumption a convolution bakes in",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "A dense layer treats every pixel as an unrelated input. On an image that is enormously wasteful, and a convolution fixes it by reusing the same small filter everywhere.",
+      },
+      {
+        kind: "analogy",
+        text: "A dense layer is a person who memorizes the answer for every square centimeter of every photograph. A convolution is a magnifying glass with a pattern etched on it, slid across the picture. One pattern, checked everywhere.",
+      },
+      {
+        kind: "p",
+        text: "Count the parameters. A one-megapixel image connected densely to a thousand hidden units needs a billion weights, for one layer.",
+      },
+      {
+        kind: "p",
+        text: "A 3 by 3 filter has nine weights plus a bias, and it is applied at every position. That is ten parameters, whatever the image size.",
+      },
+      { kind: "h", text: "What it computes" },
+      {
+        kind: "p",
+        text: "At each position, the filter multiplies its nine weights by the nine pixels underneath, adds them up, and passes the result through an activation. Then it moves one step and repeats.",
+      },
+      {
+        kind: "p",
+        text: "The output is a map of how strongly that pattern appears at each location. Several filters give several maps, one per pattern.",
+      },
+      {
+        kind: "example",
+        title: "Detecting a vertical edge",
+        steps: [
+          "Take a filter with positive weights in the middle column and negative weights on the sides.",
+          "Over a region that is uniformly gray, the positives and negatives cancel and the output is near zero.",
+          "Over a sharp vertical edge, one side is bright and the other dark, so the sum is large.",
+          "Slide it across the image and the output map is bright exactly where vertical edges are.",
+        ],
+        result: "Nobody wrote that filter by hand. Training finds weights that make the filter useful for the final prediction, and edge detectors are what the first layers often end up with.",
+      },
+      {
+        kind: "p",
+        text: "Because the same weights are used at every position, the network learns a pattern once and finds it anywhere. That property is translation invariance, and it is the reason a convolution needs so few parameters.",
+      },
+      {
+        kind: "caveat",
+        title: "A convolution encodes an assumption",
+        text: "Reusing the same filter everywhere assumes that a pattern means the same thing wherever it appears, and that nearby pixels matter more than distant ones. That is true of images and audio, and false for a table of customer records, where the columns have no spatial order and swapping two of them changes nothing. Applying a convolutional architecture to tabular data because it worked on images is a common mistake, and the fix is a dense network, not a cleverer convolution.",
+      },
+      {
+        kind: "p",
+        text: "This course treats convolutions as one special kind of layer that fits into the same forward pass. The full treatment belongs to a later course, and nothing in the training loop changes.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "Why is a dense layer wasteful on a large image?",
+        options: [
+          { id: "a", text: "Every pixel gets its own weight, so the parameter count explodes.", correct: true, why: "A million pixels into a thousand units is a billion weights for one layer." },
+          { id: "b", text: "Because images have no labels.", correct: false, why: "Labeled image datasets are the standard case." },
+          { id: "c", text: "Because dense layers cannot use gradient descent.", correct: false, why: "They can; the problem is size." },
+          { id: "d", text: "Because pixels are not numbers.", correct: false, why: "They are numbers, which is why a dense layer is possible at all." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "How many weights does a 3 by 3 filter have, excluding the bias?",
+        options: [
+          { id: "a", text: "9", correct: true, why: "Nine positions, one weight each, reused across the whole image." },
+          { id: "b", text: "One per pixel in the image.", correct: false, why: "That is the dense layer's approach." },
+          { id: "c", text: "3", correct: false, why: "Three is the width, not the count." },
+          { id: "d", text: "It depends on the image size.", correct: false, why: "The filter size is fixed, which is the whole point." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "What does using the same weights at every position give you?",
+        options: [
+          { id: "a", text: "A pattern learned once is detected anywhere in the image.", correct: true, why: "That is parameter sharing, and it is why convolutions are efficient." },
+          { id: "b", text: "Guaranteed accuracy.", correct: false, why: "It is an architectural choice, not a guarantee." },
+          { id: "c", text: "Fewer layers needed.", correct: false, why: "Depth is a separate decision." },
+          { id: "d", text: "The ability to skip training.", correct: false, why: "The filter weights still have to be learned." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "Why is a convolutional architecture a poor fit for a table of customer records?",
+        options: [
+          { id: "a", text: "Because columns have no spatial order, so sharing a filter across them assumes a structure that is not there.", correct: true, why: "Convolutions assume locality and translation, which tables do not have." },
+          { id: "b", text: "Because tables are too small.", correct: false, why: "Size is not the issue." },
+          { id: "c", text: "Because tables cannot be normalized.", correct: false, why: "They can be, and that is standard practice." },
+          { id: "d", text: "Because convolutions require color images.", correct: false, why: "They work on any grid of numbers." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "What do the first convolutional layers of a trained image network often learn?",
+        options: [
+          { id: "a", text: "Simple patterns such as edges and color boundaries.", correct: true, why: "The early filters tend to pick up local contrast, and later layers combine them." },
+          { id: "b", text: "The exact class labels.", correct: false, why: "Labels are the target, not a feature the filters detect." },
+          { id: "c", text: "The loss function.", correct: false, why: "The loss is not part of the data." },
+          { id: "d", text: "Random noise, by construction.", correct: false, why: "Training shapes the filters toward useful patterns." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
+
+  {
+    id: "c2w2u6",
+    title: "Putting training in code",
+    kicker: "Course 2, Week 2, Unit 6",
+    minutes: 5,
+    summary: "Compile, fit, evaluate. Three calls, and the three places a first network usually goes wrong.",
+    covers: [
+      "Compiling with a loss and an optimizer",
+      "Fitting, and what the printed numbers mean",
+      "Evaluating on data the model never saw",
+      "The three common first failures",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Training a network in Keras is three calls. Knowing what each one does is what separates a working model from a plausible-looking number.",
+      },
+      {
+        kind: "analogy",
+        text: "Compile is choosing the rules of the game: how a mistake is scored and how players may move. Fit is playing the games. Evaluate is the referee checking the result on matches nobody practiced.",
+      },
+      {
+        kind: "code",
+        title: "Compile, fit, evaluate",
+        text: `model.compile(
+    loss="binary_crossentropy",
+    optimizer=keras.optimizers.Adam(0.001),
+    metrics=["accuracy"],
+)
+history = model.fit(X_train, y_train, epochs=20)
+test_loss, test_acc = model.evaluate(X_test, y_test)`,
+      },
+      { kind: "h", text: "What the printed numbers mean" },
+      {
+        kind: "p",
+        text: "During fit, the loss printed after each epoch is the training loss: the average cost over the batches the model just learned from.",
+      },
+      {
+        kind: "p",
+        text: "That number is guaranteed to improve with more training in a way that held-out performance is not. It measures effort, not quality.",
+      },
+      {
+        kind: "p",
+        text: "The evaluate call is the one that matters. It runs the same forward pass on data the model has never seen and reports the loss and metrics there.",
+      },
+      {
+        kind: "example",
+        title: "Reading a first run",
+        steps: [
+          "Training loss 0.02, training accuracy 0.999, test accuracy 0.71. The gap is the finding: the model memorized the training set.",
+          "Training loss 0.69, test accuracy 0.50 on a balanced binary problem. The model has learned nothing; 0.69 is the loss of a coin flip.",
+          "Training loss 0.31, test accuracy 0.89. Both numbers moved together, which is what a healthy run looks like.",
+        ],
+        result: "Two numbers side by side tell you more than either alone. The training set is what the model was allowed to see; the test set is the only honest measure.",
+      },
+      { kind: "h", text: "The three common first failures" },
+      {
+        kind: "list",
+        items: [
+          "Loss does not move: wrong label encoding, a mismatched loss, or a learning rate far too small.",
+          "Loss becomes NaN: a learning rate far too large, or unnormalized inputs.",
+          "Test accuracy stuck at chance: the labels are shuffled relative to the features, or the classes are not what you think.",
+        ],
+      },
+      {
+        kind: "caveat",
+        title: "Do not tune against the test set",
+        text: "If you change the architecture, the learning rate and the epochs while watching test accuracy, the test set stops being a measure of anything and becomes part of training. The standard fix is three splits: train to fit, validation to choose, test once at the end. Course 2 week 3 makes this systematic, and the discipline is worth adopting now, before a number you like convinces you to keep looking at the test set.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "What does compile specify?",
+        options: [
+          { id: "a", text: "The loss, the optimizer and the metrics to report.", correct: true, why: "It sets the rules of training before any weight moves." },
+          { id: "b", text: "The number of layers.", correct: false, why: "The architecture is built before compiling." },
+          { id: "c", text: "The training data.", correct: false, why: "Data is passed to fit." },
+          { id: "d", text: "The final weights.", correct: false, why: "Weights are learned during fit." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "The loss printed during fit is which quantity?",
+        options: [
+          { id: "a", text: "The training loss over the batches just seen.", correct: true, why: "It measures the data the model is learning from, which is why it always looks better than the honest number." },
+          { id: "b", text: "The test loss.", correct: false, why: "The test set is not used during fit." },
+          { id: "c", text: "The validation accuracy.", correct: false, why: "That requires a validation split and is reported separately." },
+          { id: "d", text: "The number of parameters.", correct: false, why: "That is a property of the architecture." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "Training accuracy is 0.999 and test accuracy is 0.71. What is the diagnosis?",
+        options: [
+          { id: "a", text: "Overfitting.", correct: true, why: "The model fits the training set far better than new data, which is the definition." },
+          { id: "b", text: "Underfitting.", correct: false, why: "Training accuracy would be low in that case." },
+          { id: "c", text: "A learning rate that is too small.", correct: false, why: "That would show as slow progress on both." },
+          { id: "d", text: "Too little training.", correct: false, why: "The training set is already memorized." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "A binary model reports training loss 0.69 and test accuracy 0.50. What does that suggest?",
+        options: [
+          { id: "a", text: "It has learned nothing; those are the numbers of a coin flip.", correct: true, why: "The cross entropy of a 50 percent guess on a balanced problem is 0.69." },
+          { id: "b", text: "It is well calibrated.", correct: false, why: "It is not predicting anything useful." },
+          { id: "c", text: "It is overfitting.", correct: false, why: "Overfitting requires a good training fit." },
+          { id: "d", text: "It needs more epochs and nothing else.", correct: false, why: "Something is wrong with the setup, not the duration." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "Why should architecture choices not be made by watching test accuracy?",
+        options: [
+          { id: "a", text: "Because the test set then influences the model, so it stops being an unbiased measure.", correct: true, why: "Choosing against it leaks information from it, which is what a validation set exists to prevent." },
+          { id: "b", text: "Because test accuracy is always wrong.", correct: false, why: "It is a fine measure, used once." },
+          { id: "c", text: "Because training accuracy is more accurate.", correct: false, why: "Training accuracy is the least informative number." },
+          { id: "d", text: "Because the test set is smaller.", correct: false, why: "Size is not the issue; repeated use is." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
 ];
