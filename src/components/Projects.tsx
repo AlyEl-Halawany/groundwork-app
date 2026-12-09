@@ -10,8 +10,8 @@ export function ProjectIndex() {
       <h1>Your projects</h1>
       <p className="lead">
         Every project on your CV, broken down the way an interviewer breaks it
-        down. Three are written out in full: what it does, how it was built, what
-        each choice cost, and the questions you will be asked about it.
+        down. All six are written out in full: what it does, how it was built,
+        what each choice cost, and the questions you will be asked about it.
       </p>
       <section className="projgroup">
         <span className="kicker">Written out</span>
@@ -29,20 +29,22 @@ export function ProjectIndex() {
           ))}
         </ul>
       </section>
-      <section className="projgroup">
-        <span className="kicker">Queued</span>
-        <ul className="projlist">
-          {queued.map((p) => (
-            <li key={p.id}>
-              <Link to={`/projects/${p.id}`} className="projrow projrow-quiet">
-                <span className="proj-name">{p.name}</span>
-                <span className="proj-line">{p.oneLine}</span>
-                <span className="proj-meta">to write</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {queued.length > 0 ? (
+        <section className="projgroup">
+          <span className="kicker">Queued</span>
+          <ul className="projlist">
+            {queued.map((p) => (
+              <li key={p.id}>
+                <Link to={`/projects/${p.id}`} className="projrow projrow-quiet">
+                  <span className="proj-name">{p.name}</span>
+                  <span className="proj-line">{p.oneLine}</span>
+                  <span className="proj-meta">to write</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }
