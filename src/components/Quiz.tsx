@@ -22,6 +22,7 @@ function shuffled<T>(items: T[], seed: number): T[] {
     z ^= z >>> 15;
     z = Math.imul(z, 0x735a2d97) >>> 0;
     z ^= z >>> 15;
+    z >>>= 0;
     const j = Math.floor((z / 4294967296) * (i + 1));
     const tmp = out[i];
     out[i] = out[j];
