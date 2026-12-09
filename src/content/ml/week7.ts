@@ -2,7 +2,7 @@ import type { Unit } from "../types";
 
 const C2 = "https://www.coursera.org/learn/advanced-learning-algorithms";
 
-export const week7: Unit[] = [
+const week7Base: Unit[] = [
   {
     id: "c2w4u1",
     title: "A tree is a sequence of questions",
@@ -368,3 +368,347 @@ export const week7: Unit[] = [
     source: { label: "Watch the week on Coursera", url: C2 },
   },
 ];
+
+const week7bExtra: Unit[] = [
+  {
+    id: "c2w4u4",
+    title: "Features a tree cannot take as-is",
+    kicker: "Course 2, Week 4, Unit 4",
+    minutes: 6,
+    summary: "Category labels and continuous numbers both need a small translation before a tree can ask a question about them.",
+    covers: [
+      "Why a category label cannot be fed in as a number",
+      "One-hot encoding, and how many columns it costs",
+      "Splitting a continuous feature on thresholds",
+      "Which thresholds are worth trying",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "A tree asks whether something is true. That works directly on a yes-or-no feature, and needs a small translation for a category name or a continuous number.",
+      },
+      {
+        kind: "analogy",
+        text: "Sorting shirts into drawers. If you label the drawers 1, 2 and 3, you have accidentally claimed that drawer 3 is more than drawer 1, and that 2 is halfway between them. One-hot encoding gives each drawer its own labeled button instead of a number.",
+      },
+      { kind: "h", text: "The category problem" },
+      {
+        kind: "p",
+        text: "Encode ear shape as 1 for pointy, 2 for floppy and 3 for oval, and you have told the model that floppy is twice pointy, and that pointy and oval are on opposite ends of a scale. Neither statement is true.",
+      },
+      {
+        kind: "p",
+        text: "One-hot encoding replaces the single column with one column per category. Pointy becomes 1,0,0. Floppy becomes 0,1,0. Oval becomes 0,0,1. Now no order is implied, and a tree can test any single column.",
+      },
+      {
+        kind: "example",
+        title: "Three categories, four rows",
+        steps: [
+          "Original column: pointy, floppy, oval, floppy.",
+          "After one-hot: three columns, one per category, each holding 1 for a match and 0 otherwise.",
+          "Row 2 reads 0, 1, 0 and row 4 reads 0, 1, 0 as well, which is correct: they are the same category.",
+          "A tree can now split on 'is floppy' as a single clean question.",
+        ],
+        result: "The cost is one column per category, which grows fast on a column with hundreds of distinct values.",
+      },
+      {
+        kind: "caveat",
+        title: "One-hot is not free",
+        text: "A categorical column with 500 distinct values becomes 500 columns, and each split then has 500 candidate questions to try. That is slow, and it dilutes the chance that any one of them wins. Two alternatives when that happens: group rare categories into a single other bucket, or use a target-based encoding that replaces the category with a statistic of the training labels for it. The second is more compact and much easier to leak information through, so it needs care with cross-validation.",
+      },
+      { kind: "h", text: "Continuous features" },
+      {
+        kind: "p",
+        text: "A continuous feature has too many distinct values to branch on one at a time. Instead the tree tests a threshold: is the value below t, or not?",
+      },
+      {
+        kind: "p",
+        text: "Any threshold between two adjacent sorted values produces the same split, so the only candidates worth trying are the midpoints between consecutive distinct values. That reduces an infinite search to at most n minus one candidates per feature.",
+      },
+      {
+        kind: "p",
+        text: "Note the difference from a linear model. A logistic regression sees a continuous feature through one coefficient, so its effect is monotone and smooth. A tree sees it as a staircase: below 4.2 one thing, above it another. Several thresholds in sequence can approximate a curve, but the pieces are always flat.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "Why not encode a category as the numbers 1, 2 and 3?",
+        options: [
+          { id: "a", text: "Because it implies an order and spacing between categories that does not exist.", correct: true, why: "The numbers carry arithmetic meaning the categories do not have." },
+          { id: "b", text: "Because trees can only handle binary features.", correct: false, why: "They handle continuous features with thresholds." },
+          { id: "c", text: "Because the values would need scaling first.", correct: false, why: "Trees do not need scaling, and scaling would not fix the false ordering." },
+          { id: "d", text: "Because integers cause numerical errors.", correct: false, why: "Nothing goes wrong numerically; the meaning is wrong." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "A column has 6 categories. How many columns does one-hot encoding produce?",
+        options: [
+          { id: "a", text: "6", correct: true, why: "One column per category, each holding 1 for a match." },
+          { id: "b", text: "1", correct: false, why: "That is the original column." },
+          { id: "c", text: "3, since 3 bits encode 6 values.", correct: false, why: "Binary codes reintroduce false arithmetic; one-hot is one column per category." },
+          { id: "d", text: "5, dropping one as a reference.", correct: false, why: "Dropping a reference is a linear-model convention, not needed for trees." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "For a continuous feature, which thresholds are worth testing?",
+        options: [
+          { id: "a", text: "The midpoints between consecutive sorted distinct values.", correct: true, why: "Any other threshold gives the same split as one of these." },
+          { id: "b", text: "Every integer in the range.", correct: false, why: "Most of them produce splits identical to a neighbor's." },
+          { id: "c", text: "Only the mean of the feature.", correct: false, why: "The mean is one arbitrary candidate." },
+          { id: "d", text: "Only the minimum and maximum.", correct: false, why: "Those produce useless all-on-one-side splits." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "How does a tree represent a smooth relationship between a feature and the target?",
+        options: [
+          { id: "a", text: "As a staircase of flat segments, one per threshold range.", correct: true, why: "Every split is piecewise constant, so a curve is approximated by steps." },
+          { id: "b", text: "As a straight line.", correct: false, why: "That is a linear model." },
+          { id: "c", text: "As a single threshold.", correct: false, why: "One threshold gives two flat levels, not a curve." },
+          { id: "d", text: "It cannot, so trees refuse continuous features.", correct: false, why: "They handle them, just as steps." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "What is a sensible response to a categorical column with 500 distinct values?",
+        options: [
+          { id: "a", text: "Group rare categories into an other bucket, or use a careful target-based encoding.", correct: true, why: "Both control the column explosion that one-hot would cause." },
+          { id: "b", text: "One-hot it anyway and accept 500 columns.", correct: false, why: "It works but is slow and dilutes every split's chance." },
+          { id: "c", text: "Encode it as integers 1 to 500.", correct: false, why: "That asserts a false ordering across categories." },
+          { id: "d", text: "Drop the target column.", correct: false, why: "The target is what you are predicting." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
+
+  {
+    id: "c2w4u5",
+    title: "Trees that predict a number",
+    kicker: "Course 2, Week 4, Unit 5",
+    minutes: 5,
+    summary: "Swap entropy for variance, swap the majority class for the average, and the same algorithm predicts a continuous value.",
+    covers: [
+      "Regression trees and how they differ from classification trees",
+      "Variance reduction as the split criterion",
+      "The leaf prediction being an average",
+      "Where regression trees work and where they fail",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Nothing about the structure changes. A regression tree asks the same questions; only the scoring and the leaf value are different.",
+      },
+      {
+        kind: "analogy",
+        text: "Estimating a used car's price by walking a checklist. Is it under five years old? Has it been in a crash? Each answer narrows you to a group of similar cars, and your estimate is the average price of that group.",
+      },
+      { kind: "h", text: "Two changes" },
+      {
+        kind: "list",
+        items: [
+          "The split score is the reduction in variance of the target, not the reduction in entropy of the class.",
+          "A leaf predicts the mean of the training targets that reached it, not the majority class.",
+        ],
+      },
+      {
+        kind: "p",
+        text: "Variance measures how spread out the target values in a group are. A split is good when the two children have much less spread than the parent did.",
+      },
+      {
+        kind: "example",
+        title: "Choosing between two splits by variance",
+        steps: [
+          "Parent holds four targets: 100, 200, 300 and 400. Mean 250, variance 12500.",
+          "Split A puts 100 and 200 left (variance 2500) and 300 and 400 right (variance 2500). Weighted average 2500, so the reduction is 10000.",
+          "Split B puts 100 and 400 left (variance 22500) and 200 and 300 right (variance 2500). Weighted average 12500, so the reduction is zero.",
+          "The tree keeps A. Its leaves predict 150 and 350, which is close to the true values; B's leaves would both predict 250.",
+        ],
+        result: "The arithmetic is the same shape as information gain: measure the parent, measure the weighted children, subtract.",
+      },
+      {
+        kind: "caveat",
+        title: "Regression trees cannot extrapolate",
+        text: "A leaf predicts the average of the training targets inside it, so no prediction can fall outside the range of the training labels. Feed a tree a house twice as expensive as anything it saw and it returns the most expensive leaf's average. This is not a bug that more data fixes; it is what the model is. For a target with real trend, a linear model or a hybrid that fits a line inside each leaf is the right tool.",
+      },
+      {
+        kind: "p",
+        text: "The weakness a single regression tree shares with a single classification tree is instability. That is exactly what the next unit addresses.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "What replaces entropy as the split criterion in a regression tree?",
+        options: [
+          { id: "a", text: "Reduction in the variance of the target.", correct: true, why: "With a continuous target, spread replaces mixture as the thing to reduce." },
+          { id: "b", text: "Accuracy.", correct: false, why: "Accuracy is a classification measure." },
+          { id: "c", text: "The learning rate.", correct: false, why: "Trees have no learning rate." },
+          { id: "d", text: "The number of features.", correct: false, why: "That is not a measure of split quality." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "What does a leaf of a regression tree predict?",
+        options: [
+          { id: "a", text: "The mean of the training targets that reached it.", correct: true, why: "The mean minimizes squared error within that leaf." },
+          { id: "b", text: "The most common class.", correct: false, why: "There are no classes in a regression tree." },
+          { id: "c", text: "The largest target in the leaf.", correct: false, why: "That would be biased upward and is not what minimizes squared error." },
+          { id: "d", text: "A weighted sum of the features.", correct: false, why: "Trees have no weights." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "A tree is trained on prices from 100 to 400. What will it predict for an item whose true price is 900?",
+        options: [
+          { id: "a", text: "At most about 400, because leaves are averages of training targets.", correct: true, why: "The prediction cannot leave the range the leaves saw." },
+          { id: "b", text: "About 900, by extrapolating the trend.", correct: false, why: "Trees do not extrapolate." },
+          { id: "c", text: "Zero.", correct: false, why: "Nothing in the model produces a zero." },
+          { id: "d", text: "It raises an error.", correct: false, why: "It returns a prediction, just a bounded one." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "A split gives children with weighted average variance 2500, and the parent's variance was 12500. What is the reduction?",
+        options: [
+          { id: "a", text: "10000", correct: true, why: "Subtract the children's weighted average from the parent's variance." },
+          { id: "b", text: "2500", correct: false, why: "That is the children's remaining spread." },
+          { id: "c", text: "15000", correct: false, why: "That adds instead of subtracting." },
+          { id: "d", text: "5000", correct: false, why: "That is not the difference between the two numbers." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "When is a linear model a better choice than a regression tree?",
+        options: [
+          { id: "a", text: "When the target trends with the feature and predictions outside the training range matter.", correct: true, why: "A line extrapolates; a tree's flat leaves do not." },
+          { id: "b", text: "When the features are categorical.", correct: false, why: "Trees handle categorical features well." },
+          { id: "c", text: "When the data has step-like effects.", correct: false, why: "That is a case where trees fit more naturally." },
+          { id: "d", text: "Never; trees dominate linear models.", correct: false, why: "Each has regimes where it wins." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
+
+  {
+    id: "c2w4u6",
+    title: "Many trees beat one",
+    kicker: "Course 2, Week 4, Unit 6",
+    minutes: 6,
+    summary: "A single tree is unstable. Build a hundred of them on slightly different data and average, and the instability cancels out.",
+    covers: [
+      "Why a single tree is high variance",
+      "Bagging: sampling with replacement",
+      "Random feature selection at each split",
+      "How a random forest predicts, and what it costs",
+    ],
+    blocks: [
+      {
+        kind: "lead",
+        text: "Last week's diagnosis applies directly: a fully grown tree has low bias and high variance. Averaging many trees attacks the variance without giving up the bias.",
+      },
+      {
+        kind: "analogy",
+        text: "Asking a hundred people to guess the number of beans in a jar. Each guess is off in its own direction, and the average of the guesses is usually closer than any single one. The catch: the guesses must be somewhat independent, or averaging a hundred copies of the same guess changes nothing.",
+      },
+      { kind: "h", text: "Bagging" },
+      {
+        kind: "p",
+        text: "Sample the training set with replacement to make a new set of the same size, and grow one tree on it. Some examples appear several times, others not at all. Repeat for a few hundred trees.",
+      },
+      {
+        kind: "p",
+        text: "Each tree now sees a slightly different world and makes slightly different mistakes. Averaging their votes is the ensemble.",
+      },
+      {
+        kind: "p",
+        text: "Bagging alone is not enough, because if one feature is a very strong predictor, nearly every tree picks it at the root, and the trees stay correlated. The fix is one extra rule.",
+      },
+      { kind: "h", text: "Random feature selection" },
+      {
+        kind: "p",
+        text: "At every split, consider only a random subset of the features, typically the square root of the total for classification, and pick the best split within that subset.",
+      },
+      {
+        kind: "p",
+        text: "A strong feature now gets skipped in some trees, which forces variety. That decorrelation is what makes the averaging pay off. Together, the two tricks give the random forest.",
+      },
+      {
+        kind: "steps",
+        items: [
+          { label: "Repeat", text: "For B trees, typically 100 or more, draw a bootstrap sample of the training data." },
+          { label: "Grow", text: "Grow each tree deep, choosing the best split among a random subset of features at every node." },
+          { label: "Predict", text: "Classification: take the majority vote across trees. Regression: average their outputs." },
+        ],
+      },
+      {
+        kind: "caveat",
+        title: "What the ensemble gives up",
+        text: "A single tree can be read and explained: you can print the questions and follow them. A forest of a hundred trees cannot be read that way, so a decision that matters to a person needs a separate explanation method, or a deliberately small tree as a companion model. A forest also does not fix extrapolation, and it costs B times the training time and prediction time of one tree. The gain is accuracy and stability, not interpretability or speed.",
+      },
+      {
+        kind: "p",
+        text: "This closes the supervised half of the specialization. Everything ahead is about data with no labels at all.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q1",
+        prompt: "What problem does a random forest mainly solve?",
+        options: [
+          { id: "a", text: "The high variance and instability of a single tree.", correct: true, why: "Averaging many decorrelated trees cancels much of the variance." },
+          { id: "b", text: "The inability of trees to handle categorical features.", correct: false, why: "Trees already handle those." },
+          { id: "c", text: "The need for feature scaling.", correct: false, why: "Trees never needed scaling." },
+          { id: "d", text: "The cost of collecting labels.", correct: false, why: "That is a data problem, not a model one." },
+        ],
+      },
+      {
+        id: "q2",
+        prompt: "What does sampling with replacement mean here?",
+        options: [
+          { id: "a", text: "Each tree gets a random sample of the same size as the training set, drawn with repeats allowed.", correct: true, why: "Some rows appear several times in a sample, others not at all." },
+          { id: "b", text: "Each tree gets a disjoint slice of the data.", correct: false, why: "That is a different scheme and reduces the data per tree." },
+          { id: "c", text: "Each tree gets the same data.", correct: false, why: "Then the trees would be identical." },
+          { id: "d", text: "Rows are duplicated to balance the classes.", correct: false, why: "That is resampling for imbalance, a separate technique." },
+        ],
+      },
+      {
+        id: "q3",
+        prompt: "Why is a random subset of features considered at each split?",
+        options: [
+          { id: "a", text: "To stop one strong feature from dominating every tree and keep the trees decorrelated.", correct: true, why: "Correlated trees average to almost the same prediction, so the variance gain is lost." },
+          { id: "b", text: "To speed up training only.", correct: false, why: "It does speed things up, but the accuracy gain comes from decorrelation." },
+          { id: "c", text: "To avoid overfitting the test set.", correct: false, why: "The test set is never used in training." },
+          { id: "d", text: "Because trees can only use a few features.", correct: false, why: "A single tree can use all of them." },
+        ],
+      },
+      {
+        id: "q4",
+        prompt: "How does a random forest make a classification prediction?",
+        options: [
+          { id: "a", text: "Majority vote across the trees.", correct: true, why: "Each tree votes and the most common class wins; for regression the outputs are averaged." },
+          { id: "b", text: "It uses the largest tree.", correct: false, why: "Tree size is not a criterion." },
+          { id: "c", text: "It uses the first tree built.", correct: false, why: "One tree would defeat the purpose." },
+          { id: "d", text: "It refits a single tree on all the data.", correct: false, why: "That discards the ensemble." },
+        ],
+      },
+      {
+        id: "q5",
+        prompt: "What does a random forest give up compared with a single tree?",
+        options: [
+          { id: "a", text: "Direct interpretability, plus it is slower to train and predict.", correct: true, why: "A hundred trees cannot be read as a set of questions, and each prediction costs all of them." },
+          { id: "b", text: "Accuracy.", correct: false, why: "Accuracy usually improves." },
+          { id: "c", text: "The ability to handle continuous features.", correct: false, why: "The base trees still handle them." },
+          { id: "d", text: "The ability to predict probabilities.", correct: false, why: "Vote fractions give a usable probability estimate." },
+        ],
+      },
+    ],
+    source: { label: "Watch the week on Coursera", url: C2 },
+  },
+];
+
+export const week7: Unit[] = [...week7Base, ...week7bExtra];

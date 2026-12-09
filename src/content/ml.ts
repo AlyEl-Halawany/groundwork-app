@@ -5,18 +5,18 @@ import { week3 } from "./ml/week3";
 import { week4 } from "./ml/week4";
 import { week5 } from "./ml/week5";
 import { week6 } from "./ml/week6";
+import { week7 } from "./ml/week7";
 
 const C1 = "https://www.coursera.org/learn/machine-learning";
 const C2 = "https://www.coursera.org/learn/advanced-learning-algorithms";
 const C3 =
   "https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning";
 
-export const mlSpecialization: Track = {
+const track: Track = {
   id: "ml-specialization",
   name: "Machine Learning Specialization",
   provider: "DeepLearning.AI and Stanford Online, taught by Andrew Ng",
-  intro:
-    "Three courses, ten weeks. Course 1 is complete, and course 2 is three weeks in: thirty units of five or six minutes each, with a hundred and sixty questions and six interactive labs.",
+  intro: "",
   sourceUrl: "https://www.deeplearning.ai/courses/machine-learning-specialization/",
   courses: [
     {
@@ -136,6 +136,7 @@ export const mlSpecialization: Track = {
             "Regression trees",
             "Tree ensembles and random forests",
           ],
+          units: week7,
         },
       ],
     },
@@ -191,3 +192,66 @@ export const mlSpecialization: Track = {
     },
   ],
 };
+
+const WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+];
+
+function buildIntro(t: Track): string {
+  const written = t.courses.map((c) => c.weeks.filter((w) => (w.units?.length ?? 0) > 0));
+  const units = written.flat().flatMap((w) => w.units ?? []);
+  const questions = units.reduce((n, u) => n + u.quiz.length, 0);
+  const labs = units.reduce(
+    (n, u) => n + u.blocks.filter((b) => b.kind === "lab").length,
+    0,
+  );
+  const weeks = t.courses.reduce((n, c) => n + c.weeks.length, 0);
+  const doneCourses = t.courses.filter(
+    (c, i) => written[i].length === c.weeks.length,
+  ).length;
+  const nextIndex = t.courses.findIndex((c, i) => written[i].length < c.weeks.length);
+  const word = (n: number) => WORDS[n] ?? String(n);
+
+  let progress: string;
+  if (nextIndex === -1) {
+    progress = `All ${word(t.courses.length)} courses are written.`;
+  } else if (doneCourses === 0) {
+    progress = `Course one is ${word(written[0].length)} ${
+      written[0].length === 1 ? "week" : "weeks"
+    } in.`;
+  } else if (written[nextIndex].length === 0) {
+    progress = `${word(doneCourses)} ${
+      doneCourses === 1 ? "course is" : "courses are"
+    } complete.`;
+  } else {
+    const weeksIn = written[nextIndex].length;
+    progress = `${word(doneCourses)} ${
+      doneCourses === 1 ? "course is" : "courses are"
+    } complete, and course ${word(nextIndex + 1)} is ${word(weeksIn)} ${
+      weeksIn === 1 ? "week" : "weeks"
+    } in.`;
+  }
+
+  progress = progress.charAt(0).toUpperCase() + progress.slice(1);
+  const parts = [
+    `${word(t.courses.length)} courses, ${word(weeks)} weeks.`,
+    progress,
+    `${units.length} units of five or six minutes each, with ${questions} questions${
+      labs > 0 ? ` and ${word(labs)} interactive labs` : ""
+    }.`,
+  ];
+  const text = parts.join(" ").replace(/\s+/g, " ").trim();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+export const mlSpecialization: Track = { ...track, intro: buildIntro(track) };
