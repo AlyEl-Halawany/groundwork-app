@@ -3,24 +3,43 @@ export type UnitProgress = {
   done: boolean;
 };
 
-export type Progress = Record<string, UnitProgress>;
+export type Store = {
+  progress: Record<string, UnitProgress>;
+  last: string | null;
+  seen: Record<string, boolean>;
+};
 
-const KEY = "groundwork.progress.v1";
+const KEY = "groundwork.store.v2";
+const OLD = "groundwork.progress.v1";
 
-export function loadProgress(): Progress {
+const empty: Store = { progress: {}, last: null, seen: {} };
+
+export function loadStore(): Store {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as Progress;
-    return typeof parsed === "object" && parsed !== null ? parsed : {};
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<Store>;
+      return {
+        progress: parsed.progress ?? {},
+        last: parsed.last ?? null,
+        seen: parsed.seen ?? {},
+      };
+    }
+    // Carry over progress from the first version of the store.
+    const old = localStorage.getItem(OLD);
+    if (old) {
+      const progress = JSON.parse(old) as Record<string, UnitProgress>;
+      return { ...empty, progress: progress ?? {} };
+    }
+    return empty;
   } catch {
-    return {};
+    return empty;
   }
 }
 
-export function saveProgress(p: Progress): void {
+export function saveStore(store: Store): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(p));
+    localStorage.setItem(KEY, JSON.stringify(store));
   } catch {
     // A browser with storage disabled still works, it just forgets between visits.
   }
