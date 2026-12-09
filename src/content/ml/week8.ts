@@ -238,6 +238,10 @@ const week8Base: Unit[] = [
         text: "K-means has a cost function even though it never computes a gradient. Writing it down explains why the two steps are exactly the right two steps.",
       },
       {
+        kind: "analogy",
+        text: "A score for a seating plan at a wedding. Every guest has a seat, and the plan is better when nobody is far from their table. Move one guest and the score changes; move everyone and it changes a lot.",
+      },
+      {
         kind: "formula",
         text: "J = (1/m) * sum over i of || x_i - mu_c(i) ||^2",
         caption: "m examples, each assigned to a centroid mu_c(i); the cost is the average squared distance to that centroid.",
