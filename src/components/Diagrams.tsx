@@ -466,6 +466,37 @@ function KMeansSteps() {
   );
 }
 
+function RLLoop() {
+  return (
+    <Svg label="An agent sends an action to the environment, which returns a new state and a reward" h={176}>
+      <rect x={34} y={54} width={80} height={40} fill="none" stroke={INK} />
+      <T x={74} y={78} anchor="middle" size={9} fill={INK}>
+        agent
+      </T>
+      <rect x={212} y={54} width={104} height={40} fill="none" stroke={INK} />
+      <T x={264} y={78} anchor="middle" size={9} fill={INK}>
+        environment
+      </T>
+      <path d="M 118 66 L 206 66" stroke={ACC} strokeWidth={1.5} />
+      <path d="M 206 66 l -7 -3 l 0 6 z" fill={ACC} />
+      <T x={162} y={58} anchor="middle" size={8} fill={ACC}>
+        action
+      </T>
+      <path d="M 208 84 L 120 84" stroke={ACC} strokeWidth={1.5} />
+      <path d="M 120 84 l 7 -3 l 0 6 z" fill={ACC} />
+      <T x={164} y={100} anchor="middle" size={8} fill={ACC}>
+        state, reward
+      </T>
+      <T x={34} y={126} size={8}>
+        the agent picks the action from its policy
+      </T>
+      <T x={34} y={142} size={8}>
+        the environment decides what happens next
+      </T>
+    </Svg>
+  );
+}
+
 export function Figure({ name, caption }: { name: FigName; caption: string }) {
   const map: Record<FigName, React.ReactNode> = {
     "rule-vs-fit": <RuleVsFit />,
@@ -482,6 +513,7 @@ export function Figure({ name, caption }: { name: FigName; caption: string }) {
     "under-over": <UnderOver />,
     "ratings-matrix": <RatingsMatrix />,
     "kmeans-steps": <KMeansSteps />,
+    "rl-loop": <RLLoop />,
   };
   return (
     <figure className="figure">

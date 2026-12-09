@@ -8,6 +8,7 @@ import { week6 } from "./ml/week6";
 import { week7 } from "./ml/week7";
 import { week8 } from "./ml/week8";
 import { week9 } from "./ml/week9";
+import { week10 } from "./ml/week10";
 
 const C1 = "https://www.coursera.org/learn/machine-learning";
 const C2 = "https://www.coursera.org/learn/advanced-learning-algorithms";
@@ -191,6 +192,7 @@ const track: Track = {
             "Bellman equations",
             "Continuous state spaces",
           ],
+          units: week10,
         },
       ],
     },
