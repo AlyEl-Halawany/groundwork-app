@@ -4,6 +4,7 @@ import { week2 } from "./ml/week2";
 import { week3 } from "./ml/week3";
 import { week4 } from "./ml/week4";
 import { week5 } from "./ml/week5";
+import { week6 } from "./ml/week6";
 
 const C1 = "https://www.coursera.org/learn/machine-learning";
 const C2 = "https://www.coursera.org/learn/advanced-learning-algorithms";
@@ -15,7 +16,7 @@ export const mlSpecialization: Track = {
   name: "Machine Learning Specialization",
   provider: "DeepLearning.AI and Stanford Online, taught by Andrew Ng",
   intro:
-    "Three courses, ten weeks. Course 1 is written out in full, and course 2 has started: twenty-two units so far, of five or six minutes each, with a hundred and twenty questions and six interactive labs.",
+    "Three courses, ten weeks. Course 1 is complete, and course 2 is three weeks in: thirty units of five or six minutes each, with a hundred and sixty questions and six interactive labs.",
   sourceUrl: "https://www.deeplearning.ai/courses/machine-learning-specialization/",
   courses: [
     {
@@ -120,6 +121,7 @@ export const mlSpecialization: Track = {
             "Transfer learning",
             "Fairness, bias and ethics",
           ],
+          units: week6,
         },
         {
           id: "c2w4",
