@@ -61,7 +61,9 @@ function BlockView({ block }: { block: Block }) {
               {block.rows.map((r, i) => (
                 <tr key={i}>
                   {r.map((c, j) => (
-                    <td key={j}>{c}</td>
+                    <td key={j} data-label={block.head[j] ?? ""}>
+                      {c}
+                    </td>
                   ))}
                 </tr>
               ))}

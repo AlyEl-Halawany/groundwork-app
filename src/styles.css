@@ -1472,3 +1472,56 @@ input[type="range"] {
 .course-row {
   min-height: 44px;
 }
+
+@media (max-width: 560px) {
+  .tablewrap {
+    overflow-x: visible;
+    border-top: 1px solid var(--line);
+    margin: 20px 0;
+  }
+
+  .tablewrap table,
+  .tablewrap thead,
+  .tablewrap tbody,
+  .tablewrap tr,
+  .tablewrap th,
+  .tablewrap td {
+    display: block;
+    width: auto;
+  }
+
+  .tablewrap thead {
+    display: none;
+  }
+
+  .tablewrap tr {
+    padding: 12px 0 14px;
+    border-bottom: 1px solid #1a201e;
+  }
+
+  .tablewrap tr:last-child {
+    border-bottom: 0;
+  }
+
+  .tablewrap td {
+    padding: 0 0 4px;
+    border-bottom: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .tablewrap td:first-child {
+    color: var(--ink);
+  }
+
+  .tablewrap td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin: 8px 0 2px;
+  }
+}
